@@ -14,7 +14,7 @@ Las pruebas las ha escrito el mismo agente que implementó el código. Necesitan
 | Cotas `U`, `W`, `A_K` | P, V | 36 combinaciones de (K,b,η): la rampa integrada nunca las supera |
 | Testigo (p, B_K, U, W, A_K, 96,95 %, 95,168 %, 78,94 %) | V | Todos los dígitos publicados coinciden |
 | La consulta polar domina a las demás (Blackwell) | P | El coeficiente del signo es `η|z||tanh(bx)|·|cos| ≤ η tanh b` |
-| Exceso entre `2p_n[C(0)−C(1)]` y `2ηp_nC(1)/(1−η)` | P, V | 180 casos de E0 con n = 1, 2, 4, 9; ninguna violación |
+| Exceso entre `2p_n[C(0)−C(1)]` y `2ηp_nC(1)/(1−η)` | P, V | 720 casos de E0 (n = 1, 2, 4, 9); ninguna violación |
 | α_K ≥ 0 | P | `V_K` es supremo de funcionales lineales y la media es martingala |
 | Conjetura `K C_K → 2πT` | **P** (sección 3), V | 32 campos y K hasta 64 |
 | Desigualdad `2πT ≤ KR + √(2IR)` | P, pero **superada** | La sección 2 da una cota sin término de error |
@@ -41,12 +41,14 @@ Para un peso `w ≥ 0` continuo se define
 2. Sea `φ` admisible y `D_ε = D \ ∪B(z_i,ε)`. Como `∇^⊥φ` tiene divergencia nula y `φ = 0` en `∂D`, al integrar por partes solo quedan los círculos pequeños. En ellos `φ = φ(z_i) + O(ε)`, `u − S` es univaluada con gradiente `O(1/ε)` y `θ` acumula `2πq_i`. Al hacer `ε → 0`, `|∫ J·∇^⊥φ| = 2π|Σ q_i φ(z_i)|`.
 3. `|J| ≤ (1−cos δ)(K + |∇θ|)` y `|∇φ| ≤ w_K`, luego `2πΣ q_iφ(z_i) ≤ ∫ (1−cos δ) ρ|m| = R(u)`. Se toma supremo en `φ` e ínfimo en `u`. ∎
 
+**Relación con lo conocido.** El paso 1 escribe `J` como gradiente menos `∇θ`. El resto es la desigualdad fácil del Teorema 2 de Brezis, Mironescu y Ponce (2005), con peso. La primitiva `t − sen t` es el truco habitual de Modica y Mortola. Lo específico es absorber `|∇θ|` en el peso.
+
 **Corolario 1.** Con `m = z`, `ρ = 1/π` se tiene `w_K = r²/(π(1+Kr))`. La función radial `φ(r) = ∫_r^1 w_K` da `2πT_{w_K} = B_K`. La cota de circunferencias de la sección 2.1 es un caso particular del Teorema A.
 
 **Corolario 2.** `K C_K(m) ≥ 2πT_w(m) − O(1/K)`, con `w = ρ|m|`.
 *Prueba.* `w − K w_K = w|∇θ|/(K+|∇θ|) ≤ G/K`, con `G = max ρ|∇m|`. La diferencia de coste a lo largo de un camino es a lo sumo `G·longitud/K`. Los caminos casi óptimos para `Kw_K` tienen longitud acotada uniformemente. Fuera de discos fijos alrededor de los ceros el peso está acotado inferiormente. En la corona `2^{-j-1} ≤ r ≤ 2^{-j}`, con `2^{-j} ≥ 1/K`, el peso es al menos `c2^{-j}`, y por optimalidad el coste dentro de la bola es a lo sumo `C4^{-j}`; la longitud es por tanto `O(2^{-j})`, que es sumable. En `r < 1/K` se sustituye el camino por cuerdas con coste `O(K^{-2})`. ∎
 
-**Dualidad.** `T_w` coincide con el coste mínimo de emparejar cargas opuestas o llevarlas al borde con distancia `d_w`. El dual del flujo es `max Σq_i a_i` con `|a_i − a_j| ≤ d_w(z_i,z_j)` y `|a_i| ≤ d_w(z_i,∂D)`. La matriz es totalmente unimodular, así que hay óptimo entero. Un potencial óptimo se extiende con `φ(x) = min{ min_i (a_i + d_w(x,z_i)), d_w(x,∂D) }`, que es 1-Lipschitz para `d_w`. Al revés, `|∇φ| ≤ w` implica `|φ(p)−φ(q)| ≤ d_w(p,q)` por regularización, porque `w` es continuo.
+**Dualidad.** Sin peso, es el Teorema 3' del mismo artículo. `T_w` coincide con el coste mínimo de emparejar cargas opuestas o llevarlas al borde con distancia `d_w`. El dual del flujo es `max Σq_i a_i` con `|a_i − a_j| ≤ d_w(z_i,z_j)` y `|a_i| ≤ d_w(z_i,∂D)`. La matriz es totalmente unimodular, así que hay óptimo entero. Un potencial óptimo se extiende con `φ(x) = min{ min_i (a_i + d_w(x,z_i)), d_w(x,∂D) }`, que es 1-Lipschitz para `d_w`. Al revés, `|∇φ| ≤ w` implica `|φ(p)−φ(q)| ≤ d_w(p,q)` por regularización, porque `w` es continuo.
 
 ## 3. Cota superior. La conjetura es un teorema
 

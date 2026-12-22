@@ -1,0 +1,4250 @@
+{
+ "meta": {
+  "config": {
+   "base": 2001,
+   "n": 64,
+   "K": 12,
+   "sigma": 0.2,
+   "ell": 0.5,
+   "n0": 4,
+   "pasos": 5,
+   "h": 0.07142857142857142,
+   "h_adq": 0.08333333333333333,
+   "menu": 16,
+   "solves_adq": 12
+  },
+  "commit": "0ea64a3",
+  "arbol_modificado": false,
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "ortools": "9.15.6755",
+  "segundos": 349.7
+ },
+ "filas": [
+  {
+   "seed": 0,
+   "escenario": "bien",
+   "oraculo": 0.9149446754504127,
+   "P": 0.9626011273788626,
+   "valor": {
+    "aleatoria": 0.6567760354133366,
+    "max_varianza": 0.6209695811818838,
+    "kg_puntual": 0.6395879983337571,
+    "transporte_limite": 0.6395879983337571,
+    "transporte_K": 0.6395879983337571,
+    "kg_biblioteca": 0.6395879983337571
+   },
+   "segundos": {
+    "aleatoria": 0.0005503177642822265,
+    "max_varianza": 0.0005076408386230468,
+    "kg_puntual": 0.007623147964477539,
+    "transporte_limite": 0.07595334053039551,
+    "transporte_K": 0.11165852546691894,
+    "kg_biblioteca": 0.7904063701629639
+   }
+  },
+  {
+   "seed": 0,
+   "escenario": "escala",
+   "oraculo": 0.8890774506011117,
+   "P": 0.9407086874488466,
+   "valor": {
+    "aleatoria": 0.24044083230688593,
+    "max_varianza": 0.36166922032549376,
+    "kg_puntual": 0.22137423481137575,
+    "transporte_limite": 0.2373635360180234,
+    "transporte_K": 0.2373635360180234,
+    "kg_biblioteca": 0.06772177408524382
+   },
+   "segundos": {
+    "aleatoria": 0.000549936294555664,
+    "max_varianza": 0.0005032539367675782,
+    "kg_puntual": 0.007426118850708008,
+    "transporte_limite": 0.26384387016296384,
+    "transporte_K": 0.30587201118469237,
+    "kg_biblioteca": 0.886067247390747
+   }
+  },
+  {
+   "seed": 0,
+   "escenario": "armonico",
+   "oraculo": 0.8073591459878978,
+   "P": 0.9626011273788626,
+   "valor": {
+    "aleatoria": 0.6319496933502456,
+    "max_varianza": 0.592318263245083,
+    "kg_puntual": 0.5683377223066581,
+    "transporte_limite": 0.5765356393486196,
+    "transporte_K": 0.5765356393486196,
+    "kg_biblioteca": 0.595229705208612
+   },
+   "segundos": {
+    "aleatoria": 0.0009277820587158203,
+    "max_varianza": 0.0008331298828125,
+    "kg_puntual": 0.011339616775512696,
+    "transporte_limite": 0.12274727821350098,
+    "transporte_K": 0.18718791007995605,
+    "kg_biblioteca": 0.859376335144043
+   }
+  },
+  {
+   "seed": 1,
+   "escenario": "bien",
+   "oraculo": 0.8634031904528165,
+   "P": 0.8691389389399354,
+   "valor": {
+    "aleatoria": 0.4563476341702901,
+    "max_varianza": 0.6955447280814626,
+    "kg_puntual": 0.5854847523205335,
+    "transporte_limite": 0.5716480293522184,
+    "transporte_K": 0.5716480293522184,
+    "kg_biblioteca": 0.5716480293522184
+   },
+   "segundos": {
+    "aleatoria": 0.0005260944366455078,
+    "max_varianza": 0.0005105018615722656,
+    "kg_puntual": 0.008289289474487305,
+    "transporte_limite": 0.22543659210205078,
+    "transporte_K": 0.24326248168945314,
+    "kg_biblioteca": 0.791530704498291
+   }
+  },
+  {
+   "seed": 1,
+   "escenario": "escala",
+   "oraculo": 1.0112228211710979,
+   "P": 1.0197556484252788,
+   "valor": {
+    "aleatoria": 0.4177756790307129,
+    "max_varianza": 0.5810512516631484,
+    "kg_puntual": 0.3509814558401708,
+    "transporte_limite": 0.4437801040909861,
+    "transporte_K": 0.4024064252241628,
+    "kg_biblioteca": 0.45655405085366446
+   },
+   "segundos": {
+    "aleatoria": 0.0006174087524414062,
+    "max_varianza": 0.0005465507507324219,
+    "kg_puntual": 0.009620952606201171,
+    "transporte_limite": 0.18978548049926758,
+    "transporte_K": 0.2781256675720215,
+    "kg_biblioteca": 0.8281649589538574
+   }
+  },
+  {
+   "seed": 1,
+   "escenario": "armonico",
+   "oraculo": 0.771941708651747,
+   "P": 0.8691389389399354,
+   "valor": {
+    "aleatoria": 0.33601847254235295,
+    "max_varianza": 0.6252213969849181,
+    "kg_puntual": 0.4412979103681035,
+    "transporte_limite": 0.6032800766719213,
+    "transporte_K": 0.4412979103681035,
+    "kg_biblioteca": 0.6032800766719213
+   },
+   "segundos": {
+    "aleatoria": 0.0006079196929931641,
+    "max_varianza": 0.0005440235137939454,
+    "kg_puntual": 0.008844852447509766,
+    "transporte_limite": 0.1751321792602539,
+    "transporte_K": 0.27752976417541503,
+    "kg_biblioteca": 0.9234654903411865
+   }
+  },
+  {
+   "seed": 2,
+   "escenario": "bien",
+   "oraculo": 1.3614505264768244,
+   "P": 1.3697194795928258,
+   "valor": {
+    "aleatoria": 1.1262895354026328,
+    "max_varianza": 1.0194278645880783,
+    "kg_puntual": 1.168325200301814,
+    "transporte_limite": 1.168325200301814,
+    "transporte_K": 1.168325200301814,
+    "kg_biblioteca": 1.168325200301814
+   },
+   "segundos": {
+    "aleatoria": 0.0007386684417724609,
+    "max_varianza": 0.0005942821502685547,
+    "kg_puntual": 0.00817122459411621,
+    "transporte_limite": 0.08664236068725586,
+    "transporte_K": 0.1274953842163086,
+    "kg_biblioteca": 0.6836063861846924
+   }
+  },
+  {
+   "seed": 2,
+   "escenario": "escala",
+   "oraculo": 1.1618680600246047,
+   "P": 1.2078469417964812,
+   "valor": {
+    "aleatoria": 0.3684727299080719,
+    "max_varianza": 0.4759995432748465,
+    "kg_puntual": -0.004180364684289501,
+    "transporte_limite": 0.04565047929489789,
+    "transporte_K": -0.004180364684289501,
+    "kg_biblioteca": -0.004180364684289501
+   },
+   "segundos": {
+    "aleatoria": 0.0005286216735839843,
+    "max_varianza": 0.0005053997039794922,
+    "kg_puntual": 0.007740974426269531,
+    "transporte_limite": 0.1822575569152832,
+    "transporte_K": 0.24692487716674805,
+    "kg_biblioteca": 1.0043535232543945
+   }
+  },
+  {
+   "seed": 2,
+   "escenario": "armonico",
+   "oraculo": 1.462125271542006,
+   "P": 1.3697194795928258,
+   "valor": {
+    "aleatoria": 1.2288626368218032,
+    "max_varianza": 0.9140264944213717,
+    "kg_puntual": 1.4180102219206012,
+    "transporte_limite": 1.4180102219206012,
+    "transporte_K": 1.4180102219206012,
+    "kg_biblioteca": 1.4180102219206012
+   },
+   "segundos": {
+    "aleatoria": 0.0007356643676757812,
+    "max_varianza": 0.0006917953491210937,
+    "kg_puntual": 0.007263803482055664,
+    "transporte_limite": 0.0650139331817627,
+    "transporte_K": 0.11972556114196778,
+    "kg_biblioteca": 0.6274373531341553
+   }
+  },
+  {
+   "seed": 3,
+   "escenario": "bien",
+   "oraculo": 1.3713442456758527,
+   "P": 1.3956529674234037,
+   "valor": {
+    "aleatoria": 1.1104846426226644,
+    "max_varianza": 1.1757180270442813,
+    "kg_puntual": 1.1065470378203797,
+    "transporte_limite": 1.0978028091532754,
+    "transporte_K": 1.1065470378203797,
+    "kg_biblioteca": 1.1065470378203797
+   },
+   "segundos": {
+    "aleatoria": 0.0009452342987060547,
+    "max_varianza": 0.0006679058074951172,
+    "kg_puntual": 0.01007080078125,
+    "transporte_limite": 0.08333473205566407,
+    "transporte_K": 0.16706061363220215,
+    "kg_biblioteca": 0.8613402843475342
+   }
+  },
+  {
+   "seed": 3,
+   "escenario": "escala",
+   "oraculo": 1.338860887650344,
+   "P": 1.3738925403795665,
+   "valor": {
+    "aleatoria": 0.8134371028088101,
+    "max_varianza": 0.45924635204133013,
+    "kg_puntual": 0.49727218030468234,
+    "transporte_limite": 0.49727218030468234,
+    "transporte_K": 0.49727218030468234,
+    "kg_biblioteca": 0.49727218030468234
+   },
+   "segundos": {
+    "aleatoria": 0.0006107330322265625,
+    "max_varianza": 0.0007030010223388672,
+    "kg_puntual": 0.009180545806884766,
+    "transporte_limite": 0.2726718902587891,
+    "transporte_K": 0.30463690757751466,
+    "kg_biblioteca": 1.1345998287200927
+   }
+  },
+  {
+   "seed": 3,
+   "escenario": "armonico",
+   "oraculo": 1.4213060545294256,
+   "P": 1.3956529674234037,
+   "valor": {
+    "aleatoria": 1.0722833846829272,
+    "max_varianza": 1.0339814634483924,
+    "kg_puntual": 0.8695323843869407,
+    "transporte_limite": 0.8625978800273684,
+    "transporte_K": 0.8625978800273684,
+    "kg_biblioteca": 0.8625978800273684
+   },
+   "segundos": {
+    "aleatoria": 0.0006072521209716797,
+    "max_varianza": 0.00054168701171875,
+    "kg_puntual": 0.008683347702026367,
+    "transporte_limite": 0.12877359390258789,
+    "transporte_K": 0.15666255950927735,
+    "kg_biblioteca": 0.7471331596374512
+   }
+  },
+  {
+   "seed": 4,
+   "escenario": "bien",
+   "oraculo": 1.1261055245540428,
+   "P": 1.150672111733567,
+   "valor": {
+    "aleatoria": 0.23773198927063943,
+    "max_varianza": 0.8016102867412107,
+    "kg_puntual": 0.9672197856614889,
+    "transporte_limite": 0.9651958057442709,
+    "transporte_K": 0.9672197856614889,
+    "kg_biblioteca": 0.9672197856614889
+   },
+   "segundos": {
+    "aleatoria": 0.0005988597869873047,
+    "max_varianza": 0.0006523609161376953,
+    "kg_puntual": 0.008965492248535156,
+    "transporte_limite": 0.07184176445007324,
+    "transporte_K": 0.13444304466247559,
+    "kg_biblioteca": 0.8034667491912841
+   }
+  },
+  {
+   "seed": 4,
+   "escenario": "escala",
+   "oraculo": 1.2297439907084196,
+   "P": 1.3097614128649704,
+   "valor": {
+    "aleatoria": 0.26285092991766207,
+    "max_varianza": 0.5531356959826564,
+    "kg_puntual": 0.5470117083903394,
+    "transporte_limite": 0.5470117083903394,
+    "transporte_K": 0.5470117083903394,
+    "kg_biblioteca": 0.5470117083903394
+   },
+   "segundos": {
+    "aleatoria": 0.0007338523864746094,
+    "max_varianza": 0.0007893562316894532,
+    "kg_puntual": 0.009211349487304687,
+    "transporte_limite": 0.07264399528503418,
+    "transporte_K": 0.13683719635009767,
+    "kg_biblioteca": 0.6322133541107178
+   }
+  },
+  {
+   "seed": 4,
+   "escenario": "armonico",
+   "oraculo": 1.0823872149144949,
+   "P": 1.150672111733567,
+   "valor": {
+    "aleatoria": 0.3178759135876387,
+    "max_varianza": 0.8220694895537168,
+    "kg_puntual": 0.6868036927125637,
+    "transporte_limite": 0.6868036927125637,
+    "transporte_K": 0.6868036927125637,
+    "kg_biblioteca": 0.6868036927125637
+   },
+   "segundos": {
+    "aleatoria": 0.0005901813507080078,
+    "max_varianza": 0.0005962371826171875,
+    "kg_puntual": 0.00771174430847168,
+    "transporte_limite": 0.11231398582458496,
+    "transporte_K": 0.14439983367919923,
+    "kg_biblioteca": 0.7447006702423096
+   }
+  },
+  {
+   "seed": 5,
+   "escenario": "bien",
+   "oraculo": 1.5052702879261173,
+   "P": 1.5052921263295904,
+   "valor": {
+    "aleatoria": 1.2447898470459942,
+    "max_varianza": 1.4046580458702607,
+    "kg_puntual": 1.4148056611548792,
+    "transporte_limite": 1.411370926182479,
+    "transporte_K": 1.4148056611548792,
+    "kg_biblioteca": 1.4148056611548792
+   },
+   "segundos": {
+    "aleatoria": 0.0005118846893310547,
+    "max_varianza": 0.0004949569702148438,
+    "kg_puntual": 0.0079620361328125,
+    "transporte_limite": 0.04239597320556641,
+    "transporte_K": 0.07504739761352539,
+    "kg_biblioteca": 0.6132626056671142
+   }
+  },
+  {
+   "seed": 5,
+   "escenario": "escala",
+   "oraculo": 1.2181518223375374,
+   "P": 1.2354810372413279,
+   "valor": {
+    "aleatoria": 0.7545097742433674,
+    "max_varianza": 0.8951259676093309,
+    "kg_puntual": 0.813846230519875,
+    "transporte_limite": 0.8698985275976405,
+    "transporte_K": 0.813846230519875,
+    "kg_biblioteca": 0.8698985275976405
+   },
+   "segundos": {
+    "aleatoria": 0.0005763053894042968,
+    "max_varianza": 0.0004964351654052734,
+    "kg_puntual": 0.00716853141784668,
+    "transporte_limite": 0.12484545707702636,
+    "transporte_K": 0.16240148544311522,
+    "kg_biblioteca": 0.8270368576049805
+   }
+  },
+  {
+   "seed": 5,
+   "escenario": "armonico",
+   "oraculo": 1.5727782369808947,
+   "P": 1.5052921263295904,
+   "valor": {
+    "aleatoria": 1.3856189550766869,
+    "max_varianza": 1.532472253050864,
+    "kg_puntual": 1.479192177789489,
+    "transporte_limite": 1.479192177789489,
+    "transporte_K": 1.479192177789489,
+    "kg_biblioteca": 1.483690007695986
+   },
+   "segundos": {
+    "aleatoria": 0.0006114006042480469,
+    "max_varianza": 0.0005859851837158204,
+    "kg_puntual": 0.007334136962890625,
+    "transporte_limite": 0.04341554641723633,
+    "transporte_K": 0.08116064071655274,
+    "kg_biblioteca": 0.6798892498016358
+   }
+  },
+  {
+   "seed": 6,
+   "escenario": "bien",
+   "oraculo": 1.3204845081065044,
+   "P": 1.3481366235407135,
+   "valor": {
+    "aleatoria": 1.0568119685776098,
+    "max_varianza": 0.9990271832412227,
+    "kg_puntual": 1.241164881364741,
+    "transporte_limite": 1.241164881364741,
+    "transporte_K": 1.241164881364741,
+    "kg_biblioteca": 1.1808460003864418
+   },
+   "segundos": {
+    "aleatoria": 0.0005260944366455078,
+    "max_varianza": 0.0005153179168701172,
+    "kg_puntual": 0.007592201232910156,
+    "transporte_limite": 0.23610916137695312,
+    "transporte_K": 0.3142850399017334,
+    "kg_biblioteca": 1.022689151763916
+   }
+  },
+  {
+   "seed": 6,
+   "escenario": "escala",
+   "oraculo": 1.369970667711554,
+   "P": 1.4063340949200878,
+   "valor": {
+    "aleatoria": 1.0087822185089337,
+    "max_varianza": 1.021958984799125,
+    "kg_puntual": 0.9862558594209954,
+    "transporte_limite": 1.0296214834492776,
+    "transporte_K": 1.0296214834492776,
+    "kg_biblioteca": 1.027396569773118
+   },
+   "segundos": {
+    "aleatoria": 0.0005652904510498047,
+    "max_varianza": 0.0005757808685302734,
+    "kg_puntual": 0.007587337493896484,
+    "transporte_limite": 0.19633131027221679,
+    "transporte_K": 0.28640022277832033,
+    "kg_biblioteca": 0.9311130523681641
+   }
+  },
+  {
+   "seed": 6,
+   "escenario": "armonico",
+   "oraculo": 1.4429658412357065,
+   "P": 1.3481366235407135,
+   "valor": {
+    "aleatoria": 1.010555624609057,
+    "max_varianza": 1.0662768558523084,
+    "kg_puntual": 1.2216967976501807,
+    "transporte_limite": 1.0649929771743178,
+    "transporte_K": 1.0649929771743178,
+    "kg_biblioteca": 1.0994222062997525
+   },
+   "segundos": {
+    "aleatoria": 0.0006057262420654297,
+    "max_varianza": 0.0005903244018554688,
+    "kg_puntual": 0.008874273300170899,
+    "transporte_limite": 0.2454378604888916,
+    "transporte_K": 0.282686710357666,
+    "kg_biblioteca": 0.9265317440032959
+   }
+  },
+  {
+   "seed": 7,
+   "escenario": "bien",
+   "oraculo": 1.260531987261807,
+   "P": 1.2606483582046546,
+   "valor": {
+    "aleatoria": 1.078270788841743,
+    "max_varianza": 1.100560841838054,
+    "kg_puntual": 0.9238494965876178,
+    "transporte_limite": 0.9650389917590396,
+    "transporte_K": 0.9238494965876178,
+    "kg_biblioteca": 0.9650389917590396
+   },
+   "segundos": {
+    "aleatoria": 0.0007242679595947266,
+    "max_varianza": 0.0006537437438964844,
+    "kg_puntual": 0.008771848678588868,
+    "transporte_limite": 0.09270782470703125,
+    "transporte_K": 0.14844441413879395,
+    "kg_biblioteca": 0.6805744171142578
+   }
+  },
+  {
+   "seed": 7,
+   "escenario": "escala",
+   "oraculo": 1.2002862035533555,
+   "P": 1.237853807431692,
+   "valor": {
+    "aleatoria": 0.7279839978663689,
+    "max_varianza": 0.827693756422806,
+    "kg_puntual": 0.7415214463329545,
+    "transporte_limite": 0.7415214463329545,
+    "transporte_K": 0.7415214463329545,
+    "kg_biblioteca": 0.7415214463329545
+   },
+   "segundos": {
+    "aleatoria": 0.00048174858093261717,
+    "max_varianza": 0.0005606174468994141,
+    "kg_puntual": 0.0072174072265625,
+    "transporte_limite": 0.04938530921936035,
+    "transporte_K": 0.08848299980163574,
+    "kg_biblioteca": 0.5491196632385253
+   }
+  },
+  {
+   "seed": 7,
+   "escenario": "armonico",
+   "oraculo": 1.3319610884615227,
+   "P": 1.2606483582046546,
+   "valor": {
+    "aleatoria": 1.0759115642559747,
+    "max_varianza": 1.1550106262673132,
+    "kg_puntual": 1.0461057084754337,
+    "transporte_limite": 1.0461057084754337,
+    "transporte_K": 1.0461057084754337,
+    "kg_biblioteca": 1.0461057084754337
+   },
+   "segundos": {
+    "aleatoria": 0.00048389434814453123,
+    "max_varianza": 0.0005009174346923828,
+    "kg_puntual": 0.007171916961669922,
+    "transporte_limite": 0.05923295021057129,
+    "transporte_K": 0.09566259384155273,
+    "kg_biblioteca": 0.6308732032775879
+   }
+  },
+  {
+   "seed": 8,
+   "escenario": "bien",
+   "oraculo": 1.5364791127193531,
+   "P": 1.630940025957701,
+   "valor": {
+    "aleatoria": 1.0910645335778488,
+    "max_varianza": 1.1195038020085553,
+    "kg_puntual": 1.4113107684040296,
+    "transporte_limite": 1.3152345483377708,
+    "transporte_K": 1.4113107684040296,
+    "kg_biblioteca": 1.4241679172727868
+   },
+   "segundos": {
+    "aleatoria": 0.000484466552734375,
+    "max_varianza": 0.0004929542541503906,
+    "kg_puntual": 0.0068833351135253905,
+    "transporte_limite": 0.1078427791595459,
+    "transporte_K": 0.19351639747619628,
+    "kg_biblioteca": 0.6906758308410644
+   }
+  },
+  {
+   "seed": 8,
+   "escenario": "escala",
+   "oraculo": 1.372450597604073,
+   "P": 1.4632351120106957,
+   "valor": {
+    "aleatoria": 0.7121714451797527,
+    "max_varianza": 0.7993920865938573,
+    "kg_puntual": 0.9191275497997815,
+    "transporte_limite": 0.9774058678951054,
+    "transporte_K": 0.9323902104089301,
+    "kg_biblioteca": 0.9323902104089301
+   },
+   "segundos": {
+    "aleatoria": 0.0005540847778320312,
+    "max_varianza": 0.0005955219268798829,
+    "kg_puntual": 0.0076067447662353516,
+    "transporte_limite": 0.13249897956848145,
+    "transporte_K": 0.16968388557434083,
+    "kg_biblioteca": 0.7584374904632568
+   }
+  },
+  {
+   "seed": 8,
+   "escenario": "armonico",
+   "oraculo": 1.6077014788266741,
+   "P": 1.630940025957701,
+   "valor": {
+    "aleatoria": 1.1101184509717652,
+    "max_varianza": 1.0826153946861208,
+    "kg_puntual": 1.3708460240020397,
+    "transporte_limite": 1.500046578314958,
+    "transporte_K": 1.500046578314958,
+    "kg_biblioteca": 1.500046578314958
+   },
+   "segundos": {
+    "aleatoria": 0.0005362987518310547,
+    "max_varianza": 0.0005472660064697266,
+    "kg_puntual": 0.009575700759887696,
+    "transporte_limite": 0.20405278205871583,
+    "transporte_K": 0.22582082748413085,
+    "kg_biblioteca": 0.7082978248596191
+   }
+  },
+  {
+   "seed": 9,
+   "escenario": "bien",
+   "oraculo": 1.231472621030371,
+   "P": 1.240268701597123,
+   "valor": {
+    "aleatoria": 0.9151673971315825,
+    "max_varianza": 0.8650447185031211,
+    "kg_puntual": 0.9339270638636658,
+    "transporte_limite": 1.0450247179303103,
+    "transporte_K": 0.9339270638636658,
+    "kg_biblioteca": 0.9339270638636658
+   },
+   "segundos": {
+    "aleatoria": 0.0005435466766357422,
+    "max_varianza": 0.00048131942749023436,
+    "kg_puntual": 0.007300472259521485,
+    "transporte_limite": 0.0666114330291748,
+    "transporte_K": 0.09935903549194336,
+    "kg_biblioteca": 0.7325930118560791
+   }
+  },
+  {
+   "seed": 9,
+   "escenario": "escala",
+   "oraculo": 1.1220120915705867,
+   "P": 1.1734902806650016,
+   "valor": {
+    "aleatoria": 0.5886313938750634,
+    "max_varianza": 0.5799601893381543,
+    "kg_puntual": 0.45920485211501044,
+    "transporte_limite": 0.45920485211501044,
+    "transporte_K": 0.45920485211501044,
+    "kg_biblioteca": 0.45920485211501044
+   },
+   "segundos": {
+    "aleatoria": 0.0004825592041015625,
+    "max_varianza": 0.00048580169677734373,
+    "kg_puntual": 0.007005453109741211,
+    "transporte_limite": 0.05983490943908691,
+    "transporte_K": 0.0949732780456543,
+    "kg_biblioteca": 0.5282138824462891
+   }
+  },
+  {
+   "seed": 9,
+   "escenario": "armonico",
+   "oraculo": 1.2908244724705924,
+   "P": 1.240268701597123,
+   "valor": {
+    "aleatoria": 0.9860556747020435,
+    "max_varianza": 0.9538596444592735,
+    "kg_puntual": 0.775866182892371,
+    "transporte_limite": 1.1552596387598435,
+    "transporte_K": 1.1552596387598435,
+    "kg_biblioteca": 1.1171337053955366
+   },
+   "segundos": {
+    "aleatoria": 0.00067291259765625,
+    "max_varianza": 0.00048580169677734373,
+    "kg_puntual": 0.0070301532745361325,
+    "transporte_limite": 0.06601734161376953,
+    "transporte_K": 0.09994034767150879,
+    "kg_biblioteca": 0.9745542049407959
+   }
+  },
+  {
+   "seed": 10,
+   "escenario": "bien",
+   "oraculo": 1.2050568893192168,
+   "P": 1.217437503992982,
+   "valor": {
+    "aleatoria": 0.9010082275646918,
+    "max_varianza": 0.977186156024612,
+    "kg_puntual": 1.0265911898996671,
+    "transporte_limite": 1.0265911898996671,
+    "transporte_K": 1.0265911898996671,
+    "kg_biblioteca": 1.0521535517380278
+   },
+   "segundos": {
+    "aleatoria": 0.0006076335906982422,
+    "max_varianza": 0.000575113296508789,
+    "kg_puntual": 0.008050298690795899,
+    "transporte_limite": 0.233182954788208,
+    "transporte_K": 0.26126828193664553,
+    "kg_biblioteca": 0.9849176406860352
+   }
+  },
+  {
+   "seed": 10,
+   "escenario": "escala",
+   "oraculo": 1.1821048788801836,
+   "P": 1.2285896156400757,
+   "valor": {
+    "aleatoria": 0.5986674987843368,
+    "max_varianza": 0.0799624252939918,
+    "kg_puntual": 0.5583638771863205,
+    "transporte_limite": 0.5037377487383989,
+    "transporte_K": 0.34212500278867264,
+    "kg_biblioteca": 0.5061338862116669
+   },
+   "segundos": {
+    "aleatoria": 0.0004813671112060547,
+    "max_varianza": 0.0006677150726318359,
+    "kg_puntual": 0.007776880264282226,
+    "transporte_limite": 0.0613008975982666,
+    "transporte_K": 0.16378417015075683,
+    "kg_biblioteca": 0.8729223251342774
+   }
+  },
+  {
+   "seed": 10,
+   "escenario": "armonico",
+   "oraculo": 1.2697511260570826,
+   "P": 1.217437503992982,
+   "valor": {
+    "aleatoria": 0.9616704873858227,
+    "max_varianza": 1.121976665764676,
+    "kg_puntual": 0.9556603036269764,
+    "transporte_limite": 0.9128663308441587,
+    "transporte_K": 0.9616338686096542,
+    "kg_biblioteca": 0.9128663308441587
+   },
+   "segundos": {
+    "aleatoria": 0.0005272388458251953,
+    "max_varianza": 0.00048427581787109376,
+    "kg_puntual": 0.007031059265136719,
+    "transporte_limite": 0.2240053176879883,
+    "transporte_K": 0.2750866413116455,
+    "kg_biblioteca": 1.289376449584961
+   }
+  },
+  {
+   "seed": 11,
+   "escenario": "bien",
+   "oraculo": 0.9352514969255903,
+   "P": 0.9539513530562159,
+   "valor": {
+    "aleatoria": 0.2365001204761984,
+    "max_varianza": 0.524154764924326,
+    "kg_puntual": 0.4203864976926171,
+    "transporte_limite": 0.440923199422792,
+    "transporte_K": 0.440923199422792,
+    "kg_biblioteca": 0.38528857645804454
+   },
+   "segundos": {
+    "aleatoria": 0.0007898807525634766,
+    "max_varianza": 0.0007949352264404296,
+    "kg_puntual": 0.009198188781738281,
+    "transporte_limite": 0.23837661743164062,
+    "transporte_K": 0.30044193267822267,
+    "kg_biblioteca": 0.8941003322601319
+   }
+  },
+  {
+   "seed": 11,
+   "escenario": "escala",
+   "oraculo": 0.9627870480047078,
+   "P": 1.035561780958324,
+   "valor": {
+    "aleatoria": -0.17448170302284846,
+    "max_varianza": 0.1823830674156745,
+    "kg_puntual": 0.37856281348288534,
+    "transporte_limite": 0.39246692696847263,
+    "transporte_K": 0.39246692696847263,
+    "kg_biblioteca": 0.39246692696847263
+   },
+   "segundos": {
+    "aleatoria": 0.0007688522338867188,
+    "max_varianza": 0.0007543087005615235,
+    "kg_puntual": 0.008679342269897462,
+    "transporte_limite": 0.2501674652099609,
+    "transporte_K": 0.22998623847961425,
+    "kg_biblioteca": 0.8523711681365966
+   }
+  },
+  {
+   "seed": 11,
+   "escenario": "armonico",
+   "oraculo": 0.8053230029449538,
+   "P": 0.9539513530562159,
+   "valor": {
+    "aleatoria": -0.20704080391796287,
+    "max_varianza": 0.38958983301868144,
+    "kg_puntual": 0.4331638719769323,
+    "transporte_limite": 0.4331638719769323,
+    "transporte_K": 0.4331638719769323,
+    "kg_biblioteca": 0.4331638719769323
+   },
+   "segundos": {
+    "aleatoria": 0.0009569168090820312,
+    "max_varianza": 0.0006484031677246094,
+    "kg_puntual": 0.010000276565551757,
+    "transporte_limite": 0.2699913024902344,
+    "transporte_K": 0.3529928207397461,
+    "kg_biblioteca": 1.0188889503479004
+   }
+  },
+  {
+   "seed": 12,
+   "escenario": "bien",
+   "oraculo": 0.9746287526867157,
+   "P": 0.9956354059029611,
+   "valor": {
+    "aleatoria": 0.7334159401660421,
+    "max_varianza": 0.8188948640614564,
+    "kg_puntual": 0.7675458616271713,
+    "transporte_limite": 0.7799817694901243,
+    "transporte_K": 0.7675458616271713,
+    "kg_biblioteca": 0.7799817694901243
+   },
+   "segundos": {
+    "aleatoria": 0.0005386829376220703,
+    "max_varianza": 0.0008521556854248046,
+    "kg_puntual": 0.007795381546020508,
+    "transporte_limite": 0.25362415313720704,
+    "transporte_K": 0.30544252395629884,
+    "kg_biblioteca": 0.9231179237365723
+   }
+  },
+  {
+   "seed": 12,
+   "escenario": "escala",
+   "oraculo": 0.9646418521478288,
+   "P": 0.9954418953601516,
+   "valor": {
+    "aleatoria": 0.6023712815722964,
+    "max_varianza": 0.4280631485065964,
+    "kg_puntual": 0.5176501755061548,
+    "transporte_limite": 0.5176501755061548,
+    "transporte_K": 0.5176501755061548,
+    "kg_biblioteca": 0.5176501755061548
+   },
+   "segundos": {
+    "aleatoria": 0.0008734703063964844,
+    "max_varianza": 0.000521707534790039,
+    "kg_puntual": 0.007401895523071289,
+    "transporte_limite": 0.23766179084777833,
+    "transporte_K": 0.345853853225708,
+    "kg_biblioteca": 1.0106123447418214
+   }
+  },
+  {
+   "seed": 12,
+   "escenario": "armonico",
+   "oraculo": 0.9610994669677068,
+   "P": 0.9956354059029611,
+   "valor": {
+    "aleatoria": 0.6515091765317628,
+    "max_varianza": 0.8238969719496341,
+    "kg_puntual": 0.7729690436476402,
+    "transporte_limite": 0.9172739379196143,
+    "transporte_K": 0.7885602922440778,
+    "kg_biblioteca": 0.9172739379196143
+   },
+   "segundos": {
+    "aleatoria": 0.0006335258483886718,
+    "max_varianza": 0.0005558490753173828,
+    "kg_puntual": 0.008890533447265625,
+    "transporte_limite": 0.22068300247192382,
+    "transporte_K": 0.29465460777282715,
+    "kg_biblioteca": 1.0673840522766114
+   }
+  },
+  {
+   "seed": 13,
+   "escenario": "bien",
+   "oraculo": 1.2291086286540742,
+   "P": 1.266852556678283,
+   "valor": {
+    "aleatoria": 0.7466405493408631,
+    "max_varianza": 0.7254784813445122,
+    "kg_puntual": 0.9311022217917693,
+    "transporte_limite": 0.931197256030291,
+    "transporte_K": 0.931197256030291,
+    "kg_biblioteca": 0.931197256030291
+   },
+   "segundos": {
+    "aleatoria": 0.0005170822143554688,
+    "max_varianza": 0.0005315303802490235,
+    "kg_puntual": 0.007763385772705078,
+    "transporte_limite": 0.19610848426818847,
+    "transporte_K": 0.276090669631958,
+    "kg_biblioteca": 1.2242022514343263
+   }
+  },
+  {
+   "seed": 13,
+   "escenario": "escala",
+   "oraculo": 1.5270689098468981,
+   "P": 1.5725930487576192,
+   "valor": {
+    "aleatoria": 0.6550985208009308,
+    "max_varianza": 0.8634810083043776,
+    "kg_puntual": 1.0533924030896,
+    "transporte_limite": 1.0393281816926643,
+    "transporte_K": 1.0393281816926643,
+    "kg_biblioteca": 1.0393281816926643
+   },
+   "segundos": {
+    "aleatoria": 0.0006220817565917968,
+    "max_varianza": 0.0005426406860351562,
+    "kg_puntual": 0.007518863677978516,
+    "transporte_limite": 0.08494319915771484,
+    "transporte_K": 0.12383627891540527,
+    "kg_biblioteca": 0.6844459533691406
+   }
+  },
+  {
+   "seed": 13,
+   "escenario": "armonico",
+   "oraculo": 1.3281656256857026,
+   "P": 1.266852556678283,
+   "valor": {
+    "aleatoria": 0.8197410392652293,
+    "max_varianza": 0.770817652219959,
+    "kg_puntual": 1.0050306881401436,
+    "transporte_limite": 1.0050306881401436,
+    "transporte_K": 1.0050306881401436,
+    "kg_biblioteca": 1.0050306881401436
+   },
+   "segundos": {
+    "aleatoria": 0.0006547451019287109,
+    "max_varianza": 0.0007060527801513672,
+    "kg_puntual": 0.00880446434020996,
+    "transporte_limite": 0.13448848724365234,
+    "transporte_K": 0.19282035827636718,
+    "kg_biblioteca": 0.9625502586364746
+   }
+  },
+  {
+   "seed": 14,
+   "escenario": "bien",
+   "oraculo": 1.0555396275306639,
+   "P": 1.0570556786504988,
+   "valor": {
+    "aleatoria": 0.19532124208156723,
+    "max_varianza": 0.40151560655769697,
+    "kg_puntual": 0.3907269507046015,
+    "transporte_limite": 0.3907269507046015,
+    "transporte_K": 0.3907269507046015,
+    "kg_biblioteca": 0.3907269507046015
+   },
+   "segundos": {
+    "aleatoria": 0.0008570194244384765,
+    "max_varianza": 0.00074920654296875,
+    "kg_puntual": 0.010501432418823241,
+    "transporte_limite": 0.176505184173584,
+    "transporte_K": 0.16765012741088867,
+    "kg_biblioteca": 0.7773512363433838
+   }
+  },
+  {
+   "seed": 14,
+   "escenario": "escala",
+   "oraculo": 1.2446983007236239,
+   "P": 1.2590830131394832,
+   "valor": {
+    "aleatoria": 0.007705616141833875,
+    "max_varianza": 0.2885374796287692,
+    "kg_puntual": 0.07055130324415601,
+    "transporte_limite": 0.3755523402794725,
+    "transporte_K": 0.3755523402794725,
+    "kg_biblioteca": 0.3755523402794725
+   },
+   "segundos": {
+    "aleatoria": 0.0005272865295410156,
+    "max_varianza": 0.0005154609680175781,
+    "kg_puntual": 0.007504653930664062,
+    "transporte_limite": 0.11533598899841309,
+    "transporte_K": 0.20887231826782227,
+    "kg_biblioteca": 0.9744964599609375
+   }
+  },
+  {
+   "seed": 14,
+   "escenario": "armonico",
+   "oraculo": 1.1269804951513078,
+   "P": 1.0570556786504988,
+   "valor": {
+    "aleatoria": 0.02212537203705177,
+    "max_varianza": 0.36538662869152916,
+    "kg_puntual": 0.612737974460803,
+    "transporte_limite": 0.612737974460803,
+    "transporte_K": 0.612737974460803,
+    "kg_biblioteca": 0.612737974460803
+   },
+   "segundos": {
+    "aleatoria": 0.0005215644836425781,
+    "max_varianza": 0.0005710124969482422,
+    "kg_puntual": 0.007371759414672852,
+    "transporte_limite": 0.09287118911743164,
+    "transporte_K": 0.12934160232543945,
+    "kg_biblioteca": 1.2136725902557373
+   }
+  },
+  {
+   "seed": 15,
+   "escenario": "bien",
+   "oraculo": 1.0861335555228995,
+   "P": 1.0958693461341746,
+   "valor": {
+    "aleatoria": 0.6481526636002855,
+    "max_varianza": 0.6445680684374048,
+    "kg_puntual": 0.8487534667124417,
+    "transporte_limite": 0.8818390964689817,
+    "transporte_K": 0.8818390964689817,
+    "kg_biblioteca": 0.8487534667124417
+   },
+   "segundos": {
+    "aleatoria": 0.0005224704742431641,
+    "max_varianza": 0.0005855083465576172,
+    "kg_puntual": 0.0076544761657714845,
+    "transporte_limite": 0.1736982822418213,
+    "transporte_K": 0.20229120254516603,
+    "kg_biblioteca": 0.7998123168945312
+   }
+  },
+  {
+   "seed": 15,
+   "escenario": "escala",
+   "oraculo": 1.3045030287923267,
+   "P": 1.3362777550626257,
+   "valor": {
+    "aleatoria": 0.40106143211752193,
+    "max_varianza": 0.18050814146149047,
+    "kg_puntual": 0.6607706898466024,
+    "transporte_limite": 0.5852523679224774,
+    "transporte_K": 0.5852523679224774,
+    "kg_biblioteca": 0.6607706898466024
+   },
+   "segundos": {
+    "aleatoria": 0.0009962081909179687,
+    "max_varianza": 0.0009318351745605469,
+    "kg_puntual": 0.01071462631225586,
+    "transporte_limite": 0.34536080360412597,
+    "transporte_K": 0.39495325088500977,
+    "kg_biblioteca": 0.8359355449676513
+   }
+  },
+  {
+   "seed": 15,
+   "escenario": "armonico",
+   "oraculo": 0.9914788538004433,
+   "P": 1.0958693461341746,
+   "valor": {
+    "aleatoria": 0.2907122565912288,
+    "max_varianza": 0.6059405026377297,
+    "kg_puntual": 0.6257710253178332,
+    "transporte_limite": 0.6257710253178332,
+    "transporte_K": 0.6257710253178332,
+    "kg_biblioteca": 0.6257710253178332
+   },
+   "segundos": {
+    "aleatoria": 0.0005754470825195312,
+    "max_varianza": 0.0005877971649169922,
+    "kg_puntual": 0.0072955131530761715,
+    "transporte_limite": 0.11977019309997558,
+    "transporte_K": 0.16344327926635743,
+    "kg_biblioteca": 0.9565359592437744
+   }
+  },
+  {
+   "seed": 16,
+   "escenario": "bien",
+   "oraculo": 1.1863006475363915,
+   "P": 1.2393967390261795,
+   "valor": {
+    "aleatoria": 0.7227471920771128,
+    "max_varianza": 0.918908487469122,
+    "kg_puntual": 0.9624316136458642,
+    "transporte_limite": 0.9581036245235448,
+    "transporte_K": 0.9624316136458642,
+    "kg_biblioteca": 0.9581036245235448
+   },
+   "segundos": {
+    "aleatoria": 0.0009077072143554687,
+    "max_varianza": 0.0009788036346435546,
+    "kg_puntual": 0.008014631271362305,
+    "transporte_limite": 0.1767343521118164,
+    "transporte_K": 0.20330610275268554,
+    "kg_biblioteca": 0.8234846591949463
+   }
+  },
+  {
+   "seed": 16,
+   "escenario": "escala",
+   "oraculo": 1.4365861644292526,
+   "P": 1.4682007924922962,
+   "valor": {
+    "aleatoria": 0.8524533223796265,
+    "max_varianza": 1.1834502298474963,
+    "kg_puntual": 0.8994924798542631,
+    "transporte_limite": 1.211794000959976,
+    "transporte_K": 1.213367531904915,
+    "kg_biblioteca": 1.213367531904915
+   },
+   "segundos": {
+    "aleatoria": 0.0007619857788085938,
+    "max_varianza": 0.0004981040954589843,
+    "kg_puntual": 0.007973527908325196,
+    "transporte_limite": 0.1604458808898926,
+    "transporte_K": 0.23356523513793945,
+    "kg_biblioteca": 0.934775972366333
+   }
+  },
+  {
+   "seed": 16,
+   "escenario": "armonico",
+   "oraculo": 1.291893707229638,
+   "P": 1.2393967390261795,
+   "valor": {
+    "aleatoria": 1.0799504121924381,
+    "max_varianza": 1.0892639690020949,
+    "kg_puntual": 1.0709299498987128,
+    "transporte_limite": 1.0709299498987128,
+    "transporte_K": 1.0709299498987128,
+    "kg_biblioteca": 1.0709299498987128
+   },
+   "segundos": {
+    "aleatoria": 0.0009405136108398438,
+    "max_varianza": 0.0008989810943603515,
+    "kg_puntual": 0.010435247421264648,
+    "transporte_limite": 0.19076981544494628,
+    "transporte_K": 0.2315605640411377,
+    "kg_biblioteca": 0.9687113761901855
+   }
+  },
+  {
+   "seed": 17,
+   "escenario": "bien",
+   "oraculo": 1.6760981479746984,
+   "P": 1.6845648226990888,
+   "valor": {
+    "aleatoria": 1.1806321116530334,
+    "max_varianza": 1.2037453844779238,
+    "kg_puntual": 1.29323404042372,
+    "transporte_limite": 1.471427202067536,
+    "transporte_K": 1.29323404042372,
+    "kg_biblioteca": 1.29323404042372
+   },
+   "segundos": {
+    "aleatoria": 0.0005855560302734375,
+    "max_varianza": 0.0006545543670654297,
+    "kg_puntual": 0.008583545684814453,
+    "transporte_limite": 0.188720703125,
+    "transporte_K": 0.2044764518737793,
+    "kg_biblioteca": 0.9347277164459229
+   }
+  },
+  {
+   "seed": 17,
+   "escenario": "escala",
+   "oraculo": 1.2534582529591503,
+   "P": 1.2837694953483807,
+   "valor": {
+    "aleatoria": 0.7719084364967848,
+    "max_varianza": 0.0339593046322961,
+    "kg_puntual": 0.9542419983623971,
+    "transporte_limite": 0.9542419983623971,
+    "transporte_K": 0.9542419983623971,
+    "kg_biblioteca": 0.9542419983623971
+   },
+   "segundos": {
+    "aleatoria": 0.0006456375122070312,
+    "max_varianza": 0.0008366584777832031,
+    "kg_puntual": 0.00916275978088379,
+    "transporte_limite": 0.32677593231201174,
+    "transporte_K": 0.39402022361755373,
+    "kg_biblioteca": 1.3058838844299316
+   }
+  },
+  {
+   "seed": 17,
+   "escenario": "armonico",
+   "oraculo": 1.7992451604194415,
+   "P": 1.6845648226990888,
+   "valor": {
+    "aleatoria": 1.1746740816550065,
+    "max_varianza": 1.0297094104301245,
+    "kg_puntual": 1.4219568439351868,
+    "transporte_limite": 1.4219568439351868,
+    "transporte_K": 1.4258403400890591,
+    "kg_biblioteca": 1.4258403400890591
+   },
+   "segundos": {
+    "aleatoria": 0.0005280494689941407,
+    "max_varianza": 0.0005514621734619141,
+    "kg_puntual": 0.007856178283691406,
+    "transporte_limite": 0.19286746978759767,
+    "transporte_K": 0.26214280128479006,
+    "kg_biblioteca": 1.2472839832305909
+   }
+  },
+  {
+   "seed": 18,
+   "escenario": "bien",
+   "oraculo": 1.2821520571315106,
+   "P": 1.301960160647193,
+   "valor": {
+    "aleatoria": 0.6732874575747134,
+    "max_varianza": 1.0485124377341286,
+    "kg_puntual": 1.0161357772576691,
+    "transporte_limite": 1.0161357772576691,
+    "transporte_K": 1.0161357772576691,
+    "kg_biblioteca": 1.0161357772576691
+   },
+   "segundos": {
+    "aleatoria": 0.0005034923553466797,
+    "max_varianza": 0.0007436275482177734,
+    "kg_puntual": 0.008329534530639648,
+    "transporte_limite": 0.24423179626464844,
+    "transporte_K": 0.28772759437561035,
+    "kg_biblioteca": 0.8200032711029053
+   }
+  },
+  {
+   "seed": 18,
+   "escenario": "escala",
+   "oraculo": 1.354601327293441,
+   "P": 1.3990461855514096,
+   "valor": {
+    "aleatoria": 0.6041113784544178,
+    "max_varianza": 0.7578880513108418,
+    "kg_puntual": 0.7373286271952597,
+    "transporte_limite": 0.7667437990268238,
+    "transporte_K": 0.7373286271952597,
+    "kg_biblioteca": 0.8003034513294519
+   },
+   "segundos": {
+    "aleatoria": 0.0005180835723876953,
+    "max_varianza": 0.0005236625671386719,
+    "kg_puntual": 0.008201074600219727,
+    "transporte_limite": 0.1570352554321289,
+    "transporte_K": 0.23139476776123047,
+    "kg_biblioteca": 0.8408175468444824
+   }
+  },
+  {
+   "seed": 18,
+   "escenario": "armonico",
+   "oraculo": 1.39365114006576,
+   "P": 1.301960160647193,
+   "valor": {
+    "aleatoria": 0.7928996318304022,
+    "max_varianza": 1.020713896642803,
+    "kg_puntual": 0.9843751851999886,
+    "transporte_limite": 0.9843751851999886,
+    "transporte_K": 0.9843751851999886,
+    "kg_biblioteca": 0.9843751851999886
+   },
+   "segundos": {
+    "aleatoria": 0.0007812023162841797,
+    "max_varianza": 0.0006412029266357422,
+    "kg_puntual": 0.008110570907592773,
+    "transporte_limite": 0.254697322845459,
+    "transporte_K": 0.33088068962097167,
+    "kg_biblioteca": 1.2360305786132812
+   }
+  },
+  {
+   "seed": 19,
+   "escenario": "bien",
+   "oraculo": 1.5137423977811375,
+   "P": 1.537808005152717,
+   "valor": {
+    "aleatoria": 1.4251998119220095,
+    "max_varianza": 1.3946685332210293,
+    "kg_puntual": 1.333883025245997,
+    "transporte_limite": 1.2674604812359638,
+    "transporte_K": 1.2517289667227987,
+    "kg_biblioteca": 1.307283593195295
+   },
+   "segundos": {
+    "aleatoria": 0.0006883144378662109,
+    "max_varianza": 0.0009836196899414063,
+    "kg_puntual": 0.011792659759521484,
+    "transporte_limite": 0.07117018699645997,
+    "transporte_K": 0.11603565216064453,
+    "kg_biblioteca": 1.0116746425628662
+   }
+  },
+  {
+   "seed": 19,
+   "escenario": "escala",
+   "oraculo": 1.2568989901460046,
+   "P": 1.3018081325456117,
+   "valor": {
+    "aleatoria": 0.866507236637201,
+    "max_varianza": 0.9885600665967406,
+    "kg_puntual": 0.9558993036028196,
+    "transporte_limite": 0.9312610041632917,
+    "transporte_K": 0.922710161495197,
+    "kg_biblioteca": 0.922710161495197
+   },
+   "segundos": {
+    "aleatoria": 0.0009400367736816407,
+    "max_varianza": 0.0008304595947265625,
+    "kg_puntual": 0.009040355682373047,
+    "transporte_limite": 0.09075303077697754,
+    "transporte_K": 0.13952341079711914,
+    "kg_biblioteca": 1.0037050724029541
+   }
+  },
+  {
+   "seed": 19,
+   "escenario": "armonico",
+   "oraculo": 1.5330947391334342,
+   "P": 1.537808005152717,
+   "valor": {
+    "aleatoria": 1.3853286595439642,
+    "max_varianza": 1.3988268199719052,
+    "kg_puntual": 1.2998325569583682,
+    "transporte_limite": 1.2071654092727564,
+    "transporte_K": 1.2210729772366002,
+    "kg_biblioteca": 1.2071654092727564
+   },
+   "segundos": {
+    "aleatoria": 0.0008786201477050781,
+    "max_varianza": 0.0008508682250976563,
+    "kg_puntual": 0.009888601303100587,
+    "transporte_limite": 0.08582062721252441,
+    "transporte_K": 0.1432866096496582,
+    "kg_biblioteca": 0.863765811920166
+   }
+  },
+  {
+   "seed": 20,
+   "escenario": "bien",
+   "oraculo": 1.7222550709069577,
+   "P": 1.7227997464687603,
+   "valor": {
+    "aleatoria": 1.1687680987003373,
+    "max_varianza": 1.4538980745643924,
+    "kg_puntual": 1.6533318444804164,
+    "transporte_limite": 1.6533318444804164,
+    "transporte_K": 1.6533318444804164,
+    "kg_biblioteca": 1.6508168872793325
+   },
+   "segundos": {
+    "aleatoria": 0.0009626388549804687,
+    "max_varianza": 0.0008225440979003906,
+    "kg_puntual": 0.010223102569580079,
+    "transporte_limite": 0.07200984954833985,
+    "transporte_K": 0.1322089195251465,
+    "kg_biblioteca": 0.7191727161407471
+   }
+  },
+  {
+   "seed": 20,
+   "escenario": "escala",
+   "oraculo": 1.3059199915657906,
+   "P": 1.4244085571937535,
+   "valor": {
+    "aleatoria": 0.4033863905925117,
+    "max_varianza": 0.5088169002551044,
+    "kg_puntual": 0.7369523712115021,
+    "transporte_limite": 0.7369523712115021,
+    "transporte_K": 0.7369523712115021,
+    "kg_biblioteca": 0.7311367672962161
+   },
+   "segundos": {
+    "aleatoria": 0.000623321533203125,
+    "max_varianza": 0.0007380008697509766,
+    "kg_puntual": 0.007806205749511718,
+    "transporte_limite": 0.10977559089660645,
+    "transporte_K": 0.13124346733093262,
+    "kg_biblioteca": 1.0596982479095458
+   }
+  },
+  {
+   "seed": 20,
+   "escenario": "armonico",
+   "oraculo": 1.7761045402477393,
+   "P": 1.7227997464687603,
+   "valor": {
+    "aleatoria": 1.1682149900931742,
+    "max_varianza": 1.4575013226664102,
+    "kg_puntual": 1.7059047938864298,
+    "transporte_limite": 1.7059047938864298,
+    "transporte_K": 1.7059047938864298,
+    "kg_biblioteca": 1.7059047938864298
+   },
+   "segundos": {
+    "aleatoria": 0.0006508350372314454,
+    "max_varianza": 0.0006161212921142578,
+    "kg_puntual": 0.007777261734008789,
+    "transporte_limite": 0.05191192626953125,
+    "transporte_K": 0.09809298515319824,
+    "kg_biblioteca": 0.7579820156097412
+   }
+  },
+  {
+   "seed": 21,
+   "escenario": "bien",
+   "oraculo": 1.4006252250438844,
+   "P": 1.4093775215837399,
+   "valor": {
+    "aleatoria": 1.2405746748239699,
+    "max_varianza": 1.000214001648486,
+    "kg_puntual": 1.0110391818828646,
+    "transporte_limite": 1.03563549571955,
+    "transporte_K": 1.0110391818828646,
+    "kg_biblioteca": 1.068494719988644
+   },
+   "segundos": {
+    "aleatoria": 0.0010601997375488282,
+    "max_varianza": 0.0009449005126953125,
+    "kg_puntual": 0.009228849411010742,
+    "transporte_limite": 0.09960741996765136,
+    "transporte_K": 0.16442790031433105,
+    "kg_biblioteca": 1.1486266613006593
+   }
+  },
+  {
+   "seed": 21,
+   "escenario": "escala",
+   "oraculo": 1.316668062180558,
+   "P": 1.3566718416526813,
+   "valor": {
+    "aleatoria": 0.8436964836695544,
+    "max_varianza": 0.8495554521098927,
+    "kg_puntual": 0.7781431857863194,
+    "transporte_limite": 0.7799841125038935,
+    "transporte_K": 0.7799841125038935,
+    "kg_biblioteca": 0.7799841125038935
+   },
+   "segundos": {
+    "aleatoria": 0.001454305648803711,
+    "max_varianza": 0.0006140232086181641,
+    "kg_puntual": 0.009998798370361328,
+    "transporte_limite": 0.0737149715423584,
+    "transporte_K": 0.11970663070678711,
+    "kg_biblioteca": 0.9975452423095703
+   }
+  },
+  {
+   "seed": 21,
+   "escenario": "armonico",
+   "oraculo": 1.2705823567355092,
+   "P": 1.4093775215837399,
+   "valor": {
+    "aleatoria": 1.111218452366598,
+    "max_varianza": 1.0013130716163934,
+    "kg_puntual": 1.0447625012229556,
+    "transporte_limite": 1.186030022454226,
+    "transporte_K": 1.0789788134435527,
+    "kg_biblioteca": 1.186030022454226
+   },
+   "segundos": {
+    "aleatoria": 0.0008889675140380859,
+    "max_varianza": 0.0008466720581054687,
+    "kg_puntual": 0.010382652282714844,
+    "transporte_limite": 0.17544426918029785,
+    "transporte_K": 0.14614348411560057,
+    "kg_biblioteca": 1.202689027786255
+   }
+  },
+  {
+   "seed": 22,
+   "escenario": "bien",
+   "oraculo": 1.4220569166593502,
+   "P": 1.4256679313475902,
+   "valor": {
+    "aleatoria": 1.1599879659855588,
+    "max_varianza": 1.244807347191957,
+    "kg_puntual": 1.2282880839699495,
+    "transporte_limite": 1.2282880839699495,
+    "transporte_K": 1.2282880839699495,
+    "kg_biblioteca": 1.2282880839699495
+   },
+   "segundos": {
+    "aleatoria": 0.0005265235900878906,
+    "max_varianza": 0.0006855964660644531,
+    "kg_puntual": 0.00750422477722168,
+    "transporte_limite": 0.037076711654663086,
+    "transporte_K": 0.09469332695007324,
+    "kg_biblioteca": 0.7100835800170898
+   }
+  },
+  {
+   "seed": 22,
+   "escenario": "escala",
+   "oraculo": 1.241196839474206,
+   "P": 1.2938078781892468,
+   "valor": {
+    "aleatoria": 0.6411340373299605,
+    "max_varianza": 0.8027600739878656,
+    "kg_puntual": 0.46389129480721625,
+    "transporte_limite": 0.5415085721465601,
+    "transporte_K": 0.46389129480721625,
+    "kg_biblioteca": 0.46389129480721625
+   },
+   "segundos": {
+    "aleatoria": 0.0006222724914550781,
+    "max_varianza": 0.0006514549255371094,
+    "kg_puntual": 0.008930826187133789,
+    "transporte_limite": 0.2719919204711914,
+    "transporte_K": 0.2721251010894775,
+    "kg_biblioteca": 1.1796610355377197
+   }
+  },
+  {
+   "seed": 22,
+   "escenario": "armonico",
+   "oraculo": 1.6369566489195662,
+   "P": 1.4256679313475902,
+   "valor": {
+    "aleatoria": 0.9859241086455459,
+    "max_varianza": 1.3153067157639429,
+    "kg_puntual": 1.3208351154113338,
+    "transporte_limite": 1.2528553226949166,
+    "transporte_K": 1.2528553226949166,
+    "kg_biblioteca": 1.2528553226949166
+   },
+   "segundos": {
+    "aleatoria": 0.0009882450103759766,
+    "max_varianza": 0.0008550167083740234,
+    "kg_puntual": 0.011337852478027344,
+    "transporte_limite": 0.0863065242767334,
+    "transporte_K": 0.1536625385284424,
+    "kg_biblioteca": 1.0753008842468261
+   }
+  },
+  {
+   "seed": 23,
+   "escenario": "bien",
+   "oraculo": 0.8507292094457666,
+   "P": 0.8535526088819783,
+   "valor": {
+    "aleatoria": 0.421960131400009,
+    "max_varianza": 0.7071263357028973,
+    "kg_puntual": 0.7651712063854221,
+    "transporte_limite": 0.7651712063854221,
+    "transporte_K": 0.7651712063854221,
+    "kg_biblioteca": 0.7651712063854221
+   },
+   "segundos": {
+    "aleatoria": 0.0005521774291992188,
+    "max_varianza": 0.0005383014678955079,
+    "kg_puntual": 0.007712554931640625,
+    "transporte_limite": 0.29280996322631836,
+    "transporte_K": 0.3316338062286377,
+    "kg_biblioteca": 1.0465994834899903
+   }
+  },
+  {
+   "seed": 23,
+   "escenario": "escala",
+   "oraculo": 0.7636786122422009,
+   "P": 0.7965823840545592,
+   "valor": {
+    "aleatoria": 0.366496363212009,
+    "max_varianza": 0.3491479095707281,
+    "kg_puntual": 0.3657663076079566,
+    "transporte_limite": 0.4401362439318584,
+    "transporte_K": 0.4401362439318584,
+    "kg_biblioteca": 0.4401362439318584
+   },
+   "segundos": {
+    "aleatoria": 0.0008508682250976563,
+    "max_varianza": 0.000836181640625,
+    "kg_puntual": 0.010055017471313477,
+    "transporte_limite": 0.3329660415649414,
+    "transporte_K": 0.39987664222717284,
+    "kg_biblioteca": 1.0093930244445801
+   }
+  },
+  {
+   "seed": 23,
+   "escenario": "armonico",
+   "oraculo": 0.9315036379424664,
+   "P": 0.8535526088819783,
+   "valor": {
+    "aleatoria": 0.18899962384741537,
+    "max_varianza": 0.5221655696533448,
+    "kg_puntual": 0.8079860625188909,
+    "transporte_limite": 0.8079860625188909,
+    "transporte_K": 0.8079860625188909,
+    "kg_biblioteca": 0.8073173252420022
+   },
+   "segundos": {
+    "aleatoria": 0.0005454063415527344,
+    "max_varianza": 0.0005198478698730469,
+    "kg_puntual": 0.008070564270019532,
+    "transporte_limite": 0.1474576473236084,
+    "transporte_K": 0.21604666709899903,
+    "kg_biblioteca": 1.2084200859069825
+   }
+  },
+  {
+   "seed": 24,
+   "escenario": "bien",
+   "oraculo": 1.1107496210510366,
+   "P": 1.1134677144528982,
+   "valor": {
+    "aleatoria": 0.806386050388519,
+    "max_varianza": 0.7528694814803433,
+    "kg_puntual": 0.9594450707219017,
+    "transporte_limite": 0.9594450707219017,
+    "transporte_K": 0.9594450707219017,
+    "kg_biblioteca": 0.9594450707219017
+   },
+   "segundos": {
+    "aleatoria": 0.0007236003875732422,
+    "max_varianza": 0.0007144451141357422,
+    "kg_puntual": 0.009670448303222657,
+    "transporte_limite": 0.33983502388000486,
+    "transporte_K": 0.3302934169769287,
+    "kg_biblioteca": 0.8758907794952393
+   }
+  },
+  {
+   "seed": 24,
+   "escenario": "escala",
+   "oraculo": 0.9989581294290348,
+   "P": 1.020901680457392,
+   "valor": {
+    "aleatoria": 0.5243479015305889,
+    "max_varianza": 0.0609861396139941,
+    "kg_puntual": 0.2113087725364194,
+    "transporte_limite": 0.2140020203546952,
+    "transporte_K": 0.2113087725364194,
+    "kg_biblioteca": 0.2113087725364194
+   },
+   "segundos": {
+    "aleatoria": 0.0008009910583496094,
+    "max_varianza": 0.0007581710815429688,
+    "kg_puntual": 0.009739160537719727,
+    "transporte_limite": 0.3241233825683594,
+    "transporte_K": 0.3810532569885254,
+    "kg_biblioteca": 1.1769492149353027
+   }
+  },
+  {
+   "seed": 24,
+   "escenario": "armonico",
+   "oraculo": 1.1448128002091962,
+   "P": 1.1134677144528982,
+   "valor": {
+    "aleatoria": 0.7732752033017583,
+    "max_varianza": 0.6891765899313635,
+    "kg_puntual": 0.8517728376067205,
+    "transporte_limite": 0.5320544541693962,
+    "transporte_K": 0.8517728376067205,
+    "kg_biblioteca": 0.8517728376067205
+   },
+   "segundos": {
+    "aleatoria": 0.0006438732147216797,
+    "max_varianza": 0.0005490303039550782,
+    "kg_puntual": 0.007761144638061523,
+    "transporte_limite": 0.16779608726501466,
+    "transporte_K": 0.24906644821166993,
+    "kg_biblioteca": 0.9286515712738037
+   }
+  },
+  {
+   "seed": 25,
+   "escenario": "bien",
+   "oraculo": 1.5997181968749605,
+   "P": 1.600307087359206,
+   "valor": {
+    "aleatoria": 1.3699458061228569,
+    "max_varianza": 1.4923340407494843,
+    "kg_puntual": 1.50041511755381,
+    "transporte_limite": 1.50041511755381,
+    "transporte_K": 1.50041511755381,
+    "kg_biblioteca": 1.50041511755381
+   },
+   "segundos": {
+    "aleatoria": 0.0007788658142089844,
+    "max_varianza": 0.0007148265838623046,
+    "kg_puntual": 0.009804821014404297,
+    "transporte_limite": 0.06761236190795898,
+    "transporte_K": 0.1037938117980957,
+    "kg_biblioteca": 0.8528403282165528
+   }
+  },
+  {
+   "seed": 25,
+   "escenario": "escala",
+   "oraculo": 1.2685656460620647,
+   "P": 1.299602911858623,
+   "valor": {
+    "aleatoria": 0.8074192463476462,
+    "max_varianza": 0.3339895036917321,
+    "kg_puntual": 0.7823755266665731,
+    "transporte_limite": 0.8050491882346604,
+    "transporte_K": 0.7823755266665731,
+    "kg_biblioteca": 0.7823755266665731
+   },
+   "segundos": {
+    "aleatoria": 0.0005016326904296875,
+    "max_varianza": 0.0005032539367675782,
+    "kg_puntual": 0.008004426956176758,
+    "transporte_limite": 0.1553797245025635,
+    "transporte_K": 0.1877924919128418,
+    "kg_biblioteca": 0.9799506187438964
+   }
+  },
+  {
+   "seed": 25,
+   "escenario": "armonico",
+   "oraculo": 1.5676231347928824,
+   "P": 1.600307087359206,
+   "valor": {
+    "aleatoria": 1.2696204435314165,
+    "max_varianza": 1.386771740767401,
+    "kg_puntual": 1.347978414074638,
+    "transporte_limite": 1.347978414074638,
+    "transporte_K": 1.347978414074638,
+    "kg_biblioteca": 1.347978414074638
+   },
+   "segundos": {
+    "aleatoria": 0.0006035327911376953,
+    "max_varianza": 0.0006866931915283203,
+    "kg_puntual": 0.008985376358032227,
+    "transporte_limite": 0.03048858642578125,
+    "transporte_K": 0.08964352607727051,
+    "kg_biblioteca": 0.7506196975708008
+   }
+  },
+  {
+   "seed": 26,
+   "escenario": "bien",
+   "oraculo": 1.0909344856216292,
+   "P": 1.09839704114522,
+   "valor": {
+    "aleatoria": 0.8304384692629105,
+    "max_varianza": 0.8502185838682113,
+    "kg_puntual": 0.8957223691483724,
+    "transporte_limite": 0.9142760749209616,
+    "transporte_K": 0.9142760749209616,
+    "kg_biblioteca": 0.9142760749209616
+   },
+   "segundos": {
+    "aleatoria": 0.0007143974304199219,
+    "max_varianza": 0.0007062911987304688,
+    "kg_puntual": 0.008366918563842774,
+    "transporte_limite": 0.1817180633544922,
+    "transporte_K": 0.17580223083496094,
+    "kg_biblioteca": 0.9329164505004883
+   }
+  },
+  {
+   "seed": 26,
+   "escenario": "escala",
+   "oraculo": 1.131319475860647,
+   "P": 1.1408898982975801,
+   "valor": {
+    "aleatoria": 0.8281867803086878,
+    "max_varianza": 0.8926314564179723,
+    "kg_puntual": 0.8997042256728629,
+    "transporte_limite": 0.9064822208327187,
+    "transporte_K": 0.9064822208327187,
+    "kg_biblioteca": 0.8921821848261053
+   },
+   "segundos": {
+    "aleatoria": 0.0010291099548339843,
+    "max_varianza": 0.0009378910064697266,
+    "kg_puntual": 0.010726022720336913,
+    "transporte_limite": 0.10731544494628906,
+    "transporte_K": 0.14042978286743163,
+    "kg_biblioteca": 0.7461274623870849
+   }
+  },
+  {
+   "seed": 26,
+   "escenario": "armonico",
+   "oraculo": 1.2111233801948789,
+   "P": 1.09839704114522,
+   "valor": {
+    "aleatoria": 0.8383485204137207,
+    "max_varianza": 0.7262150832227618,
+    "kg_puntual": 0.5753239768791951,
+    "transporte_limite": 0.5753239768791951,
+    "transporte_K": 0.5753239768791951,
+    "kg_biblioteca": 0.5753239768791951
+   },
+   "segundos": {
+    "aleatoria": 0.0008014678955078125,
+    "max_varianza": 0.0008085727691650391,
+    "kg_puntual": 0.007382392883300781,
+    "transporte_limite": 0.12744622230529784,
+    "transporte_K": 0.15879216194152831,
+    "kg_biblioteca": 0.6986847400665284
+   }
+  },
+  {
+   "seed": 27,
+   "escenario": "bien",
+   "oraculo": 1.0206847131863563,
+   "P": 1.040305218113438,
+   "valor": {
+    "aleatoria": 0.45064898302264633,
+    "max_varianza": 0.5681637978253022,
+    "kg_puntual": 0.8483038214388832,
+    "transporte_limite": 0.8483038214388832,
+    "transporte_K": 0.8483038214388832,
+    "kg_biblioteca": 0.8483038214388832
+   },
+   "segundos": {
+    "aleatoria": 0.0006462574005126953,
+    "max_varianza": 0.0006210803985595703,
+    "kg_puntual": 0.008281707763671875,
+    "transporte_limite": 0.18473477363586427,
+    "transporte_K": 0.19543900489807128,
+    "kg_biblioteca": 0.7237575054168701
+   }
+  },
+  {
+   "seed": 27,
+   "escenario": "escala",
+   "oraculo": 1.033217900794583,
+   "P": 1.2752764326402675,
+   "valor": {
+    "aleatoria": 0.3621203210277314,
+    "max_varianza": 0.39579138548499043,
+    "kg_puntual": 0.34495041803265825,
+    "transporte_limite": 0.34495041803265825,
+    "transporte_K": 0.34495041803265825,
+    "kg_biblioteca": 0.33138880946237426
+   },
+   "segundos": {
+    "aleatoria": 0.0006811141967773438,
+    "max_varianza": 0.0006169795989990235,
+    "kg_puntual": 0.008057022094726562,
+    "transporte_limite": 0.2275327205657959,
+    "transporte_K": 0.3090606689453125,
+    "kg_biblioteca": 1.1454136848449707
+   }
+  },
+  {
+   "seed": 27,
+   "escenario": "armonico",
+   "oraculo": 0.9789886869244697,
+   "P": 1.040305218113438,
+   "valor": {
+    "aleatoria": 0.49655479182021434,
+    "max_varianza": 0.5763146404728113,
+    "kg_puntual": 0.9241456214861763,
+    "transporte_limite": 0.9241456214861763,
+    "transporte_K": 0.9241456214861763,
+    "kg_biblioteca": 0.9241456214861763
+   },
+   "segundos": {
+    "aleatoria": 0.0005028247833251953,
+    "max_varianza": 0.0005086898803710937,
+    "kg_puntual": 0.007058191299438477,
+    "transporte_limite": 0.14580726623535156,
+    "transporte_K": 0.2313070297241211,
+    "kg_biblioteca": 0.9189757347106934
+   }
+  },
+  {
+   "seed": 28,
+   "escenario": "bien",
+   "oraculo": 1.123531831367481,
+   "P": 1.1377095616654542,
+   "valor": {
+    "aleatoria": 0.9921365596912655,
+    "max_varianza": 0.7577312461058223,
+    "kg_puntual": 0.8468372318213312,
+    "transporte_limite": 0.9651229275174991,
+    "transporte_K": 0.8468372318213312,
+    "kg_biblioteca": 0.8468372318213312
+   },
+   "segundos": {
+    "aleatoria": 0.0005969047546386719,
+    "max_varianza": 0.0005688190460205079,
+    "kg_puntual": 0.008748292922973633,
+    "transporte_limite": 0.06966361999511719,
+    "transporte_K": 0.099212646484375,
+    "kg_biblioteca": 0.7334137916564941
+   }
+  },
+  {
+   "seed": 28,
+   "escenario": "escala",
+   "oraculo": 1.1406640122813252,
+   "P": 1.210651588000442,
+   "valor": {
+    "aleatoria": 0.3523195313301453,
+    "max_varianza": 0.22366138095003846,
+    "kg_puntual": 0.25635853072076153,
+    "transporte_limite": 0.25635853072076153,
+    "transporte_K": 0.25635853072076153,
+    "kg_biblioteca": 0.20578163059549837
+   },
+   "segundos": {
+    "aleatoria": 0.0007493019104003907,
+    "max_varianza": 0.0007116317749023438,
+    "kg_puntual": 0.008376073837280274,
+    "transporte_limite": 0.04544382095336914,
+    "transporte_K": 0.08110365867614747,
+    "kg_biblioteca": 0.9482497215270996
+   }
+  },
+  {
+   "seed": 28,
+   "escenario": "armonico",
+   "oraculo": 1.0834157328159026,
+   "P": 1.1377095616654542,
+   "valor": {
+    "aleatoria": 0.8927157090694259,
+    "max_varianza": 0.7863362145586997,
+    "kg_puntual": 0.9340201431893909,
+    "transporte_limite": 0.9340201431893909,
+    "transporte_K": 0.9340201431893909,
+    "kg_biblioteca": 0.9340201431893909
+   },
+   "segundos": {
+    "aleatoria": 0.0005827903747558594,
+    "max_varianza": 0.000731801986694336,
+    "kg_puntual": 0.00796041488647461,
+    "transporte_limite": 0.055276346206665036,
+    "transporte_K": 0.09597434997558593,
+    "kg_biblioteca": 0.6183243274688721
+   }
+  },
+  {
+   "seed": 29,
+   "escenario": "bien",
+   "oraculo": 1.4959553643054786,
+   "P": 1.5166991137992527,
+   "valor": {
+    "aleatoria": 1.2238543068885166,
+    "max_varianza": 1.1222216802117781,
+    "kg_puntual": 1.2289648648629559,
+    "transporte_limite": 1.2289648648629559,
+    "transporte_K": 1.2289648648629559,
+    "kg_biblioteca": 1.2289648648629559
+   },
+   "segundos": {
+    "aleatoria": 0.000510263442993164,
+    "max_varianza": 0.000548553466796875,
+    "kg_puntual": 0.008196640014648437,
+    "transporte_limite": 0.05552849769592285,
+    "transporte_K": 0.13582930564880372,
+    "kg_biblioteca": 0.7462345123291015
+   }
+  },
+  {
+   "seed": 29,
+   "escenario": "escala",
+   "oraculo": 1.2329055022405409,
+   "P": 1.326062444087775,
+   "valor": {
+    "aleatoria": 0.8687805840101025,
+    "max_varianza": 0.352066928719413,
+    "kg_puntual": 0.6734072571876799,
+    "transporte_limite": 0.6776568162033058,
+    "transporte_K": 0.6734072571876799,
+    "kg_biblioteca": 0.6734072571876799
+   },
+   "segundos": {
+    "aleatoria": 0.000782918930053711,
+    "max_varianza": 0.0008001327514648438,
+    "kg_puntual": 0.009297418594360351,
+    "transporte_limite": 0.22729120254516602,
+    "transporte_K": 0.23994903564453124,
+    "kg_biblioteca": 0.8930188655853272
+   }
+  },
+  {
+   "seed": 29,
+   "escenario": "armonico",
+   "oraculo": 1.356703725523991,
+   "P": 1.5166991137992527,
+   "valor": {
+    "aleatoria": 0.9755071244515259,
+    "max_varianza": 0.9059717215226789,
+    "kg_puntual": 1.0022666842660253,
+    "transporte_limite": 1.0022666842660253,
+    "transporte_K": 1.0022666842660253,
+    "kg_biblioteca": 1.0022666842660253
+   },
+   "segundos": {
+    "aleatoria": 0.0007242202758789062,
+    "max_varianza": 0.00047807693481445314,
+    "kg_puntual": 0.007274770736694336,
+    "transporte_limite": 0.039267444610595705,
+    "transporte_K": 0.07918171882629395,
+    "kg_biblioteca": 0.5587728977203369
+   }
+  },
+  {
+   "seed": 30,
+   "escenario": "bien",
+   "oraculo": 1.403252505141475,
+   "P": 1.4032647158581355,
+   "valor": {
+    "aleatoria": 1.1663251998426165,
+    "max_varianza": 1.1839221298367986,
+    "kg_puntual": 1.2328645204986446,
+    "transporte_limite": 1.2430808928512254,
+    "transporte_K": 1.2430808928512254,
+    "kg_biblioteca": 1.2328645204986446
+   },
+   "segundos": {
+    "aleatoria": 0.000614786148071289,
+    "max_varianza": 0.0005919933319091797,
+    "kg_puntual": 0.008048486709594727,
+    "transporte_limite": 0.10976834297180176,
+    "transporte_K": 0.17909088134765624,
+    "kg_biblioteca": 0.670025634765625
+   }
+  },
+  {
+   "seed": 30,
+   "escenario": "escala",
+   "oraculo": 1.234073125585653,
+   "P": 1.2530003720826284,
+   "valor": {
+    "aleatoria": 0.7520795792516599,
+    "max_varianza": 0.564307460843304,
+    "kg_puntual": 0.5619077681000462,
+    "transporte_limite": 0.5619077681000462,
+    "transporte_K": 0.5619077681000462,
+    "kg_biblioteca": 0.5619077681000462
+   },
+   "segundos": {
+    "aleatoria": 0.0006840705871582031,
+    "max_varianza": 0.0005418777465820313,
+    "kg_puntual": 0.008852434158325196,
+    "transporte_limite": 0.27340164184570315,
+    "transporte_K": 0.27631940841674807,
+    "kg_biblioteca": 0.8227303504943848
+   }
+  },
+  {
+   "seed": 30,
+   "escenario": "armonico",
+   "oraculo": 1.4053380633119197,
+   "P": 1.4032647158581355,
+   "valor": {
+    "aleatoria": 1.099475197077946,
+    "max_varianza": 1.1066517221506396,
+    "kg_puntual": 1.2546509454459902,
+    "transporte_limite": 1.2161710193695048,
+    "transporte_K": 1.2546509454459902,
+    "kg_biblioteca": 1.2161710193695048
+   },
+   "segundos": {
+    "aleatoria": 0.0006812572479248047,
+    "max_varianza": 0.0006413936614990234,
+    "kg_puntual": 0.006778812408447266,
+    "transporte_limite": 0.10600261688232422,
+    "transporte_K": 0.15033469200134278,
+    "kg_biblioteca": 0.8513529300689697
+   }
+  },
+  {
+   "seed": 31,
+   "escenario": "bien",
+   "oraculo": 1.1895677161976679,
+   "P": 1.189723698921755,
+   "valor": {
+    "aleatoria": 0.8814048924891187,
+    "max_varianza": 0.49125000990446516,
+    "kg_puntual": 0.917855466099522,
+    "transporte_limite": 0.9182022351253403,
+    "transporte_K": 0.9182022351253403,
+    "kg_biblioteca": 0.9182022351253403
+   },
+   "segundos": {
+    "aleatoria": 0.0005788803100585938,
+    "max_varianza": 0.0005261898040771484,
+    "kg_puntual": 0.007733678817749024,
+    "transporte_limite": 0.059335851669311525,
+    "transporte_K": 0.08928427696228028,
+    "kg_biblioteca": 0.6211431980133056
+   }
+  },
+  {
+   "seed": 31,
+   "escenario": "escala",
+   "oraculo": 0.931143778772128,
+   "P": 0.9875460474104101,
+   "valor": {
+    "aleatoria": 0.4898582367591445,
+    "max_varianza": 0.44504852421547453,
+    "kg_puntual": 0.49011903703092713,
+    "transporte_limite": 0.5551776658465117,
+    "transporte_K": 0.5551776658465117,
+    "kg_biblioteca": 0.5551776658465117
+   },
+   "segundos": {
+    "aleatoria": 0.0005851268768310546,
+    "max_varianza": 0.0005258560180664062,
+    "kg_puntual": 0.007475852966308594,
+    "transporte_limite": 0.05677571296691895,
+    "transporte_K": 0.09168534278869629,
+    "kg_biblioteca": 0.5902693271636963
+   }
+  },
+  {
+   "seed": 31,
+   "escenario": "armonico",
+   "oraculo": 1.1557329157942893,
+   "P": 1.189723698921755,
+   "valor": {
+    "aleatoria": 0.868153455332398,
+    "max_varianza": 0.29750657676720194,
+    "kg_puntual": 0.8716777056680961,
+    "transporte_limite": 0.8681332246289282,
+    "transporte_K": 0.8681332246289282,
+    "kg_biblioteca": 0.8681332246289282
+   },
+   "segundos": {
+    "aleatoria": 0.0007233619689941406,
+    "max_varianza": 0.0007016658782958984,
+    "kg_puntual": 0.008462095260620117,
+    "transporte_limite": 0.07125039100646972,
+    "transporte_K": 0.09062685966491699,
+    "kg_biblioteca": 0.816962194442749
+   }
+  },
+  {
+   "seed": 32,
+   "escenario": "bien",
+   "oraculo": 1.1347918867508147,
+   "P": 1.2117054655029378,
+   "valor": {
+    "aleatoria": 0.5420919518021127,
+    "max_varianza": 0.5486093240838779,
+    "kg_puntual": 0.9450447098639955,
+    "transporte_limite": 0.8912557044201975,
+    "transporte_K": 0.8912557044201975,
+    "kg_biblioteca": 0.9450447098639955
+   },
+   "segundos": {
+    "aleatoria": 0.0006622314453125,
+    "max_varianza": 0.0006817817687988281,
+    "kg_puntual": 0.007987642288208007,
+    "transporte_limite": 0.14666452407836914,
+    "transporte_K": 0.21226224899291993,
+    "kg_biblioteca": 0.9479067325592041
+   }
+  },
+  {
+   "seed": 32,
+   "escenario": "escala",
+   "oraculo": 1.1090541487889969,
+   "P": 1.2174932221867998,
+   "valor": {
+    "aleatoria": 0.6021044752885577,
+    "max_varianza": 0.6300287414049773,
+    "kg_puntual": 0.5645416727977892,
+    "transporte_limite": 0.5744676036129222,
+    "transporte_K": 0.5985893107097197,
+    "kg_biblioteca": 0.5664160501061014
+   },
+   "segundos": {
+    "aleatoria": 0.0006910324096679688,
+    "max_varianza": 0.0005882740020751953,
+    "kg_puntual": 0.007939624786376952,
+    "transporte_limite": 0.18741722106933595,
+    "transporte_K": 0.1694790840148926,
+    "kg_biblioteca": 0.8679523944854737
+   }
+  },
+  {
+   "seed": 32,
+   "escenario": "armonico",
+   "oraculo": 1.1821274466347713,
+   "P": 1.2117054655029378,
+   "valor": {
+    "aleatoria": 0.4743399077652801,
+    "max_varianza": 0.8596057049004222,
+    "kg_puntual": 0.7166188480851721,
+    "transporte_limite": 0.7166188480851721,
+    "transporte_K": 0.7166188480851721,
+    "kg_biblioteca": 0.7166188480851721
+   },
+   "segundos": {
+    "aleatoria": 0.0007273674011230469,
+    "max_varianza": 0.0006990432739257812,
+    "kg_puntual": 0.009834003448486329,
+    "transporte_limite": 0.2646790027618408,
+    "transporte_K": 0.29616379737854004,
+    "kg_biblioteca": 1.0860521793365479
+   }
+  },
+  {
+   "seed": 33,
+   "escenario": "bien",
+   "oraculo": 0.9207333980047535,
+   "P": 0.930794055440795,
+   "valor": {
+    "aleatoria": 0.47498923314559605,
+    "max_varianza": 0.4410696248639333,
+    "kg_puntual": 0.5618884615564792,
+    "transporte_limite": 0.563949198703401,
+    "transporte_K": 0.5783858437096474,
+    "kg_biblioteca": 0.5783858437096474
+   },
+   "segundos": {
+    "aleatoria": 0.0007936477661132813,
+    "max_varianza": 0.000733327865600586,
+    "kg_puntual": 0.01008305549621582,
+    "transporte_limite": 0.20748891830444335,
+    "transporte_K": 0.23744702339172363,
+    "kg_biblioteca": 0.7878119945526123
+   }
+  },
+  {
+   "seed": 33,
+   "escenario": "escala",
+   "oraculo": 0.9930268193984619,
+   "P": 1.0158448471707948,
+   "valor": {
+    "aleatoria": 0.3536685609787758,
+    "max_varianza": 0.34404417049926594,
+    "kg_puntual": 0.3106999835557879,
+    "transporte_limite": 0.3106999835557879,
+    "transporte_K": 0.3106999835557879,
+    "kg_biblioteca": 0.3106999835557879
+   },
+   "segundos": {
+    "aleatoria": 0.0005305767059326172,
+    "max_varianza": 0.00048131942749023436,
+    "kg_puntual": 0.008152484893798828,
+    "transporte_limite": 0.022565555572509766,
+    "transporte_K": 0.06113953590393066,
+    "kg_biblioteca": 0.6088646411895752
+   }
+  },
+  {
+   "seed": 33,
+   "escenario": "armonico",
+   "oraculo": 0.9649853410332581,
+   "P": 0.930794055440795,
+   "valor": {
+    "aleatoria": 0.7553371680414676,
+    "max_varianza": 0.264661562146553,
+    "kg_puntual": 0.12845834569753223,
+    "transporte_limite": 0.08341193925668286,
+    "transporte_K": 0.05087787563460444,
+    "kg_biblioteca": 0.05087787563460444
+   },
+   "segundos": {
+    "aleatoria": 0.0011608600616455078,
+    "max_varianza": 0.0009496212005615234,
+    "kg_puntual": 0.012039995193481446,
+    "transporte_limite": 0.2394245147705078,
+    "transporte_K": 0.29325332641601565,
+    "kg_biblioteca": 1.3266088962554932
+   }
+  },
+  {
+   "seed": 34,
+   "escenario": "bien",
+   "oraculo": 1.1428221802041916,
+   "P": 1.1532668525797936,
+   "valor": {
+    "aleatoria": 0.7982653409238597,
+    "max_varianza": 0.842973954094729,
+    "kg_puntual": 1.0498220347992868,
+    "transporte_limite": 1.0498220347992868,
+    "transporte_K": 1.0498220347992868,
+    "kg_biblioteca": 1.0498220347992868
+   },
+   "segundos": {
+    "aleatoria": 0.0007833003997802735,
+    "max_varianza": 0.0007830619812011719,
+    "kg_puntual": 0.009423494338989258,
+    "transporte_limite": 0.27020912170410155,
+    "transporte_K": 0.2564896583557129,
+    "kg_biblioteca": 1.0248358249664307
+   }
+  },
+  {
+   "seed": 34,
+   "escenario": "escala",
+   "oraculo": 0.973403126362244,
+   "P": 0.9919426932689899,
+   "valor": {
+    "aleatoria": 0.2587661698680126,
+    "max_varianza": 0.371977533020998,
+    "kg_puntual": 0.4564972295613129,
+    "transporte_limite": 0.4564972295613129,
+    "transporte_K": 0.4564972295613129,
+    "kg_biblioteca": 0.4564972295613129
+   },
+   "segundos": {
+    "aleatoria": 0.0006360054016113281,
+    "max_varianza": 0.000519704818725586,
+    "kg_puntual": 0.008819293975830079,
+    "transporte_limite": 0.19393439292907716,
+    "transporte_K": 0.24623241424560546,
+    "kg_biblioteca": 1.20587477684021
+   }
+  },
+  {
+   "seed": 34,
+   "escenario": "armonico",
+   "oraculo": 1.38119537929495,
+   "P": 1.1532668525797936,
+   "valor": {
+    "aleatoria": 0.5956506874715656,
+    "max_varianza": 1.143754453348428,
+    "kg_puntual": 1.356726564497904,
+    "transporte_limite": 1.356726564497904,
+    "transporte_K": 1.356726564497904,
+    "kg_biblioteca": 1.356726564497904
+   },
+   "segundos": {
+    "aleatoria": 0.0005026817321777344,
+    "max_varianza": 0.0004754066467285156,
+    "kg_puntual": 0.007179832458496094,
+    "transporte_limite": 0.1670693874359131,
+    "transporte_K": 0.24121580123901368,
+    "kg_biblioteca": 1.1181451797485351
+   }
+  },
+  {
+   "seed": 35,
+   "escenario": "bien",
+   "oraculo": 1.2205176869737602,
+   "P": 1.2835412924129463,
+   "valor": {
+    "aleatoria": 0.8895180485011163,
+    "max_varianza": 0.7845521984490569,
+    "kg_puntual": 0.7761251153847134,
+    "transporte_limite": 0.8421660710921355,
+    "transporte_K": 0.8421660710921355,
+    "kg_biblioteca": 0.8421660710921355
+   },
+   "segundos": {
+    "aleatoria": 0.0009096622467041016,
+    "max_varianza": 0.0008979320526123046,
+    "kg_puntual": 0.012469196319580078,
+    "transporte_limite": 0.21028332710266112,
+    "transporte_K": 0.22884178161621094,
+    "kg_biblioteca": 1.0094017505645752
+   }
+  },
+  {
+   "seed": 35,
+   "escenario": "escala",
+   "oraculo": 1.3957779831857773,
+   "P": 1.4356793940548576,
+   "valor": {
+    "aleatoria": 0.9362798792879288,
+    "max_varianza": 0.9221040328688579,
+    "kg_puntual": 0.7347157640383666,
+    "transporte_limite": 0.9639222360859572,
+    "transporte_K": 0.7347157640383666,
+    "kg_biblioteca": 0.7347157640383666
+   },
+   "segundos": {
+    "aleatoria": 0.0005248069763183593,
+    "max_varianza": 0.0004644870758056641,
+    "kg_puntual": 0.007743740081787109,
+    "transporte_limite": 0.07238535881042481,
+    "transporte_K": 0.12095427513122559,
+    "kg_biblioteca": 0.906603479385376
+   }
+  },
+  {
+   "seed": 35,
+   "escenario": "armonico",
+   "oraculo": 1.200444322160409,
+   "P": 1.2835412924129463,
+   "valor": {
+    "aleatoria": 0.8421267585263996,
+    "max_varianza": 0.8634972197346138,
+    "kg_puntual": 0.8503166073158245,
+    "transporte_limite": 0.857064276799782,
+    "transporte_K": 0.857064276799782,
+    "kg_biblioteca": 0.857064276799782
+   },
+   "segundos": {
+    "aleatoria": 0.0005739212036132812,
+    "max_varianza": 0.0005880355834960938,
+    "kg_puntual": 0.00933833122253418,
+    "transporte_limite": 0.2001023292541504,
+    "transporte_K": 0.23019537925720215,
+    "kg_biblioteca": 0.7845356464385986
+   }
+  },
+  {
+   "seed": 36,
+   "escenario": "bien",
+   "oraculo": 0.8384985012647107,
+   "P": 0.8855192284651892,
+   "valor": {
+    "aleatoria": 0.4718422917709766,
+    "max_varianza": 0.25240316994295353,
+    "kg_puntual": 0.5571986907886974,
+    "transporte_limite": 0.5089424245572365,
+    "transporte_K": 0.5089424245572365,
+    "kg_biblioteca": 0.5089424245572365
+   },
+   "segundos": {
+    "aleatoria": 0.0007184505462646485,
+    "max_varianza": 0.0007488250732421875,
+    "kg_puntual": 0.008901023864746093,
+    "transporte_limite": 0.19340906143188477,
+    "transporte_K": 0.22762641906738282,
+    "kg_biblioteca": 0.9251167297363281
+   }
+  },
+  {
+   "seed": 36,
+   "escenario": "escala",
+   "oraculo": 1.1965850814727035,
+   "P": 1.2328549394656982,
+   "valor": {
+    "aleatoria": 0.6635699444381963,
+    "max_varianza": 0.42441642528945345,
+    "kg_puntual": 0.8576128509812471,
+    "transporte_limite": 0.8576128509812471,
+    "transporte_K": 0.8576128509812471,
+    "kg_biblioteca": 0.8576128509812471
+   },
+   "segundos": {
+    "aleatoria": 0.0007918834686279297,
+    "max_varianza": 0.0007043838500976563,
+    "kg_puntual": 0.009471321105957031,
+    "transporte_limite": 0.1439232349395752,
+    "transporte_K": 0.17410154342651368,
+    "kg_biblioteca": 0.9368172645568847
+   }
+  },
+  {
+   "seed": 36,
+   "escenario": "armonico",
+   "oraculo": 0.782470492414485,
+   "P": 0.8855192284651892,
+   "valor": {
+    "aleatoria": 0.45902121454528855,
+    "max_varianza": 0.17136989535686475,
+    "kg_puntual": 0.4402143202749306,
+    "transporte_limite": 0.4402143202749306,
+    "transporte_K": 0.4402143202749306,
+    "kg_biblioteca": 0.4402143202749306
+   },
+   "segundos": {
+    "aleatoria": 0.0004992961883544921,
+    "max_varianza": 0.0004998683929443359,
+    "kg_puntual": 0.0071547508239746095,
+    "transporte_limite": 0.18145427703857422,
+    "transporte_K": 0.2693380832672119,
+    "kg_biblioteca": 0.9839742183685303
+   }
+  },
+  {
+   "seed": 37,
+   "escenario": "bien",
+   "oraculo": 1.5713732123248678,
+   "P": 1.5737831150353205,
+   "valor": {
+    "aleatoria": 0.8247697279383545,
+    "max_varianza": 1.198352973439627,
+    "kg_puntual": 1.3773478084367823,
+    "transporte_limite": 1.3097874380980623,
+    "transporte_K": 1.3097874380980623,
+    "kg_biblioteca": 1.3097874380980623
+   },
+   "segundos": {
+    "aleatoria": 0.0005826473236083985,
+    "max_varianza": 0.0007458209991455078,
+    "kg_puntual": 0.011818647384643555,
+    "transporte_limite": 0.1761392593383789,
+    "transporte_K": 0.24506196975708008,
+    "kg_biblioteca": 0.9572559356689453
+   }
+  },
+  {
+   "seed": 37,
+   "escenario": "escala",
+   "oraculo": 1.525228504984406,
+   "P": 1.5889017748062075,
+   "valor": {
+    "aleatoria": 0.49211534311656424,
+    "max_varianza": 0.03911598291637999,
+    "kg_puntual": 0.6355412242695897,
+    "transporte_limite": 0.6355412242695897,
+    "transporte_K": 0.6355412242695897,
+    "kg_biblioteca": 0.6355412242695897
+   },
+   "segundos": {
+    "aleatoria": 0.0005185604095458984,
+    "max_varianza": 0.0005265712738037109,
+    "kg_puntual": 0.007479381561279297,
+    "transporte_limite": 0.06438488960266113,
+    "transporte_K": 0.10390272140502929,
+    "kg_biblioteca": 0.7402330875396729
+   }
+  },
+  {
+   "seed": 37,
+   "escenario": "armonico",
+   "oraculo": 1.6226283978359077,
+   "P": 1.5737831150353205,
+   "valor": {
+    "aleatoria": 0.7692356930087282,
+    "max_varianza": 1.1249051690213894,
+    "kg_puntual": 1.2312820736258927,
+    "transporte_limite": 1.3839019821951621,
+    "transporte_K": 1.4219480933076662,
+    "kg_biblioteca": 1.4219480933076662
+   },
+   "segundos": {
+    "aleatoria": 0.0007981300354003906,
+    "max_varianza": 0.000935506820678711,
+    "kg_puntual": 0.01779451370239258,
+    "transporte_limite": 0.21020846366882323,
+    "transporte_K": 0.28456954956054686,
+    "kg_biblioteca": 0.887475061416626
+   }
+  },
+  {
+   "seed": 38,
+   "escenario": "bien",
+   "oraculo": 1.270122629950909,
+   "P": 1.2701356006665052,
+   "valor": {
+    "aleatoria": 1.0294667797501869,
+    "max_varianza": 1.1307435347166457,
+    "kg_puntual": 1.1219129569670137,
+    "transporte_limite": 1.0836976023350666,
+    "transporte_K": 1.0836976023350666,
+    "kg_biblioteca": 1.090803418135649
+   },
+   "segundos": {
+    "aleatoria": 0.0008889198303222656,
+    "max_varianza": 0.0008048057556152344,
+    "kg_puntual": 0.010493946075439454,
+    "transporte_limite": 0.1336484432220459,
+    "transporte_K": 0.19445343017578126,
+    "kg_biblioteca": 0.8633132457733155
+   }
+  },
+  {
+   "seed": 38,
+   "escenario": "escala",
+   "oraculo": 1.309656592134351,
+   "P": 1.3429211022449836,
+   "valor": {
+    "aleatoria": 0.3966378831220664,
+    "max_varianza": 0.6843945381768243,
+    "kg_puntual": 0.6338543489304587,
+    "transporte_limite": 0.39846762289266996,
+    "transporte_K": 0.6801353906670695,
+    "kg_biblioteca": 0.6801353906670695
+   },
+   "segundos": {
+    "aleatoria": 0.0006721019744873047,
+    "max_varianza": 0.0006260871887207031,
+    "kg_puntual": 0.008496809005737304,
+    "transporte_limite": 0.09207782745361329,
+    "transporte_K": 0.2367702007293701,
+    "kg_biblioteca": 0.978787899017334
+   }
+  },
+  {
+   "seed": 38,
+   "escenario": "armonico",
+   "oraculo": 1.1679535321134957,
+   "P": 1.2701356006665052,
+   "valor": {
+    "aleatoria": 1.098179326335301,
+    "max_varianza": 1.2387938489703163,
+    "kg_puntual": 1.1968284051244935,
+    "transporte_limite": 1.1253653182927121,
+    "transporte_K": 1.1253653182927121,
+    "kg_biblioteca": 1.1253653182927121
+   },
+   "segundos": {
+    "aleatoria": 0.0010554790496826172,
+    "max_varianza": 0.0010216712951660156,
+    "kg_puntual": 0.013879776000976562,
+    "transporte_limite": 0.09993538856506348,
+    "transporte_K": 0.1335658073425293,
+    "kg_biblioteca": 0.6707255840301514
+   }
+  },
+  {
+   "seed": 39,
+   "escenario": "bien",
+   "oraculo": 2.117723937052992,
+   "P": 2.1177303465852177,
+   "valor": {
+    "aleatoria": 2.0372023937961328,
+    "max_varianza": 2.025337093945515,
+    "kg_puntual": 2.057673439231785,
+    "transporte_limite": 2.054011258989513,
+    "transporte_K": 2.054011258989513,
+    "kg_biblioteca": 2.054011258989513
+   },
+   "segundos": {
+    "aleatoria": 0.0007518768310546875,
+    "max_varianza": 0.0008141517639160157,
+    "kg_puntual": 0.009181404113769531,
+    "transporte_limite": 0.06907410621643066,
+    "transporte_K": 0.10196142196655274,
+    "kg_biblioteca": 0.640543794631958
+   }
+  },
+  {
+   "seed": 39,
+   "escenario": "escala",
+   "oraculo": 1.5660805048942474,
+   "P": 1.5743651447562472,
+   "valor": {
+    "aleatoria": 1.3210443316638818,
+    "max_varianza": 1.219851925394715,
+    "kg_puntual": 1.3032374666312114,
+    "transporte_limite": 1.2977448395604867,
+    "transporte_K": 1.2977448395604867,
+    "kg_biblioteca": 1.2977448395604867
+   },
+   "segundos": {
+    "aleatoria": 0.000594186782836914,
+    "max_varianza": 0.0005615234375,
+    "kg_puntual": 0.008906745910644531,
+    "transporte_limite": 0.0603083610534668,
+    "transporte_K": 0.09460673332214356,
+    "kg_biblioteca": 0.5950524806976318
+   }
+  },
+  {
+   "seed": 39,
+   "escenario": "armonico",
+   "oraculo": 2.24915455247009,
+   "P": 2.1177303465852177,
+   "valor": {
+    "aleatoria": 2.1268418783267373,
+    "max_varianza": 2.1850086962493656,
+    "kg_puntual": 2.1959967645859493,
+    "transporte_limite": 2.18727586502593,
+    "transporte_K": 2.18727586502593,
+    "kg_biblioteca": 2.18727586502593
+   },
+   "segundos": {
+    "aleatoria": 0.0008364677429199219,
+    "max_varianza": 0.0007781028747558594,
+    "kg_puntual": 0.009733629226684571,
+    "transporte_limite": 0.08219585418701172,
+    "transporte_K": 0.14057188034057616,
+    "kg_biblioteca": 0.7771979331970215
+   }
+  },
+  {
+   "seed": 40,
+   "escenario": "bien",
+   "oraculo": 0.7900385763194823,
+   "P": 0.833398021132844,
+   "valor": {
+    "aleatoria": 0.48035267968648565,
+    "max_varianza": 0.42611659313774264,
+    "kg_puntual": 0.444869847423242,
+    "transporte_limite": 0.444869847423242,
+    "transporte_K": 0.444869847423242,
+    "kg_biblioteca": 0.444869847423242
+   },
+   "segundos": {
+    "aleatoria": 0.0007712841033935547,
+    "max_varianza": 0.0007309913635253906,
+    "kg_puntual": 0.009365701675415039,
+    "transporte_limite": 0.1734987735748291,
+    "transporte_K": 0.18099026679992675,
+    "kg_biblioteca": 0.7078655242919922
+   }
+  },
+  {
+   "seed": 40,
+   "escenario": "escala",
+   "oraculo": 0.9373165452853303,
+   "P": 1.0344794118964151,
+   "valor": {
+    "aleatoria": 0.5197491935944012,
+    "max_varianza": 0.4272298364614293,
+    "kg_puntual": 0.5016914369781409,
+    "transporte_limite": 0.5016914369781409,
+    "transporte_K": 0.5016914369781409,
+    "kg_biblioteca": 0.5054945052309748
+   },
+   "segundos": {
+    "aleatoria": 0.0008788585662841796,
+    "max_varianza": 0.0005861282348632813,
+    "kg_puntual": 0.01123671531677246,
+    "transporte_limite": 0.34963560104370117,
+    "transporte_K": 0.42526845932006835,
+    "kg_biblioteca": 1.0033626079559326
+   }
+  },
+  {
+   "seed": 40,
+   "escenario": "armonico",
+   "oraculo": 0.8374525182899812,
+   "P": 0.833398021132844,
+   "valor": {
+    "aleatoria": 0.5574193620246215,
+    "max_varianza": 0.4948729434287776,
+    "kg_puntual": 0.48133915897891705,
+    "transporte_limite": 0.48133915897891705,
+    "transporte_K": 0.48133915897891705,
+    "kg_biblioteca": 0.48133915897891705
+   },
+   "segundos": {
+    "aleatoria": 0.0008887290954589844,
+    "max_varianza": 0.0005126953125,
+    "kg_puntual": 0.007444906234741211,
+    "transporte_limite": 0.0806455135345459,
+    "transporte_K": 0.11841287612915039,
+    "kg_biblioteca": 0.8660888671875
+   }
+  },
+  {
+   "seed": 41,
+   "escenario": "bien",
+   "oraculo": 1.484297858377501,
+   "P": 1.4873926182686756,
+   "valor": {
+    "aleatoria": 0.9053304038681296,
+    "max_varianza": 1.2737630826222923,
+    "kg_puntual": 1.3827337473274333,
+    "transporte_limite": 1.3897873743272315,
+    "transporte_K": 1.3897873743272315,
+    "kg_biblioteca": 1.3897873743272315
+   },
+   "segundos": {
+    "aleatoria": 0.0007834911346435546,
+    "max_varianza": 0.0007566928863525391,
+    "kg_puntual": 0.009677410125732422,
+    "transporte_limite": 0.14414401054382325,
+    "transporte_K": 0.20386114120483398,
+    "kg_biblioteca": 1.00795636177063
+   }
+  },
+  {
+   "seed": 41,
+   "escenario": "escala",
+   "oraculo": 1.3294459510409988,
+   "P": 1.3765115446094658,
+   "valor": {
+    "aleatoria": 0.6693705779906598,
+    "max_varianza": 0.9551586866721162,
+    "kg_puntual": 0.9708495463479068,
+    "transporte_limite": 0.8972070432818866,
+    "transporte_K": 0.8972070432818866,
+    "kg_biblioteca": 0.8972070432818866
+   },
+   "segundos": {
+    "aleatoria": 0.0005492210388183594,
+    "max_varianza": 0.0005146980285644532,
+    "kg_puntual": 0.007516002655029297,
+    "transporte_limite": 0.19442625045776368,
+    "transporte_K": 0.27926931381225584,
+    "kg_biblioteca": 1.1870816230773926
+   }
+  },
+  {
+   "seed": 41,
+   "escenario": "armonico",
+   "oraculo": 1.5546282564487637,
+   "P": 1.4873926182686756,
+   "valor": {
+    "aleatoria": 0.7120543662851586,
+    "max_varianza": 1.2835665168954469,
+    "kg_puntual": 1.465177077730584,
+    "transporte_limite": 1.465177077730584,
+    "transporte_K": 1.465177077730584,
+    "kg_biblioteca": 1.465177077730584
+   },
+   "segundos": {
+    "aleatoria": 0.0009600162506103515,
+    "max_varianza": 0.0008233070373535156,
+    "kg_puntual": 0.010636711120605468,
+    "transporte_limite": 0.08325653076171875,
+    "transporte_K": 0.11526312828063964,
+    "kg_biblioteca": 0.7309370040893555
+   }
+  },
+  {
+   "seed": 42,
+   "escenario": "bien",
+   "oraculo": 0.816971405610302,
+   "P": 0.8379655149728196,
+   "valor": {
+    "aleatoria": 0.5055475080052517,
+    "max_varianza": 0.6011855460881812,
+    "kg_puntual": 0.5797408716230181,
+    "transporte_limite": 0.4758721771944951,
+    "transporte_K": 0.5797408716230181,
+    "kg_biblioteca": 0.5033031774403831
+   },
+   "segundos": {
+    "aleatoria": 0.000668191909790039,
+    "max_varianza": 0.0006447792053222656,
+    "kg_puntual": 0.008450174331665039,
+    "transporte_limite": 0.28020806312561036,
+    "transporte_K": 0.1729459285736084,
+    "kg_biblioteca": 1.2724420547485351
+   }
+  },
+  {
+   "seed": 42,
+   "escenario": "escala",
+   "oraculo": 1.0729917621472604,
+   "P": 1.096597049746028,
+   "valor": {
+    "aleatoria": 0.6503431887662989,
+    "max_varianza": 0.7865633495020956,
+    "kg_puntual": 0.7712889767090291,
+    "transporte_limite": 0.7701939497333113,
+    "transporte_K": 0.7695381874284302,
+    "kg_biblioteca": 0.7695381874284302
+   },
+   "segundos": {
+    "aleatoria": 0.00055999755859375,
+    "max_varianza": 0.0005180835723876953,
+    "kg_puntual": 0.008356571197509766,
+    "transporte_limite": 0.1044914722442627,
+    "transporte_K": 0.13088889122009278,
+    "kg_biblioteca": 0.7145240783691407
+   }
+  },
+  {
+   "seed": 42,
+   "escenario": "armonico",
+   "oraculo": 0.810889127046731,
+   "P": 0.8379655149728196,
+   "valor": {
+    "aleatoria": 0.35594302975424297,
+    "max_varianza": 0.5755496835092804,
+    "kg_puntual": 0.5422268283911119,
+    "transporte_limite": 0.6256913343934278,
+    "transporte_K": 0.6256913343934278,
+    "kg_biblioteca": 0.6256913343934278
+   },
+   "segundos": {
+    "aleatoria": 0.0008561134338378907,
+    "max_varianza": 0.0009929656982421875,
+    "kg_puntual": 0.009598636627197265,
+    "transporte_limite": 0.16418304443359374,
+    "transporte_K": 0.2103557586669922,
+    "kg_biblioteca": 0.8931548595428467
+   }
+  },
+  {
+   "seed": 43,
+   "escenario": "bien",
+   "oraculo": 1.1182307429062117,
+   "P": 1.1332241964109613,
+   "valor": {
+    "aleatoria": 0.5980971374588858,
+    "max_varianza": 0.7938169946386553,
+    "kg_puntual": 0.7372221987543579,
+    "transporte_limite": 0.7372221987543579,
+    "transporte_K": 0.7372221987543579,
+    "kg_biblioteca": 0.7197115304020979
+   },
+   "segundos": {
+    "aleatoria": 0.0007358074188232421,
+    "max_varianza": 0.00048084259033203124,
+    "kg_puntual": 0.00817103385925293,
+    "transporte_limite": 0.18670392036437988,
+    "transporte_K": 0.26332697868347166,
+    "kg_biblioteca": 1.143634843826294
+   }
+  },
+  {
+   "seed": 43,
+   "escenario": "escala",
+   "oraculo": 1.1614433147369603,
+   "P": 1.223322000269531,
+   "valor": {
+    "aleatoria": 0.03130227226108234,
+    "max_varianza": 0.30707893062469455,
+    "kg_puntual": 0.5503378084878732,
+    "transporte_limite": 0.5503378084878732,
+    "transporte_K": 0.5503378084878732,
+    "kg_biblioteca": 0.5503378084878732
+   },
+   "segundos": {
+    "aleatoria": 0.0005351543426513672,
+    "max_varianza": 0.0005157470703125,
+    "kg_puntual": 0.00853428840637207,
+    "transporte_limite": 0.058200931549072264,
+    "transporte_K": 0.08871092796325683,
+    "kg_biblioteca": 0.5461412906646729
+   }
+  },
+  {
+   "seed": 43,
+   "escenario": "armonico",
+   "oraculo": 1.1655626700780704,
+   "P": 1.1332241964109613,
+   "valor": {
+    "aleatoria": 0.5823391952534346,
+    "max_varianza": 0.835361194494256,
+    "kg_puntual": 0.8730217710209547,
+    "transporte_limite": 1.0091265458102499,
+    "transporte_K": 0.8730217710209547,
+    "kg_biblioteca": 0.8730217710209547
+   },
+   "segundos": {
+    "aleatoria": 0.0005767822265625,
+    "max_varianza": 0.0005488395690917969,
+    "kg_puntual": 0.008435392379760742,
+    "transporte_limite": 0.23830771446228027,
+    "transporte_K": 0.2907869815826416,
+    "kg_biblioteca": 0.9546335220336915
+   }
+  },
+  {
+   "seed": 44,
+   "escenario": "bien",
+   "oraculo": 1.5617044998127076,
+   "P": 1.5644122099740505,
+   "valor": {
+    "aleatoria": 1.381259520253137,
+    "max_varianza": 1.4948868233267445,
+    "kg_puntual": 1.2996683187072935,
+    "transporte_limite": 1.3922702860499958,
+    "transporte_K": 1.372212755764729,
+    "kg_biblioteca": 1.372212755764729
+   },
+   "segundos": {
+    "aleatoria": 0.0006833553314208984,
+    "max_varianza": 0.0006459236145019531,
+    "kg_puntual": 0.008839225769042969,
+    "transporte_limite": 0.14470205307006836,
+    "transporte_K": 0.20834527015686036,
+    "kg_biblioteca": 0.8715373992919921
+   }
+  },
+  {
+   "seed": 44,
+   "escenario": "escala",
+   "oraculo": 1.529580374008598,
+   "P": 1.5584685588952962,
+   "valor": {
+    "aleatoria": 1.0600081920957876,
+    "max_varianza": 1.0571114009432863,
+    "kg_puntual": 0.8714238755495484,
+    "transporte_limite": 0.8956379524645901,
+    "transporte_K": 0.8956379524645901,
+    "kg_biblioteca": 0.8956379524645901
+   },
+   "segundos": {
+    "aleatoria": 0.0008982181549072266,
+    "max_varianza": 0.0008471488952636718,
+    "kg_puntual": 0.009860467910766602,
+    "transporte_limite": 0.15324115753173828,
+    "transporte_K": 0.20576801300048828,
+    "kg_biblioteca": 0.9090282440185546
+   }
+  },
+  {
+   "seed": 44,
+   "escenario": "armonico",
+   "oraculo": 1.7387568130207238,
+   "P": 1.5644122099740505,
+   "valor": {
+    "aleatoria": 1.3117910009168023,
+    "max_varianza": 1.457749507913404,
+    "kg_puntual": 1.3625101526892376,
+    "transporte_limite": 0.9976658294604172,
+    "transporte_K": 0.9976658294604172,
+    "kg_biblioteca": 0.9976658294604172
+   },
+   "segundos": {
+    "aleatoria": 0.0007038593292236328,
+    "max_varianza": 0.00063629150390625,
+    "kg_puntual": 0.008583498001098634,
+    "transporte_limite": 0.2382357597351074,
+    "transporte_K": 0.2885421276092529,
+    "kg_biblioteca": 0.9301569938659668
+   }
+  },
+  {
+   "seed": 45,
+   "escenario": "bien",
+   "oraculo": 1.0256304030709564,
+   "P": 1.0405157739093598,
+   "valor": {
+    "aleatoria": 0.6765528843744255,
+    "max_varianza": 0.6947867364388531,
+    "kg_puntual": 0.5842929757138465,
+    "transporte_limite": 0.5842929757138465,
+    "transporte_K": 0.5842929757138465,
+    "kg_biblioteca": 0.5842929757138465
+   },
+   "segundos": {
+    "aleatoria": 0.0006699085235595704,
+    "max_varianza": 0.0006812095642089843,
+    "kg_puntual": 0.0075663566589355465,
+    "transporte_limite": 0.23805623054504393,
+    "transporte_K": 0.2895779609680176,
+    "kg_biblioteca": 0.9292539119720459
+   }
+  },
+  {
+   "seed": 45,
+   "escenario": "escala",
+   "oraculo": 0.9882314434160564,
+   "P": 1.0433878288960332,
+   "valor": {
+    "aleatoria": 0.278568807990318,
+    "max_varianza": 0.4643309349171115,
+    "kg_puntual": 0.39128007472978565,
+    "transporte_limite": 0.5816100873065226,
+    "transporte_K": 0.5816100873065226,
+    "kg_biblioteca": 0.5816100873065226
+   },
+   "segundos": {
+    "aleatoria": 0.0005492687225341797,
+    "max_varianza": 0.0007563114166259765,
+    "kg_puntual": 0.007459688186645508,
+    "transporte_limite": 0.260971212387085,
+    "transporte_K": 0.4143362522125244,
+    "kg_biblioteca": 1.1671655178070068
+   }
+  },
+  {
+   "seed": 45,
+   "escenario": "armonico",
+   "oraculo": 1.0544735367559666,
+   "P": 1.0405157739093598,
+   "valor": {
+    "aleatoria": 0.5950195051406448,
+    "max_varianza": 0.5793407032869138,
+    "kg_puntual": 0.6169540511393707,
+    "transporte_limite": 0.6126445553993358,
+    "transporte_K": 0.6169540511393707,
+    "kg_biblioteca": 0.6126445553993358
+   },
+   "segundos": {
+    "aleatoria": 0.0006145477294921875,
+    "max_varianza": 0.0005738735198974609,
+    "kg_puntual": 0.007782983779907227,
+    "transporte_limite": 0.24862947463989257,
+    "transporte_K": 0.2632796287536621,
+    "kg_biblioteca": 1.1096818923950196
+   }
+  },
+  {
+   "seed": 46,
+   "escenario": "bien",
+   "oraculo": 1.4153256968211472,
+   "P": 1.4373732449027634,
+   "valor": {
+    "aleatoria": 0.8793660563879313,
+    "max_varianza": 0.9553143198364307,
+    "kg_puntual": 1.271884844631974,
+    "transporte_limite": 0.9028798426536426,
+    "transporte_K": 0.9028798426536426,
+    "kg_biblioteca": 0.9028798426536426
+   },
+   "segundos": {
+    "aleatoria": 0.000787353515625,
+    "max_varianza": 0.0004884243011474609,
+    "kg_puntual": 0.007420063018798828,
+    "transporte_limite": 0.24863882064819337,
+    "transporte_K": 0.27893772125244143,
+    "kg_biblioteca": 0.9961424350738526
+   }
+  },
+  {
+   "seed": 46,
+   "escenario": "escala",
+   "oraculo": 1.2776775097104671,
+   "P": 1.3288917570189616,
+   "valor": {
+    "aleatoria": 0.3858671228188707,
+    "max_varianza": 0.530152445091187,
+    "kg_puntual": 0.555715239369061,
+    "transporte_limite": 0.49796936630218847,
+    "transporte_K": 0.49796936630218847,
+    "kg_biblioteca": 0.6405713994444118
+   },
+   "segundos": {
+    "aleatoria": 0.0005663871765136719,
+    "max_varianza": 0.000753021240234375,
+    "kg_puntual": 0.008395814895629882,
+    "transporte_limite": 0.24401350021362306,
+    "transporte_K": 0.3098306655883789,
+    "kg_biblioteca": 0.8570211887359619
+   }
+  },
+  {
+   "seed": 46,
+   "escenario": "armonico",
+   "oraculo": 1.3418280045477777,
+   "P": 1.4373732449027634,
+   "valor": {
+    "aleatoria": 0.6901746609928006,
+    "max_varianza": 0.5395369363062017,
+    "kg_puntual": 1.1884663780585258,
+    "transporte_limite": 1.069674237478813,
+    "transporte_K": 1.069674237478813,
+    "kg_biblioteca": 1.0421511325896315
+   },
+   "segundos": {
+    "aleatoria": 0.0004961967468261718,
+    "max_varianza": 0.0005071163177490234,
+    "kg_puntual": 0.007193565368652344,
+    "transporte_limite": 0.1425173759460449,
+    "transporte_K": 0.22441487312316893,
+    "kg_biblioteca": 0.9549657344818115
+   }
+  },
+  {
+   "seed": 47,
+   "escenario": "bien",
+   "oraculo": 0.8961189936188034,
+   "P": 0.9082120664690956,
+   "valor": {
+    "aleatoria": 0.6609875345005882,
+    "max_varianza": 0.6868470762218818,
+    "kg_puntual": 0.6014422555583099,
+    "transporte_limite": 0.6014422555583099,
+    "transporte_K": 0.6014422555583099,
+    "kg_biblioteca": 0.6014422555583099
+   },
+   "segundos": {
+    "aleatoria": 0.0005782127380371093,
+    "max_varianza": 0.0005343914031982422,
+    "kg_puntual": 0.008314990997314453,
+    "transporte_limite": 0.20340886116027831,
+    "transporte_K": 0.27630958557128904,
+    "kg_biblioteca": 1.2168217658996583
+   }
+  },
+  {
+   "seed": 47,
+   "escenario": "escala",
+   "oraculo": 1.099871903245786,
+   "P": 1.1321518563764759,
+   "valor": {
+    "aleatoria": 0.858367446248905,
+    "max_varianza": 0.8339576300684284,
+    "kg_puntual": 0.8396685535363366,
+    "transporte_limite": 0.8898648552792057,
+    "transporte_K": 0.8404031634060374,
+    "kg_biblioteca": 0.8404031634060374
+   },
+   "segundos": {
+    "aleatoria": 0.0006735801696777343,
+    "max_varianza": 0.0006291389465332032,
+    "kg_puntual": 0.008629226684570312,
+    "transporte_limite": 0.12826647758483886,
+    "transporte_K": 0.1637040138244629,
+    "kg_biblioteca": 1.0696391582489013
+   }
+  },
+  {
+   "seed": 47,
+   "escenario": "armonico",
+   "oraculo": 0.9777544706010353,
+   "P": 0.9082120664690956,
+   "valor": {
+    "aleatoria": 0.7723833053499981,
+    "max_varianza": 0.7283377943666387,
+    "kg_puntual": 0.7556673477857266,
+    "transporte_limite": 0.7503661123911725,
+    "transporte_K": 0.7503661123911725,
+    "kg_biblioteca": 0.7503661123911725
+   },
+   "segundos": {
+    "aleatoria": 0.0007003307342529297,
+    "max_varianza": 0.0006163120269775391,
+    "kg_puntual": 0.007450675964355469,
+    "transporte_limite": 0.12229499816894532,
+    "transporte_K": 0.18020133972167968,
+    "kg_biblioteca": 0.9404569149017334
+   }
+  },
+  {
+   "seed": 48,
+   "escenario": "bien",
+   "oraculo": 1.149519535787364,
+   "P": 1.1655831830739354,
+   "valor": {
+    "aleatoria": 0.72956981311211,
+    "max_varianza": 0.8930831516465564,
+    "kg_puntual": 0.9266143041514008,
+    "transporte_limite": 0.9009836185475446,
+    "transporte_K": 0.9009836185475446,
+    "kg_biblioteca": 0.9009836185475446
+   },
+   "segundos": {
+    "aleatoria": 0.0006586074829101563,
+    "max_varianza": 0.0007210731506347656,
+    "kg_puntual": 0.008846616744995118,
+    "transporte_limite": 0.18011894226074218,
+    "transporte_K": 0.21180529594421388,
+    "kg_biblioteca": 1.0699889659881592
+   }
+  },
+  {
+   "seed": 48,
+   "escenario": "escala",
+   "oraculo": 1.1305802752695508,
+   "P": 1.1825337496259642,
+   "valor": {
+    "aleatoria": 0.05131890986498491,
+    "max_varianza": 0.6555867107020887,
+    "kg_puntual": 0.8026325896441682,
+    "transporte_limite": 0.8026325896441682,
+    "transporte_K": 0.8026325896441682,
+    "kg_biblioteca": 0.8026325896441682
+   },
+   "segundos": {
+    "aleatoria": 0.001498270034790039,
+    "max_varianza": 0.0005171775817871093,
+    "kg_puntual": 0.007258129119873047,
+    "transporte_limite": 0.09010143280029297,
+    "transporte_K": 0.13844547271728516,
+    "kg_biblioteca": 0.6699058532714843
+   }
+  },
+  {
+   "seed": 48,
+   "escenario": "armonico",
+   "oraculo": 1.1484087537375016,
+   "P": 1.1655831830739354,
+   "valor": {
+    "aleatoria": 0.3776460751122227,
+    "max_varianza": 0.8053667019173055,
+    "kg_puntual": 0.9133680146833877,
+    "transporte_limite": 0.9133680146833877,
+    "transporte_K": 0.9133680146833877,
+    "kg_biblioteca": 0.9133680146833877
+   },
+   "segundos": {
+    "aleatoria": 0.0007164478302001953,
+    "max_varianza": 0.0006806373596191407,
+    "kg_puntual": 0.008844852447509766,
+    "transporte_limite": 0.19864225387573242,
+    "transporte_K": 0.2717027187347412,
+    "kg_biblioteca": 0.8916232109069824
+   }
+  },
+  {
+   "seed": 49,
+   "escenario": "bien",
+   "oraculo": 1.2850572964543385,
+   "P": 1.3029938854437395,
+   "valor": {
+    "aleatoria": 0.8527178816204242,
+    "max_varianza": 0.7810867266414607,
+    "kg_puntual": 1.0430401622577274,
+    "transporte_limite": 1.0430401622577274,
+    "transporte_K": 1.0430401622577274,
+    "kg_biblioteca": 1.051326209936605
+   },
+   "segundos": {
+    "aleatoria": 0.0005331039428710938,
+    "max_varianza": 0.0006823539733886719,
+    "kg_puntual": 0.00904083251953125,
+    "transporte_limite": 0.08112921714782714,
+    "transporte_K": 0.1275944232940674,
+    "kg_biblioteca": 0.721672773361206
+   }
+  },
+  {
+   "seed": 49,
+   "escenario": "escala",
+   "oraculo": 1.085154344570428,
+   "P": 1.125755492193647,
+   "valor": {
+    "aleatoria": 0.4802458828633696,
+    "max_varianza": 0.5622266016690757,
+    "kg_puntual": 0.5184760855134399,
+    "transporte_limite": 0.5184760855134399,
+    "transporte_K": 0.5184760855134399,
+    "kg_biblioteca": 0.5184760855134399
+   },
+   "segundos": {
+    "aleatoria": 0.000521087646484375,
+    "max_varianza": 0.00048274993896484374,
+    "kg_puntual": 0.007512569427490234,
+    "transporte_limite": 0.22944240570068358,
+    "transporte_K": 0.2765790939331055,
+    "kg_biblioteca": 0.912366533279419
+   }
+  },
+  {
+   "seed": 49,
+   "escenario": "armonico",
+   "oraculo": 1.3280564491309454,
+   "P": 1.3029938854437395,
+   "valor": {
+    "aleatoria": 0.3836362877276449,
+    "max_varianza": 0.280326467009292,
+    "kg_puntual": 1.1325586865605577,
+    "transporte_limite": 1.0526313652432722,
+    "transporte_K": 1.0526313652432722,
+    "kg_biblioteca": 1.1751161764152185
+   },
+   "segundos": {
+    "aleatoria": 0.0005706310272216797,
+    "max_varianza": 0.0005846023559570312,
+    "kg_puntual": 0.007960939407348632,
+    "transporte_limite": 0.1371436595916748,
+    "transporte_K": 0.17726035118103028,
+    "kg_biblioteca": 0.830438232421875
+   }
+  },
+  {
+   "seed": 50,
+   "escenario": "bien",
+   "oraculo": 1.7095093626218119,
+   "P": 1.7095904097135088,
+   "valor": {
+    "aleatoria": 1.3655249659276252,
+    "max_varianza": 1.4128514108876538,
+    "kg_puntual": 0.991007537763763,
+    "transporte_limite": 0.991007537763763,
+    "transporte_K": 0.991007537763763,
+    "kg_biblioteca": 0.9774315882499669
+   },
+   "segundos": {
+    "aleatoria": 0.0005347251892089844,
+    "max_varianza": 0.0005505561828613281,
+    "kg_puntual": 0.007569217681884765,
+    "transporte_limite": 0.06497869491577149,
+    "transporte_K": 0.1162872314453125,
+    "kg_biblioteca": 0.7597355842590332
+   }
+  },
+  {
+   "seed": 50,
+   "escenario": "escala",
+   "oraculo": 1.6142759988529027,
+   "P": 1.6201326790822843,
+   "valor": {
+    "aleatoria": 0.9808271113842555,
+    "max_varianza": 0.6613789830095784,
+    "kg_puntual": 0.5336975488580059,
+    "transporte_limite": 0.5336975488580059,
+    "transporte_K": 0.5336975488580059,
+    "kg_biblioteca": 0.5336975488580059
+   },
+   "segundos": {
+    "aleatoria": 0.0007575511932373047,
+    "max_varianza": 0.0007326126098632813,
+    "kg_puntual": 0.009179830551147461,
+    "transporte_limite": 0.26020140647888185,
+    "transporte_K": 0.2573117256164551,
+    "kg_biblioteca": 1.0764627933502198
+   }
+  },
+  {
+   "seed": 50,
+   "escenario": "armonico",
+   "oraculo": 1.7852702611269917,
+   "P": 1.7095904097135088,
+   "valor": {
+    "aleatoria": 1.0627799326053824,
+    "max_varianza": 1.2164946008173834,
+    "kg_puntual": 1.0268209421290067,
+    "transporte_limite": 1.0268209421290067,
+    "transporte_K": 1.0268209421290067,
+    "kg_biblioteca": 1.0268209421290067
+   },
+   "segundos": {
+    "aleatoria": 0.0006899833679199219,
+    "max_varianza": 0.0005996227264404297,
+    "kg_puntual": 0.008158159255981446,
+    "transporte_limite": 0.08098034858703614,
+    "transporte_K": 0.12137274742126465,
+    "kg_biblioteca": 0.7723336219787598
+   }
+  },
+  {
+   "seed": 51,
+   "escenario": "bien",
+   "oraculo": 1.171397825280528,
+   "P": 1.2080204118411308,
+   "valor": {
+    "aleatoria": 0.5482804455950627,
+    "max_varianza": 0.8207314653678728,
+    "kg_puntual": 1.0534484989725166,
+    "transporte_limite": 1.0534484989725166,
+    "transporte_K": 1.0534484989725166,
+    "kg_biblioteca": 1.0534484989725166
+   },
+   "segundos": {
+    "aleatoria": 0.0008888721466064453,
+    "max_varianza": 0.0008591651916503906,
+    "kg_puntual": 0.010862636566162109,
+    "transporte_limite": 0.2741380214691162,
+    "transporte_K": 0.2685523986816406,
+    "kg_biblioteca": 0.8270914554595947
+   }
+  },
+  {
+   "seed": 51,
+   "escenario": "escala",
+   "oraculo": 1.1275656017036884,
+   "P": 1.225591929456098,
+   "valor": {
+    "aleatoria": 0.12196533682620081,
+    "max_varianza": 0.2624613456059738,
+    "kg_puntual": 0.4260649525878536,
+    "transporte_limite": 0.4260649525878536,
+    "transporte_K": 0.4260649525878536,
+    "kg_biblioteca": 0.4260649525878536
+   },
+   "segundos": {
+    "aleatoria": 0.0008274555206298828,
+    "max_varianza": 0.0009441375732421875,
+    "kg_puntual": 0.010927534103393555,
+    "transporte_limite": 0.1109853744506836,
+    "transporte_K": 0.14718937873840332,
+    "kg_biblioteca": 0.7311478614807129
+   }
+  },
+  {
+   "seed": 51,
+   "escenario": "armonico",
+   "oraculo": 1.1669600833249163,
+   "P": 1.2080204118411308,
+   "valor": {
+    "aleatoria": 0.8264424887239524,
+    "max_varianza": 0.6828513684413179,
+    "kg_puntual": 0.879531477429474,
+    "transporte_limite": 0.8588716260011497,
+    "transporte_K": 0.879531477429474,
+    "kg_biblioteca": 0.879531477429474
+   },
+   "segundos": {
+    "aleatoria": 0.0008168697357177734,
+    "max_varianza": 0.0007913112640380859,
+    "kg_puntual": 0.009712648391723634,
+    "transporte_limite": 0.18189496994018556,
+    "transporte_K": 0.20915536880493163,
+    "kg_biblioteca": 0.9903194904327393
+   }
+  },
+  {
+   "seed": 52,
+   "escenario": "bien",
+   "oraculo": 0.8456425572525452,
+   "P": 0.859354508918027,
+   "valor": {
+    "aleatoria": 0.48992222506707594,
+    "max_varianza": 0.5747596763162209,
+    "kg_puntual": 0.620971406671186,
+    "transporte_limite": 0.6926303118516409,
+    "transporte_K": 0.6926303118516409,
+    "kg_biblioteca": 0.6926303118516409
+   },
+   "segundos": {
+    "aleatoria": 0.0005893230438232422,
+    "max_varianza": 0.0005818367004394531,
+    "kg_puntual": 0.007750558853149414,
+    "transporte_limite": 0.2432547092437744,
+    "transporte_K": 0.35056591033935547,
+    "kg_biblioteca": 1.2379577159881592
+   }
+  },
+  {
+   "seed": 52,
+   "escenario": "escala",
+   "oraculo": 0.9706432354914619,
+   "P": 1.032418673662172,
+   "valor": {
+    "aleatoria": 0.31774686091566706,
+    "max_varianza": 0.23354428189121063,
+    "kg_puntual": 0.2350453578856621,
+    "transporte_limite": 0.2193941413242198,
+    "transporte_K": 0.2350453578856621,
+    "kg_biblioteca": 0.23376316199327618
+   },
+   "segundos": {
+    "aleatoria": 0.0007259845733642578,
+    "max_varianza": 0.0007171154022216797,
+    "kg_puntual": 0.0087982177734375,
+    "transporte_limite": 0.22275133132934571,
+    "transporte_K": 0.24880414009094237,
+    "kg_biblioteca": 0.9548180103302002
+   }
+  },
+  {
+   "seed": 52,
+   "escenario": "armonico",
+   "oraculo": 0.7348449160268792,
+   "P": 0.859354508918027,
+   "valor": {
+    "aleatoria": 0.20954601067094059,
+    "max_varianza": 0.5301984852696175,
+    "kg_puntual": 0.4893945740630539,
+    "transporte_limite": 0.4939936600198757,
+    "transporte_K": 0.4939936600198757,
+    "kg_biblioteca": 0.4939936600198757
+   },
+   "segundos": {
+    "aleatoria": 0.0007172107696533203,
+    "max_varianza": 0.0005544662475585937,
+    "kg_puntual": 0.007838630676269531,
+    "transporte_limite": 0.2019442081451416,
+    "transporte_K": 0.25704364776611327,
+    "kg_biblioteca": 1.0250289916992188
+   }
+  },
+  {
+   "seed": 53,
+   "escenario": "bien",
+   "oraculo": 1.6134175513878237,
+   "P": 1.6135767412163537,
+   "valor": {
+    "aleatoria": 1.5054793906751298,
+    "max_varianza": 1.3142183416149846,
+    "kg_puntual": 1.5348235373761543,
+    "transporte_limite": 1.5348235373761543,
+    "transporte_K": 1.5348235373761543,
+    "kg_biblioteca": 1.4986008374790996
+   },
+   "segundos": {
+    "aleatoria": 0.0005586147308349609,
+    "max_varianza": 0.0005627632141113281,
+    "kg_puntual": 0.007455635070800781,
+    "transporte_limite": 0.054298114776611325,
+    "transporte_K": 0.10233101844787598,
+    "kg_biblioteca": 0.668101453781128
+   }
+  },
+  {
+   "seed": 53,
+   "escenario": "escala",
+   "oraculo": 1.226020716788668,
+   "P": 1.2567034161704145,
+   "valor": {
+    "aleatoria": 0.668100599980791,
+    "max_varianza": 0.4151745580563755,
+    "kg_puntual": 0.27304463143594154,
+    "transporte_limite": 0.6732622242931485,
+    "transporte_K": 0.27304463143594154,
+    "kg_biblioteca": 0.27304463143594154
+   },
+   "segundos": {
+    "aleatoria": 0.0008727073669433594,
+    "max_varianza": 0.0008669376373291015,
+    "kg_puntual": 0.010325288772583008,
+    "transporte_limite": 0.09477252960205078,
+    "transporte_K": 0.16229538917541503,
+    "kg_biblioteca": 1.0448924064636231
+   }
+  },
+  {
+   "seed": 53,
+   "escenario": "armonico",
+   "oraculo": 1.7521007421118802,
+   "P": 1.6135767412163537,
+   "valor": {
+    "aleatoria": 1.4957851555579196,
+    "max_varianza": 1.385403913728639,
+    "kg_puntual": 1.5826970714078057,
+    "transporte_limite": 1.5826970714078057,
+    "transporte_K": 1.5826970714078057,
+    "kg_biblioteca": 1.5826970714078057
+   },
+   "segundos": {
+    "aleatoria": 0.0009051322937011719,
+    "max_varianza": 0.0008039474487304688,
+    "kg_puntual": 0.011384868621826172,
+    "transporte_limite": 0.08886432647705078,
+    "transporte_K": 0.14795117378234862,
+    "kg_biblioteca": 0.7297801017761231
+   }
+  },
+  {
+   "seed": 54,
+   "escenario": "bien",
+   "oraculo": 1.323910841839818,
+   "P": 1.329150799907492,
+   "valor": {
+    "aleatoria": 1.0962786979857106,
+    "max_varianza": 0.863230852030032,
+    "kg_puntual": 1.0227561781482344,
+    "transporte_limite": 1.0282279844612159,
+    "transporte_K": 1.0282279844612159,
+    "kg_biblioteca": 1.0282279844612159
+   },
+   "segundos": {
+    "aleatoria": 0.0011536121368408204,
+    "max_varianza": 0.0007939338684082031,
+    "kg_puntual": 0.010439014434814453,
+    "transporte_limite": 0.19170207977294923,
+    "transporte_K": 0.252489709854126,
+    "kg_biblioteca": 0.9892584800720214
+   }
+  },
+  {
+   "seed": 54,
+   "escenario": "escala",
+   "oraculo": 1.3531545821087854,
+   "P": 1.3789652269430994,
+   "valor": {
+    "aleatoria": 0.8066307042495346,
+    "max_varianza": 0.8308057106045592,
+    "kg_puntual": 0.9386843432769312,
+    "transporte_limite": 0.8986777861356254,
+    "transporte_K": 0.8986777861356254,
+    "kg_biblioteca": 0.9628063552228077
+   },
+   "segundos": {
+    "aleatoria": 0.0006835460662841797,
+    "max_varianza": 0.0007631301879882813,
+    "kg_puntual": 0.008993434906005859,
+    "transporte_limite": 0.13988051414489747,
+    "transporte_K": 0.19772567749023437,
+    "kg_biblioteca": 1.1742094993591308
+   }
+  },
+  {
+   "seed": 54,
+   "escenario": "armonico",
+   "oraculo": 1.3026014376669997,
+   "P": 1.329150799907492,
+   "valor": {
+    "aleatoria": 1.0358014533946218,
+    "max_varianza": 0.7828676567648379,
+    "kg_puntual": 0.8078885756579699,
+    "transporte_limite": 0.8317505337090594,
+    "transporte_K": 0.8078885756579699,
+    "kg_biblioteca": 0.8078885756579699
+   },
+   "segundos": {
+    "aleatoria": 0.0005051612854003907,
+    "max_varianza": 0.0004936695098876953,
+    "kg_puntual": 0.0073680877685546875,
+    "transporte_limite": 0.21729016304016113,
+    "transporte_K": 0.2983685493469238,
+    "kg_biblioteca": 1.1191414833068847
+   }
+  },
+  {
+   "seed": 55,
+   "escenario": "bien",
+   "oraculo": 1.502620187032098,
+   "P": 1.5032374832515916,
+   "valor": {
+    "aleatoria": 1.0435131571426277,
+    "max_varianza": 1.2506283631583266,
+    "kg_puntual": 1.3630484776076277,
+    "transporte_limite": 1.3630484776076277,
+    "transporte_K": 1.3630484776076277,
+    "kg_biblioteca": 1.3514154836508352
+   },
+   "segundos": {
+    "aleatoria": 0.0006114482879638672,
+    "max_varianza": 0.0006749153137207032,
+    "kg_puntual": 0.01036524772644043,
+    "transporte_limite": 0.19160361289978028,
+    "transporte_K": 0.24220008850097657,
+    "kg_biblioteca": 0.9613111972808838
+   }
+  },
+  {
+   "seed": 55,
+   "escenario": "escala",
+   "oraculo": 1.3068704760166219,
+   "P": 1.3150844818243033,
+   "valor": {
+    "aleatoria": 0.7746030115392382,
+    "max_varianza": 0.32709038441794497,
+    "kg_puntual": 0.9066937225306682,
+    "transporte_limite": 0.9066937225306682,
+    "transporte_K": 0.9066937225306682,
+    "kg_biblioteca": 0.9066937225306682
+   },
+   "segundos": {
+    "aleatoria": 0.0009048938751220703,
+    "max_varianza": 0.0009451866149902344,
+    "kg_puntual": 0.00941295623779297,
+    "transporte_limite": 0.2642230033874512,
+    "transporte_K": 0.32464776039123533,
+    "kg_biblioteca": 1.1452778339385987
+   }
+  },
+  {
+   "seed": 55,
+   "escenario": "armonico",
+   "oraculo": 1.3261718435933045,
+   "P": 1.5032374832515916,
+   "valor": {
+    "aleatoria": 1.002179185289169,
+    "max_varianza": 0.998465858506541,
+    "kg_puntual": 1.1047256829394856,
+    "transporte_limite": 1.1141983651033105,
+    "transporte_K": 1.1141983651033105,
+    "kg_biblioteca": 1.1141983651033105
+   },
+   "segundos": {
+    "aleatoria": 0.0009888172149658202,
+    "max_varianza": 0.0008734226226806641,
+    "kg_puntual": 0.012472152709960938,
+    "transporte_limite": 0.09925856590270996,
+    "transporte_K": 0.16458544731140137,
+    "kg_biblioteca": 0.9950397491455079
+   }
+  },
+  {
+   "seed": 56,
+   "escenario": "bien",
+   "oraculo": 1.3530477791880586,
+   "P": 1.361643648679172,
+   "valor": {
+    "aleatoria": 1.0586420142135988,
+    "max_varianza": 1.1606472715260263,
+    "kg_puntual": 1.0879379206506026,
+    "transporte_limite": 1.0879379206506026,
+    "transporte_K": 1.0879379206506026,
+    "kg_biblioteca": 1.0879379206506026
+   },
+   "segundos": {
+    "aleatoria": 0.0005664348602294922,
+    "max_varianza": 0.0005540847778320312,
+    "kg_puntual": 0.00932016372680664,
+    "transporte_limite": 0.18227624893188477,
+    "transporte_K": 0.2640583038330078,
+    "kg_biblioteca": 1.1572925090789794
+   }
+  },
+  {
+   "seed": 56,
+   "escenario": "escala",
+   "oraculo": 1.0722271083738788,
+   "P": 1.1316918443917112,
+   "valor": {
+    "aleatoria": 0.4979346131988493,
+    "max_varianza": 0.5975069820115047,
+    "kg_puntual": 0.4080955130719244,
+    "transporte_limite": 0.3767148961986547,
+    "transporte_K": 0.3767148961986547,
+    "kg_biblioteca": 0.3767148961986547
+   },
+   "segundos": {
+    "aleatoria": 0.000555419921875,
+    "max_varianza": 0.0006994247436523437,
+    "kg_puntual": 0.007896137237548829,
+    "transporte_limite": 0.08464794158935547,
+    "transporte_K": 0.1290195941925049,
+    "kg_biblioteca": 0.8108480930328369
+   }
+  },
+  {
+   "seed": 56,
+   "escenario": "armonico",
+   "oraculo": 1.2949832615727261,
+   "P": 1.361643648679172,
+   "valor": {
+    "aleatoria": 1.0097672823013657,
+    "max_varianza": 1.1235145841569123,
+    "kg_puntual": 1.0283513814923362,
+    "transporte_limite": 0.922302622363358,
+    "transporte_K": 1.0700213187355792,
+    "kg_biblioteca": 0.9439544503564717
+   },
+   "segundos": {
+    "aleatoria": 0.0006193637847900391,
+    "max_varianza": 0.0006283283233642578,
+    "kg_puntual": 0.007741022109985352,
+    "transporte_limite": 0.18701281547546386,
+    "transporte_K": 0.2641598701477051,
+    "kg_biblioteca": 0.9255660533905029
+   }
+  },
+  {
+   "seed": 57,
+   "escenario": "bien",
+   "oraculo": 1.139743719186451,
+   "P": 1.1736800375230745,
+   "valor": {
+    "aleatoria": 0.8101188234178414,
+    "max_varianza": 0.9821041188943365,
+    "kg_puntual": 1.0138145250038622,
+    "transporte_limite": 1.0155775465002455,
+    "transporte_K": 1.0261541610925933,
+    "kg_biblioteca": 1.0261541610925933
+   },
+   "segundos": {
+    "aleatoria": 0.000676727294921875,
+    "max_varianza": 0.0007798671722412109,
+    "kg_puntual": 0.00815439224243164,
+    "transporte_limite": 0.09320883750915528,
+    "transporte_K": 0.19707541465759276,
+    "kg_biblioteca": 1.0618929386138916
+   }
+  },
+  {
+   "seed": 57,
+   "escenario": "escala",
+   "oraculo": 1.2672918975106622,
+   "P": 1.33365262639032,
+   "valor": {
+    "aleatoria": 0.524258315767238,
+    "max_varianza": 0.8161223670008495,
+    "kg_puntual": 0.776818918961867,
+    "transporte_limite": 0.8481510574067699,
+    "transporte_K": 0.8551656615184214,
+    "kg_biblioteca": 0.8481510574067699
+   },
+   "segundos": {
+    "aleatoria": 0.0006832122802734375,
+    "max_varianza": 0.0005339622497558594,
+    "kg_puntual": 0.00817093849182129,
+    "transporte_limite": 0.1409834861755371,
+    "transporte_K": 0.19082698822021485,
+    "kg_biblioteca": 0.9646615505218505
+   }
+  },
+  {
+   "seed": 57,
+   "escenario": "armonico",
+   "oraculo": 1.152591752287761,
+   "P": 1.1736800375230745,
+   "valor": {
+    "aleatoria": 0.6503316208366492,
+    "max_varianza": 0.9106815400316316,
+    "kg_puntual": 0.8117914937380089,
+    "transporte_limite": 0.8396717034316712,
+    "transporte_K": 0.8396717034316712,
+    "kg_biblioteca": 0.8396717034316712
+   },
+   "segundos": {
+    "aleatoria": 0.0007437705993652344,
+    "max_varianza": 0.0007329463958740234,
+    "kg_puntual": 0.008926963806152344,
+    "transporte_limite": 0.11867351531982422,
+    "transporte_K": 0.18132004737854004,
+    "kg_biblioteca": 1.0453086376190186
+   }
+  },
+  {
+   "seed": 58,
+   "escenario": "bien",
+   "oraculo": 1.5543619410823828,
+   "P": 1.6099062502139245,
+   "valor": {
+    "aleatoria": 1.2064831778901013,
+    "max_varianza": 1.3800564890259257,
+    "kg_puntual": 1.390033778743911,
+    "transporte_limite": 1.390033778743911,
+    "transporte_K": 1.390033778743911,
+    "kg_biblioteca": 1.390033778743911
+   },
+   "segundos": {
+    "aleatoria": 0.0005199432373046875,
+    "max_varianza": 0.0005062580108642578,
+    "kg_puntual": 0.00738821029663086,
+    "transporte_limite": 0.2671026706695557,
+    "transporte_K": 0.3612924575805664,
+    "kg_biblioteca": 1.161945676803589
+   }
+  },
+  {
+   "seed": 58,
+   "escenario": "escala",
+   "oraculo": 1.4056609616682383,
+   "P": 1.4782080234263901,
+   "valor": {
+    "aleatoria": 1.0228677815806528,
+    "max_varianza": 1.0266742116296304,
+    "kg_puntual": 0.9862955893668354,
+    "transporte_limite": 1.0464288202871386,
+    "transporte_K": 1.0464288202871386,
+    "kg_biblioteca": 0.9446040020971294
+   },
+   "segundos": {
+    "aleatoria": 0.0006690502166748046,
+    "max_varianza": 0.0006663322448730469,
+    "kg_puntual": 0.0091217041015625,
+    "transporte_limite": 0.27064809799194334,
+    "transporte_K": 0.3311807155609131,
+    "kg_biblioteca": 1.212336778640747
+   }
+  },
+  {
+   "seed": 58,
+   "escenario": "armonico",
+   "oraculo": 1.6691189049744417,
+   "P": 1.6099062502139245,
+   "valor": {
+    "aleatoria": 1.0251251558967591,
+    "max_varianza": 1.3830227800376975,
+    "kg_puntual": 1.3606504849972407,
+    "transporte_limite": 1.374716699008128,
+    "transporte_K": 1.374716699008128,
+    "kg_biblioteca": 1.3072199762309922
+   },
+   "segundos": {
+    "aleatoria": 0.0007034778594970703,
+    "max_varianza": 0.00046901702880859376,
+    "kg_puntual": 0.008093929290771485,
+    "transporte_limite": 0.1901310443878174,
+    "transporte_K": 0.25061326026916503,
+    "kg_biblioteca": 0.9228572845458984
+   }
+  },
+  {
+   "seed": 59,
+   "escenario": "bien",
+   "oraculo": 1.4087419468402036,
+   "P": 1.4110776189999577,
+   "valor": {
+    "aleatoria": 1.1591530008923097,
+    "max_varianza": 1.2431102638005598,
+    "kg_puntual": 1.2593373226766573,
+    "transporte_limite": 1.2480879056201635,
+    "transporte_K": 1.2480879056201635,
+    "kg_biblioteca": 1.2480879056201635
+   },
+   "segundos": {
+    "aleatoria": 0.0007134914398193359,
+    "max_varianza": 0.000718069076538086,
+    "kg_puntual": 0.008977746963500977,
+    "transporte_limite": 0.15564489364624023,
+    "transporte_K": 0.21785955429077147,
+    "kg_biblioteca": 1.090034008026123
+   }
+  },
+  {
+   "seed": 59,
+   "escenario": "escala",
+   "oraculo": 1.4050326596398515,
+   "P": 1.417342792480217,
+   "valor": {
+    "aleatoria": 0.982288401358509,
+    "max_varianza": 1.0098210705868618,
+    "kg_puntual": 1.0598829749290972,
+    "transporte_limite": 1.0180662788390045,
+    "transporte_K": 1.0626739671950238,
+    "kg_biblioteca": 1.0626739671950238
+   },
+   "segundos": {
+    "aleatoria": 0.0005708694458007813,
+    "max_varianza": 0.0005558490753173828,
+    "kg_puntual": 0.009249591827392578,
+    "transporte_limite": 0.10832576751708985,
+    "transporte_K": 0.15131063461303712,
+    "kg_biblioteca": 0.93538818359375
+   }
+  },
+  {
+   "seed": 59,
+   "escenario": "armonico",
+   "oraculo": 1.4143569004978775,
+   "P": 1.4110776189999577,
+   "valor": {
+    "aleatoria": 1.1732663895523834,
+    "max_varianza": 1.3340875960859249,
+    "kg_puntual": 1.2793544968917463,
+    "transporte_limite": 1.3219336154263788,
+    "transporte_K": 1.3219336154263788,
+    "kg_biblioteca": 1.3219336154263788
+   },
+   "segundos": {
+    "aleatoria": 0.0012227535247802735,
+    "max_varianza": 0.0012391567230224609,
+    "kg_puntual": 0.010884714126586915,
+    "transporte_limite": 0.19391798973083496,
+    "transporte_K": 0.2594094753265381,
+    "kg_biblioteca": 1.156552267074585
+   }
+  },
+  {
+   "seed": 60,
+   "escenario": "bien",
+   "oraculo": 1.1292138966659624,
+   "P": 1.1331266255370647,
+   "valor": {
+    "aleatoria": 0.8922453533029139,
+    "max_varianza": 1.0009830846357854,
+    "kg_puntual": 1.0046935168994873,
+    "transporte_limite": 1.0046935168994873,
+    "transporte_K": 1.0046935168994873,
+    "kg_biblioteca": 1.0046935168994873
+   },
+   "segundos": {
+    "aleatoria": 0.0007264614105224609,
+    "max_varianza": 0.0006927967071533204,
+    "kg_puntual": 0.008635902404785156,
+    "transporte_limite": 0.08821821212768555,
+    "transporte_K": 0.14897046089172364,
+    "kg_biblioteca": 0.9569711208343505
+   }
+  },
+  {
+   "seed": 60,
+   "escenario": "escala",
+   "oraculo": 0.939343423955608,
+   "P": 0.9962800054664884,
+   "valor": {
+    "aleatoria": 0.5831959585576708,
+    "max_varianza": 0.32642046389250423,
+    "kg_puntual": 0.4690821710792281,
+    "transporte_limite": 0.5329067576355502,
+    "transporte_K": 0.5329067576355502,
+    "kg_biblioteca": 0.5329067576355502
+   },
+   "segundos": {
+    "aleatoria": 0.0007502079010009765,
+    "max_varianza": 0.0007013797760009766,
+    "kg_puntual": 0.008885574340820313,
+    "transporte_limite": 0.2681009769439697,
+    "transporte_K": 0.32968883514404296,
+    "kg_biblioteca": 1.2765447616577148
+   }
+  },
+  {
+   "seed": 60,
+   "escenario": "armonico",
+   "oraculo": 1.0885499457606198,
+   "P": 1.1331266255370647,
+   "valor": {
+    "aleatoria": 0.7314160732825987,
+    "max_varianza": 1.0213079187497014,
+    "kg_puntual": 0.9564932317832457,
+    "transporte_limite": 1.0235529699299823,
+    "transporte_K": 0.9564932317832457,
+    "kg_biblioteca": 0.9564932317832457
+   },
+   "segundos": {
+    "aleatoria": 0.0008526325225830078,
+    "max_varianza": 0.0009766101837158203,
+    "kg_puntual": 0.012522077560424805,
+    "transporte_limite": 0.2958493709564209,
+    "transporte_K": 0.38540101051330566,
+    "kg_biblioteca": 1.3114928245544433
+   }
+  },
+  {
+   "seed": 61,
+   "escenario": "bien",
+   "oraculo": 1.0597266061603408,
+   "P": 1.0650648565764955,
+   "valor": {
+    "aleatoria": 0.8851307404628973,
+    "max_varianza": 0.8156267182131365,
+    "kg_puntual": 0.8966988290675478,
+    "transporte_limite": 0.8966988290675478,
+    "transporte_K": 0.8966988290675478,
+    "kg_biblioteca": 0.8966988290675478
+   },
+   "segundos": {
+    "aleatoria": 0.0007081508636474609,
+    "max_varianza": 0.0007012367248535156,
+    "kg_puntual": 0.010059452056884766,
+    "transporte_limite": 0.080971097946167,
+    "transporte_K": 0.14458017349243163,
+    "kg_biblioteca": 0.9158095836639404
+   }
+  },
+  {
+   "seed": 61,
+   "escenario": "escala",
+   "oraculo": 1.1889615272291267,
+   "P": 1.2083927531745005,
+   "valor": {
+    "aleatoria": 0.6665344654129887,
+    "max_varianza": 0.7901969735850953,
+    "kg_puntual": 0.6976042163366333,
+    "transporte_limite": 0.6976042163366333,
+    "transporte_K": 0.6976042163366333,
+    "kg_biblioteca": 0.6976042163366333
+   },
+   "segundos": {
+    "aleatoria": 0.0008595466613769531,
+    "max_varianza": 0.0008075714111328125,
+    "kg_puntual": 0.010473299026489257,
+    "transporte_limite": 0.14986743927001953,
+    "transporte_K": 0.21375513076782227,
+    "kg_biblioteca": 0.9292556762695312
+   }
+  },
+  {
+   "seed": 61,
+   "escenario": "armonico",
+   "oraculo": 1.0195579951538343,
+   "P": 1.0650648565764955,
+   "valor": {
+    "aleatoria": 0.8324725058049117,
+    "max_varianza": 0.6546121002896771,
+    "kg_puntual": 0.7013881232104535,
+    "transporte_limite": 0.711956212259762,
+    "transporte_K": 0.7013881232104535,
+    "kg_biblioteca": 0.8068617979548482
+   },
+   "segundos": {
+    "aleatoria": 0.0007002353668212891,
+    "max_varianza": 0.0006850719451904297,
+    "kg_puntual": 0.00882406234741211,
+    "transporte_limite": 0.11352410316467285,
+    "transporte_K": 0.17030367851257325,
+    "kg_biblioteca": 0.8047194004058837
+   }
+  },
+  {
+   "seed": 62,
+   "escenario": "bien",
+   "oraculo": 0.652712944127478,
+   "P": 0.6582521808451974,
+   "valor": {
+    "aleatoria": 0.28185740750614247,
+    "max_varianza": 0.4340294732551648,
+    "kg_puntual": 0.488709796248481,
+    "transporte_limite": 0.488709796248481,
+    "transporte_K": 0.488709796248481,
+    "kg_biblioteca": 0.488709796248481
+   },
+   "segundos": {
+    "aleatoria": 0.0006955623626708985,
+    "max_varianza": 0.0007122516632080078,
+    "kg_puntual": 0.009085702896118163,
+    "transporte_limite": 0.07927532196044922,
+    "transporte_K": 0.1429886817932129,
+    "kg_biblioteca": 0.8739898681640625
+   }
+  },
+  {
+   "seed": 62,
+   "escenario": "escala",
+   "oraculo": 0.9530099579454767,
+   "P": 0.9602259834354852,
+   "valor": {
+    "aleatoria": 0.4720155886382871,
+    "max_varianza": 0.6497464499007726,
+    "kg_puntual": 0.713460236627262,
+    "transporte_limite": 0.713460236627262,
+    "transporte_K": 0.713460236627262,
+    "kg_biblioteca": 0.713460236627262
+   },
+   "segundos": {
+    "aleatoria": 0.000649404525756836,
+    "max_varianza": 0.0007715702056884765,
+    "kg_puntual": 0.009158611297607422,
+    "transporte_limite": 0.11526436805725097,
+    "transporte_K": 0.18168840408325196,
+    "kg_biblioteca": 0.8629828929901123
+   }
+  },
+  {
+   "seed": 62,
+   "escenario": "armonico",
+   "oraculo": 0.6165020594928183,
+   "P": 0.6582521808451974,
+   "valor": {
+    "aleatoria": 0.3066307339790293,
+    "max_varianza": 0.2931423916745795,
+    "kg_puntual": 0.25795644009020124,
+    "transporte_limite": 0.25795644009020124,
+    "transporte_K": 0.25795644009020124,
+    "kg_biblioteca": 0.25795644009020124
+   },
+   "segundos": {
+    "aleatoria": 0.0006635665893554687,
+    "max_varianza": 0.0006136894226074219,
+    "kg_puntual": 0.007985162734985351,
+    "transporte_limite": 0.06548924446105957,
+    "transporte_K": 0.10276079177856445,
+    "kg_biblioteca": 0.7853009223937988
+   }
+  },
+  {
+   "seed": 63,
+   "escenario": "bien",
+   "oraculo": 0.9182150235774978,
+   "P": 0.9270023121943425,
+   "valor": {
+    "aleatoria": 0.6421731455017587,
+    "max_varianza": 0.7237916840336927,
+    "kg_puntual": 0.6051269560858322,
+    "transporte_limite": 0.6353537791730545,
+    "transporte_K": 0.6051269560858322,
+    "kg_biblioteca": 0.6353537791730545
+   },
+   "segundos": {
+    "aleatoria": 0.0006505489349365234,
+    "max_varianza": 0.0005738258361816407,
+    "kg_puntual": 0.009886360168457032,
+    "transporte_limite": 0.18743519783020018,
+    "transporte_K": 0.26543574333190917,
+    "kg_biblioteca": 1.3922601222991944
+   }
+  },
+  {
+   "seed": 63,
+   "escenario": "escala",
+   "oraculo": 0.9910510627573121,
+   "P": 1.007325616543027,
+   "valor": {
+    "aleatoria": 0.4696856145657586,
+    "max_varianza": 0.7191140735811649,
+    "kg_puntual": 0.4223969990804972,
+    "transporte_limite": 0.45264147399046495,
+    "transporte_K": 0.4223969990804972,
+    "kg_biblioteca": 0.4223969990804972
+   },
+   "segundos": {
+    "aleatoria": 0.0005236148834228515,
+    "max_varianza": 0.0006896495819091797,
+    "kg_puntual": 0.007501125335693359,
+    "transporte_limite": 0.18855299949645996,
+    "transporte_K": 0.16500020027160645,
+    "kg_biblioteca": 1.5504459857940673
+   }
+  },
+  {
+   "seed": 63,
+   "escenario": "armonico",
+   "oraculo": 0.7859784916682969,
+   "P": 0.9270023121943425,
+   "valor": {
+    "aleatoria": 0.5307176107240932,
+    "max_varianza": 0.6444758426656212,
+    "kg_puntual": 0.4690965816396453,
+    "transporte_limite": 0.4780980286631052,
+    "transporte_K": 0.4780980286631052,
+    "kg_biblioteca": 0.4780980286631052
+   },
+   "segundos": {
+    "aleatoria": 0.0007563114166259765,
+    "max_varianza": 0.0007186412811279296,
+    "kg_puntual": 0.009270048141479493,
+    "transporte_limite": 0.35162696838378904,
+    "transporte_K": 0.5306689739227295,
+    "kg_biblioteca": 1.1326466083526612
+   }
+  }
+ ]
+}
