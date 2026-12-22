@@ -13,8 +13,23 @@ def test_mixture_update_matches_bayes_and_martingale():
     p2 = post.updated(1.0, 0.0, 1.3, 0.5)
     c = 0.8 * np.tanh(5)
     assert 2 * p2.w[1] - 1 == pytest.approx(np.tanh(c * 0.3 / 0.25))
-    V, pr = post.fantasies(1.0, 0.0, 0.5, 40)
-    assert pr @ V == pytest.approx(post.w, abs=1e-9)
+    V, pr = post.fantasies(1.0, 0.0, 0.5)
+    assert pr @ V == pytest.approx(post.w, abs=1e-8)
+
+
+def test_fantasy_quadrature_keeps_martingale_and_converges():
+    """Con ruido pequeño Gauss-Hermite por componente fallaba aquí (invalidó un piloto)."""
+    rng = np.random.default_rng(4)
+    fam = [fields.with_amplitude(fields.vortex_phase_field([0.1], [1]), fields.random_log_amplitude(rng, 1.0))
+           for _ in range(8)]
+    for sigma in (0.05, 0.2, 1.0):
+        post = po.FiniteMixture(fam, rng.normal(size=8))
+        u = float(np.angle(0.6 - 0.1))
+        V, pr = post.fantasies(0.6, u, sigma)
+        assert pr.sum() == pytest.approx(1, abs=1e-7) and pr @ V == pytest.approx(post.w, abs=1e-7)
+        A = rng.random((5, 8))
+        a, b = (aq.kg_library_mixture(A, post, [(0.6, u)], sigma, s)[0] for s in (1.0, 0.05))
+        assert a == pytest.approx(b, abs=2e-3)
 
 
 def test_gp_beta_matches_refit():
@@ -42,9 +57,9 @@ def test_pointwise_kg_vanishes_with_known_phase():
     kg = aq.kg_library_mixture(A, post, menu, 0.25) - (A @ post.w).max()
     for z, u in menu:
         V, pr = post.fantasies(z, u, 0.25)
-        assert pr @ (np.abs(V @ M) @ W) == pytest.approx(np.abs(post.w @ M) @ W, abs=1e-12)
+        assert pr @ (np.abs(V @ M) @ W) == pytest.approx(np.abs(post.w @ M) @ W, abs=1e-7)
     assert kg[0] > 0.03 and kg[0] == max(kg)
-    assert kg[2] == pytest.approx(0, abs=1e-10)       # en x=0 no se aprende nada
+    assert kg[2] == pytest.approx(0, abs=1e-7)        # en x=0 no se aprende nada
 
 
 def test_library_kg_nonnegative_and_quadrature_doubling():

@@ -30,7 +30,7 @@ def save(name, header, rows, t0):
     header["segundos"] = round(time.time() - t0, 1)
     p = ROOT / "results" / f"{name}.json"
     p.write_text(json.dumps({"meta": header, "filas": rows}, indent=1, default=float))
-    print(f"{p.relative_to(ROOT)}: {len(rows)} filas en {header['segundos']} s")
+    print(f"{p.relative_to(ROOT)}: {sum(map(len, rows.values())) if isinstance(rows, dict) else len(rows)} filas en {header['segundos']} s")
 
 
 def pmap(f, jobs, workers=4):

@@ -1,0 +1,519 @@
+{
+ "meta": {
+  "config": {
+   "base": 11,
+   "n": 14,
+   "K": 20,
+   "J": 8,
+   "sigma": 0.2,
+   "escala": 1.0,
+   "menu": 36,
+   "sep": 0.2,
+   "h_ref": 0.04,
+   "h_adq": 0.05555555555555555,
+   "paso_ref": 0.1,
+   "paso_adq": 1.0,
+   "cargas": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  "commit": "6bfb112",
+  "arbol_modificado": true,
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "ortools": "9.15.6755",
+  "segundos": 81.2
+ },
+ "filas": [
+  {
+   "seed": 0,
+   "n_mas": 1,
+   "n_menos": 0,
+   "P": 1.0983749928177073,
+   "V0": 1.0466628867714767,
+   "V_oraculo": 1.0589149641207005,
+   "mejor": 1.0571453855561717,
+   "valor": {
+    "max_varianza": 1.0530479983719527,
+    "info_campo": 1.0530479983719527,
+    "transporte_limite": 1.0571453855561717,
+    "transporte_K": 1.0571453855561717,
+    "kg_biblioteca": 1.056872687522295,
+    "aleatoria": 1.0512666837108273
+   },
+   "max_abs_kg_puntual": 3.6430782834884212e-09,
+   "hueco_previo": 0.010783525657135917,
+   "segundos": {
+    "kg_puntual": 0.0039784908294677734,
+    "transporte_limite": 1.4914441108703613,
+    "transporte_K": 2.103698253631592,
+    "kg_biblioteca": 1.343362808227539
+   },
+   "correl": {
+    "max_varianza": 0.1783231047334719,
+    "info_campo": 0.416582360628978,
+    "transporte_limite": 0.995605016215449,
+    "transporte_K": 0.9982977366733258,
+    "kg_biblioteca": 0.9834382215274727
+   },
+   "rutas_distintas": 1
+  },
+  {
+   "seed": 1,
+   "n_mas": 2,
+   "n_menos": 0,
+   "P": 0.8105331492567602,
+   "V0": 0.7870445600569609,
+   "V_oraculo": 0.7942890684265125,
+   "mejor": 0.7911670976284899,
+   "valor": {
+    "max_varianza": 0.7875143919013564,
+    "info_campo": 0.7901192819225963,
+    "transporte_limite": 0.7911670976284899,
+    "transporte_K": 0.7911670976284899,
+    "kg_biblioteca": 0.7911670976284899,
+    "aleatoria": 0.7886574325969549
+   },
+   "max_abs_kg_puntual": 2.940315990684894e-09,
+   "hueco_previo": 0.032161068531298076,
+   "segundos": {
+    "kg_puntual": 0.006191253662109375,
+    "transporte_limite": 2.6464896202087402,
+    "transporte_K": 3.016538143157959,
+    "kg_biblioteca": 1.8664813041687012
+   },
+   "correl": {
+    "max_varianza": -0.2884353552288155,
+    "info_campo": 0.3930637275322754,
+    "transporte_limite": 0.9557112785628573,
+    "transporte_K": 0.948047466943111,
+    "kg_biblioteca": 0.9923463817367778
+   },
+   "rutas_distintas": 1
+  },
+  {
+   "seed": 2,
+   "n_mas": 1,
+   "n_menos": 1,
+   "P": 1.2989803495194945,
+   "V0": 1.261500794802493,
+   "V_oraculo": 1.2673519142929495,
+   "mejor": 1.2665278967480544,
+   "valor": {
+    "max_varianza": 1.2635167660324775,
+    "info_campo": 1.2664142106486476,
+    "transporte_limite": 1.2665278967480544,
+    "transporte_K": 1.2665278967480544,
+    "kg_biblioteca": 1.2665278967480544,
+    "aleatoria": 1.2640384223804617
+   },
+   "max_abs_kg_puntual": 4.239979256581705e-09,
+   "hueco_previo": 0.038073764184874515,
+   "segundos": {
+    "kg_puntual": 0.006050586700439453,
+    "transporte_limite": 2.236579656600952,
+    "transporte_K": 3.877781867980957,
+    "kg_biblioteca": 1.2028217315673828
+   },
+   "correl": {
+    "max_varianza": 0.29149874871256226,
+    "info_campo": 0.7180873966231266,
+    "transporte_limite": 0.9759420324220361,
+    "transporte_K": 0.9971871178645658,
+    "kg_biblioteca": 0.9972205145946661
+   },
+   "rutas_distintas": 2
+  },
+  {
+   "seed": 3,
+   "n_mas": 2,
+   "n_menos": 1,
+   "P": 0.9126414700360272,
+   "V0": 0.8843869727007319,
+   "V_oraculo": 0.88470660748756,
+   "mejor": 0.8845330692356966,
+   "valor": {
+    "max_varianza": 0.8845330692356966,
+    "info_campo": 0.8845330692356966,
+    "transporte_limite": 0.8844213838975341,
+    "transporte_K": 0.8845248378997517,
+    "kg_biblioteca": 0.8845330692356966,
+    "aleatoria": 0.8844392109456343
+   },
+   "max_abs_kg_puntual": 3.613503829491549e-09,
+   "hueco_previo": 0.05702925735175979,
+   "segundos": {
+    "kg_puntual": 0.00454401969909668,
+    "transporte_limite": 2.6617791652679443,
+    "transporte_K": 2.823545455932617,
+    "kg_biblioteca": 1.4242136478424072
+   },
+   "correl": {
+    "max_varianza": 0.5827220438558511,
+    "info_campo": 0.827154312721312,
+    "transporte_limite": 0.7187709920432221,
+    "transporte_K": 0.8047506550415435,
+    "kg_biblioteca": 0.9763224051642321
+   },
+   "rutas_distintas": 2
+  },
+  {
+   "seed": 4,
+   "n_mas": 2,
+   "n_menos": 2,
+   "P": 0.6146755421345982,
+   "V0": 0.5774390082973895,
+   "V_oraculo": 0.5858331251833195,
+   "mejor": 0.584126721404637,
+   "valor": {
+    "max_varianza": 0.5837034052665174,
+    "info_campo": 0.584126721404637,
+    "transporte_limite": 0.584126721404637,
+    "transporte_K": 0.584126721404637,
+    "kg_biblioteca": 0.584126721404637,
+    "aleatoria": 0.5813721684232545
+   },
+   "max_abs_kg_puntual": 1.6104231281843795e-09,
+   "hueco_previo": 0.06479220278341913,
+   "segundos": {
+    "kg_puntual": 0.005247831344604492,
+    "transporte_limite": 2.9186036586761475,
+    "transporte_K": 2.655496597290039,
+    "kg_biblioteca": 2.004847764968872
+   },
+   "correl": {
+    "max_varianza": 0.7657632440740231,
+    "info_campo": 0.7093713924265618,
+    "transporte_limite": 0.9905033259303481,
+    "transporte_K": 0.998824016610737,
+    "kg_biblioteca": 0.9958842765435456
+   },
+   "rutas_distintas": 3
+  },
+  {
+   "seed": 5,
+   "n_mas": 3,
+   "n_menos": 1,
+   "P": 0.5933060636529128,
+   "V0": 0.5629039159708187,
+   "V_oraculo": 0.5691044652411159,
+   "mejor": 0.5668800861811991,
+   "valor": {
+    "max_varianza": 0.5652820982684696,
+    "info_campo": 0.5659124284491046,
+    "transporte_limite": 0.5668800861811991,
+    "transporte_K": 0.5668800861811991,
+    "kg_biblioteca": 0.5668800861811991,
+    "aleatoria": 0.5646671141338703
+   },
+   "max_abs_kg_puntual": 1.9175672161253488e-09,
+   "hueco_previo": 0.19183454412861112,
+   "segundos": {
+    "kg_puntual": 0.004003047943115234,
+    "transporte_limite": 1.9980063438415527,
+    "transporte_K": 2.5261309146881104,
+    "kg_biblioteca": 1.4573369026184082
+   },
+   "correl": {
+    "max_varianza": 0.6424425985612717,
+    "info_campo": 0.866271176921438,
+    "transporte_limite": 0.8828757016332747,
+    "transporte_K": 0.8666727649334918,
+    "kg_biblioteca": 0.9975730236309939
+   },
+   "rutas_distintas": 2
+  },
+  {
+   "seed": 6,
+   "n_mas": 3,
+   "n_menos": 2,
+   "P": 0.5530510713483255,
+   "V0": 0.5400438566188652,
+   "V_oraculo": 0.5413250122184406,
+   "mejor": 0.5409060415147315,
+   "valor": {
+    "max_varianza": 0.5401445418060422,
+    "info_campo": 0.540886159784913,
+    "transporte_limite": 0.5409060415147315,
+    "transporte_K": 0.5409060415147315,
+    "kg_biblioteca": 0.5409044638307977,
+    "aleatoria": 0.5402713285419459
+   },
+   "max_abs_kg_puntual": 1.8652420719078577e-09,
+   "hueco_previo": 0.05310045711361866,
+   "segundos": {
+    "kg_puntual": 0.0040247440338134766,
+    "transporte_limite": 2.551054000854492,
+    "transporte_K": 2.951920747756958,
+    "kg_biblioteca": 1.5668883323669434
+   },
+   "correl": {
+    "max_varianza": 0.34571846380767696,
+    "info_campo": 0.6604621655548617,
+    "transporte_limite": 0.9981869661981303,
+    "transporte_K": 0.9984882651294266,
+    "kg_biblioteca": 0.9993884190317821
+   },
+   "rutas_distintas": 2
+  },
+  {
+   "seed": 7,
+   "n_mas": 1,
+   "n_menos": 0,
+   "P": 1.2845906293362268,
+   "V0": 1.2674106314422389,
+   "V_oraculo": 1.2687431513037222,
+   "mejor": 1.26840154852313,
+   "valor": {
+    "max_varianza": 1.268179928604638,
+    "info_campo": 1.268179928604638,
+    "transporte_limite": 1.26840154852313,
+    "transporte_K": 1.26840154852313,
+    "kg_biblioteca": 1.26840154852313,
+    "aleatoria": 1.267776531451308
+   },
+   "max_abs_kg_puntual": 5.0547217522733945e-09,
+   "hueco_previo": 0.03915669308893044,
+   "segundos": {
+    "kg_puntual": 0.007806062698364258,
+    "transporte_limite": 1.9923162460327148,
+    "transporte_K": 3.0370712280273438,
+    "kg_biblioteca": 1.495567798614502
+   },
+   "correl": {
+    "max_varianza": 0.34762801416159383,
+    "info_campo": 0.76222046906313,
+    "transporte_limite": 0.9890695484766093,
+    "transporte_K": 0.9903075446192852,
+    "kg_biblioteca": 0.9980431622336068
+   },
+   "rutas_distintas": 1
+  },
+  {
+   "seed": 8,
+   "n_mas": 2,
+   "n_menos": 0,
+   "P": 1.1762718388205784,
+   "V0": 1.115156749383901,
+   "V_oraculo": 1.1282338376023953,
+   "mejor": 1.1257880253817538,
+   "valor": {
+    "max_varianza": 1.123962310899894,
+    "info_campo": 1.1257880253817538,
+    "transporte_limite": 1.1257880253817538,
+    "transporte_K": 1.1257880253817538,
+    "kg_biblioteca": 1.1257880253817538,
+    "aleatoria": 1.120683765469473
+   },
+   "max_abs_kg_puntual": 4.171054168722321e-09,
+   "hueco_previo": 0.025737566512744725,
+   "segundos": {
+    "kg_puntual": 0.007051706314086914,
+    "transporte_limite": 2.7885348796844482,
+    "transporte_K": 3.559948205947876,
+    "kg_biblioteca": 2.110793352127075
+   },
+   "correl": {
+    "max_varianza": 0.3407292126332115,
+    "info_campo": 0.6850226102185044,
+    "transporte_limite": 0.9903065986358436,
+    "transporte_K": 0.994330026477326,
+    "kg_biblioteca": 0.9976023365764732
+   },
+   "rutas_distintas": 1
+  },
+  {
+   "seed": 9,
+   "n_mas": 1,
+   "n_menos": 1,
+   "P": 0.9926033007723642,
+   "V0": 0.9660778881794583,
+   "V_oraculo": 0.9725325275667929,
+   "mejor": 0.971490025935409,
+   "valor": {
+    "max_varianza": 0.9664607487797627,
+    "info_campo": 0.9666574548344449,
+    "transporte_limite": 0.971490025935409,
+    "transporte_K": 0.971490025935409,
+    "kg_biblioteca": 0.971490025935409,
+    "aleatoria": 0.9670020734650555
+   },
+   "max_abs_kg_puntual": 4.412486154237172e-09,
+   "hueco_previo": 0.04363563957195882,
+   "segundos": {
+    "kg_puntual": 0.007317304611206055,
+    "transporte_limite": 2.5192887783050537,
+    "transporte_K": 3.6637632846832275,
+    "kg_biblioteca": 1.0572898387908936
+   },
+   "correl": {
+    "max_varianza": -0.039422199233577156,
+    "info_campo": -0.09583218851082641,
+    "transporte_limite": 0.9332911600685319,
+    "transporte_K": 0.9348763607568442,
+    "kg_biblioteca": 0.9983171624304625
+   },
+   "rutas_distintas": 1
+  },
+  {
+   "seed": 10,
+   "n_mas": 2,
+   "n_menos": 1,
+   "P": 0.8455019613560988,
+   "V0": 0.7951234786727333,
+   "V_oraculo": 0.8037037642245355,
+   "mejor": 0.800855313477749,
+   "valor": {
+    "max_varianza": 0.800855313477749,
+    "info_campo": 0.8007049403013079,
+    "transporte_limite": 0.8005521874555842,
+    "transporte_K": 0.8007049403013079,
+    "kg_biblioteca": 0.800855313477749,
+    "aleatoria": 0.7978870991833421
+   },
+   "max_abs_kg_puntual": 3.2503216784718347e-09,
+   "hueco_previo": 0.04160989851891583,
+   "segundos": {
+    "kg_puntual": 0.005211353302001953,
+    "transporte_limite": 2.5274527072906494,
+    "transporte_K": 2.341444492340088,
+    "kg_biblioteca": 1.4206666946411133
+   },
+   "correl": {
+    "max_varianza": 0.7808962555694099,
+    "info_campo": 0.7616889958801933,
+    "transporte_limite": 0.964799518711137,
+    "transporte_K": 0.9883403443276713,
+    "kg_biblioteca": 0.9897708360522107
+   },
+   "rutas_distintas": 2
+  },
+  {
+   "seed": 11,
+   "n_mas": 2,
+   "n_menos": 2,
+   "P": 0.814802285171961,
+   "V0": 0.790191370753409,
+   "V_oraculo": 0.7910196966376328,
+   "mejor": 0.7907262757787586,
+   "valor": {
+    "max_varianza": 0.7905472492285956,
+    "info_campo": 0.7907262757787586,
+    "transporte_limite": 0.7907262757787586,
+    "transporte_K": 0.7907262757787586,
+    "kg_biblioteca": 0.7907262757787586,
+    "aleatoria": 0.7903695212584974
+   },
+   "max_abs_kg_puntual": 2.9119416877776416e-09,
+   "hueco_previo": 0.04752750379160886,
+   "segundos": {
+    "kg_puntual": 0.007760286331176758,
+    "transporte_limite": 3.3099312782287598,
+    "transporte_K": 2.8428738117218018,
+    "kg_biblioteca": 1.3258824348449707
+   },
+   "correl": {
+    "max_varianza": 0.32328036610762745,
+    "info_campo": 0.4967227935107628,
+    "transporte_limite": 0.9937033030975678,
+    "transporte_K": 0.9922299065425225,
+    "kg_biblioteca": 0.9982931887497168
+   },
+   "rutas_distintas": 1
+  },
+  {
+   "seed": 12,
+   "n_mas": 3,
+   "n_menos": 1,
+   "P": 0.813277313842385,
+   "V0": 0.756243639869638,
+   "V_oraculo": 0.7699331636368859,
+   "mejor": 0.7664379035582009,
+   "valor": {
+    "max_varianza": 0.7659120375568893,
+    "info_campo": 0.7659120375568893,
+    "transporte_limite": 0.7664379035582009,
+    "transporte_K": 0.7659120375568893,
+    "kg_biblioteca": 0.7660439136711432,
+    "aleatoria": 0.7631440524517608
+   },
+   "max_abs_kg_puntual": 3.7057796831163614e-09,
+   "hueco_previo": 0.03959967339048831,
+   "segundos": {
+    "kg_puntual": 0.00484156608581543,
+    "transporte_limite": 2.240669012069702,
+    "transporte_K": 2.849905014038086,
+    "kg_biblioteca": 1.532804012298584
+   },
+   "correl": {
+    "max_varianza": 0.5350790863343317,
+    "info_campo": 0.8338974248524282,
+    "transporte_limite": 0.9893936099580817,
+    "transporte_K": 0.9730204259793139,
+    "kg_biblioteca": 0.9834264101057477
+   },
+   "rutas_distintas": 3
+  },
+  {
+   "seed": 13,
+   "n_mas": 3,
+   "n_menos": 2,
+   "P": 0.9530170879669163,
+   "V0": 0.9243822546783198,
+   "V_oraculo": 0.9293254368863998,
+   "mejor": 0.928899395804225,
+   "valor": {
+    "max_varianza": 0.9286313440380892,
+    "info_campo": 0.9285181501628932,
+    "transporte_limite": 0.928899395804225,
+    "transporte_K": 0.928899395804225,
+    "kg_biblioteca": 0.928899395804225,
+    "aleatoria": 0.92734700301267
+   },
+   "max_abs_kg_puntual": 4.199552483541424e-09,
+   "hueco_previo": 0.126465091815969,
+   "segundos": {
+    "kg_puntual": 0.005743503570556641,
+    "transporte_limite": 3.671182870864868,
+    "transporte_K": 4.58946681022644,
+    "kg_biblioteca": 1.7047371864318848
+   },
+   "correl": {
+    "max_varianza": 0.7095275117824708,
+    "info_campo": 0.7741551357094434,
+    "transporte_limite": 0.9575508846572912,
+    "transporte_K": 0.9368123944412351,
+    "kg_biblioteca": 0.9825705891507501
+   },
+   "rutas_distintas": 3
+  }
+ ]
+}

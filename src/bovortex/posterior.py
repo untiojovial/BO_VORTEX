@@ -35,14 +35,19 @@ class FiniteMixture:
     def updated(self, z, u, y, sigma):
         return FiniteMixture(self.fields, self.logw - (y - self.coefs(z, u)) ** 2 / (2 * sigma**2))
 
-    def fantasies(self, z, u, sigma, n=7):
-        """Pesos futuros (S,J) y probabilidades (S,), Gauss-Hermite por componente."""
+    def fantasies(self, z, u, sigma, step=1.0):
+        """Pesos futuros (S,J) y probabilidades (S,) por trapecio en y con paso ``step*sigma``.
+
+        sum_s pr_s W_sj = w_j sum_s h N(y_s; c_j, sigma^2), que es w_j salvo un error
+        2 exp(-2 pi^2/step^2): la martingala se conserva casi exactamente. Gauss-Hermite
+        por componente no la conserva cuando sigma es pequeño frente a la separación.
+        """
         c = self.coefs(z, u)
-        x, g = np.polynomial.hermite_e.hermegauss(n)
-        y = (c[:, None] + sigma * x).ravel()
-        pr = (self.w[:, None] * (g / g.sum())).ravel()
+        h = step * sigma
+        y = np.arange(c.min() - 7 * sigma, c.max() + 7 * sigma + h, h)
         L = self.logw - (y[:, None] - c) ** 2 / (2 * sigma**2)
-        return np.exp(L - logsumexp(L, axis=1, keepdims=True)), pr
+        t = logsumexp(L, axis=1)
+        return np.exp(L - t[:, None]), np.exp(t) * step / np.sqrt(2 * np.pi)
 
 
 class VectorGP:

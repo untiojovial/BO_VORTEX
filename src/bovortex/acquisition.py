@@ -49,11 +49,11 @@ def kg_library_gp(lib, m, B, nodes=24):
     return np.array([p @ (a[:, None] + b[:, q][:, None] * x).max(0) for q in range(B.shape[1])]) - a.max()
 
 
-def kg_library_mixture(A, post, menu, sigma, n=7):
+def kg_library_mixture(A, post, menu, sigma, step=1.0):
     """A[l,j] = valor de la política l en el campo j. Devuelve E max_l por consulta."""
     out = []
     for z, u in menu:
-        W, pr = post.fantasies(z, u, sigma, n)
+        W, pr = post.fantasies(z, u, sigma, step)
         out.append(pr @ (W @ A.T).max(1))
     return np.array(out)
 

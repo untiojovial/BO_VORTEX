@@ -43,6 +43,21 @@ def with_amplitude(base: Field, g: Callable) -> Field:
     return Field(lambda z: g(np.asarray(z, complex)) * base(z), base.zeros, base.degrees)
 
 
+def memoized(base: Field, limit=64) -> Field:
+    """Recuerda las evaluaciones en arreglos ya vistos (mallas y aristas fijas)."""
+    memo = {}
+
+    def f(z):
+        key = (z.shape, hash(z.tobytes()))
+        if key not in memo:
+            if len(memo) >= limit:
+                memo.pop(next(iter(memo)))
+            memo[key] = base(z)
+        return memo[key]
+
+    return Field(f, base.zeros, base.degrees)
+
+
 def binary_defect(s, eta, b):
     """Campo F_s de la sección 2; ``s`` puede ser la media posterior t."""
     return Field(lambda z: z * (1 + s * eta * np.tanh(b * z.real)), (0j,), (1,))
