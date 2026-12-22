@@ -40,13 +40,13 @@
     1.0
    ]
   },
-  "commit": "ac191d9",
-  "arbol_modificado": true,
+  "commit": "c36bad9",
+  "arbol_modificado": false,
   "python": "3.12.3",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
   "ortools": "9.15.6755",
-  "segundos": 17.5
+  "segundos": 19.7
  },
  "filas": [
   {
