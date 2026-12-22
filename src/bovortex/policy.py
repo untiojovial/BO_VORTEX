@@ -159,8 +159,13 @@ def cut_policy(lat: Lattice, m, K, paths, eps=0.05):
         S = _dist_to_paths(lat.z, paths) >= (1 + eps) * np.pi / K
     if not S.any():
         return np.full(lat.n, th.mean())
-    D = K * np.abs(lat.z[:, None] - lat.z[S][None])
-    return 0.5 * ((th[S][None] + D).min(1) + (th[S][None] - D).max(1))
+    # McShane solo dentro del tubo y por bloques; el refinado garantiza la cota global
+    u, zs, ts = th.copy(), lat.z[S], th[S]
+    out = np.nonzero(~S)[0]
+    for blk in np.array_split(out, max(1, out.size * zs.size // 4_000_000)):
+        D = K * np.abs(lat.z[blk][:, None] - zs[None])
+        u[blk] = 0.5 * ((ts + D).min(1) + (ts - D).max(1))
+    return u
 
 
 # ---------------------------------------------------------------- refinado P1

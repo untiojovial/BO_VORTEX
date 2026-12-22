@@ -123,14 +123,31 @@ class TransportGraph:
             pts[-1] = last / abs(last)
         return np.array([complex(zeros[i])] + pts)
 
-    def solve(self, weight, zeros, degrees, want_paths=True):
+    def path_costs(self, paths, amplitudes):
+        """Coste de un sistema de caminos para varios pesos (funciones z->w)."""
+        out = np.zeros(len(amplitudes))
+        s = (np.arange(8) + 0.5) / 8
+        for P in paths:
+            a, b = P[:-1][:, None], P[1:][:, None]
+            z = a + (b - a) * s
+            L = np.abs(P[1:] - P[:-1]) / 8
+            out += np.array([(L[:, None] * w(z)).sum() for w in amplitudes])
+        return out
+
+    def value(self, weight, zeros, degrees):
+        """Solo T_w, sin caminos ni potenciales."""
+        if len(zeros) == 0:
+            return 0.0
+        return match(self.distances(weight, zeros), np.asarray(degrees))[0]
+
+    def solve(self, weight, zeros, degrees):
         zeros, degrees = np.asarray(zeros, complex), np.asarray(degrees, int)
         k = zeros.size
         if k == 0:
             return TransportResult(0.0, [], [], np.zeros(0), np.zeros((0, 1)))
         D = self.distances(weight, zeros)
         value, pairs = match(D, degrees)
-        paths = [self.path(k, i, j, zeros) for i, j in pairs] if want_paths else []
+        paths = [self.path(k, i, j, zeros) for i, j in pairs]
         return TransportResult(value, pairs, paths, dual_potentials(D, degrees), D)
 
 
