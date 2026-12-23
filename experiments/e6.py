@@ -66,7 +66,9 @@ def job(a):
             c, sec = surfaces(cam, A, F, M.pitch, C6["iter"])
             e = {n: rc.efficiency(FE, AE @ v) for n, v in c.items()}
             e["cota_verdad"] = rc.efficiency(FE, AE @ rc.optimise(AE, FE, [c["optimo_local"]], 60)) if snr is None else None
-            rows.append(dict(seed=seed, rytov=ry, bin=k, snr=snr, cargas=q, eta=e, segundos=sec,
+            d = cam.D @ rc.min_cost_flow_phase(cam, F0, np.abs(F0))
+            T = float(cam.edge(np.abs(F0)) @ np.abs(np.rint((d - rc.wrap(d)) / rc.TAU)) * cam.px / (np.abs(F0).sum() * cam.px**2))
+            rows.append(dict(T=T, seed=seed, rytov=ry, bin=k, snr=snr, cargas=q, eta=e, segundos=sec,
                              pasos_r0=M.pitch * C6["D_r0"] / 2, var_logamp=float(np.log(np.abs(FE)).var())))
     return rows
 

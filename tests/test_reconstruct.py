@@ -70,3 +70,11 @@ def test_weak_turbulence_matches_rytov_and_kolmogorov():
         m = np.hypot(*np.meshgrid(x, x)) < 1
         v.append(np.log(np.abs(U[m])).var())
     assert np.mean(v) == pytest.approx(0.02, rel=0.2)
+
+
+def test_without_vortices_every_method_gives_the_same_mirror():
+    F = np.exp(1j * (25 + 5 * CAM.x + 3 * CAM.y**2))
+    A = rc.Facesheet(0.25).basis(CAM.z)
+    one = np.ones(CAM.n)
+    e = [rc.efficiency(F, A @ rc.fit(A, p + s, one)) for s in (0, 40) for p in (rc.least_squares(CAM, F), rc.lspv(CAM, F), rc.min_cost_flow_phase(CAM, F, one))]
+    assert np.ptp(e) < 1e-6 and e[0] > 0.99

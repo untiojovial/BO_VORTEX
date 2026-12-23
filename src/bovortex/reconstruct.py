@@ -143,7 +143,11 @@ class Facesheet:
 
 
 def fit(A, phi, w):
-    """Órdenes por mínimos cuadrados con peso w y regularización mínima."""
+    """Órdenes por mínimos cuadrados con peso w y regularización mínima.
+
+    Se resta la media: el pistón no cambia el rendimiento y las influencias gaussianas no lo reproducen.
+    """
+    phi = phi - np.average(phi, weights=w)
     G = A.T @ (w[:, None] * A)
     return np.linalg.solve(G + 1e-6 * np.trace(G) / len(G) * np.eye(len(G)), A.T @ (w * phi))
 
