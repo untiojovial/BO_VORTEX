@@ -80,6 +80,7 @@ En términos absolutos es pequeña: entre 0,2 y 0,35 puntos de rendimiento con u
 
 ## Limitaciones
 
+- El protocolo cita un coste topológico del 2 % al 20 %. Ese rango viene de un sondeo con `Kℓ` de 1 a 8. En las celdas confirmadas de O (`Kℓ` = 1,5, 3 y 6) el oráculo pierde el 12 %, el 5 % y el 3 %.
 - Simulación. No hay banco óptico ni un espejo comercial concreto.
 - El modelo del posterior es el que genera los campos.
 - Un empate de la biblioteca no prueba que el KG acoplado exacto empate, porque la biblioteca es una cota inferior.
