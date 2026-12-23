@@ -9,6 +9,8 @@ O  secuencial con fase y amplitud desconocidas.   e5.py O <semilla_base> <n> <no
 C  óptica ya calibrada: F = F0 (1 + a + i b), F0 conocido, deriva de iluminación a (grande) y de fase b (pequeña).
                                                    e5.py C <semilla_base> <n> <nombre>
 T  mapa (K, incertidumbre de fase) de un paso.    e5.py T <semilla_base> <n> <nombre>
+D  solo el despliegue, con el campo conocido.     e5.py D <semilla_base> <n> <nombre>
+Un quinto argumento "conf" limita C a 10 grados y T a tau=0,2 (docs/07_protocolo_optica.md).
 """
 import sys
 import time
@@ -16,7 +18,9 @@ import time
 from common import meta, pmap, save
 
 import numpy as np
+import scipy.sparse as sp
 from scipy.optimize import minimize
+from scipy.sparse.linalg import splu
 
 import e2
 import e4
@@ -300,6 +304,51 @@ def summary_c(rows):
     print("s/paso", {k: round(float(np.median([r["segundos"][k] for r in rows])), 2) for k in NAMES_C})
 
 
+# ------------------------------------------------------------------ D
+def project(lat, u, K, w, iters=600):
+    """Superficie con pendiente <= K más próxima a u en L2(w), por ADMM. No encoge la superficie entera."""
+    G = sp.vstack([lat.Gx, lat.Gy]).tocsr()
+    T, w = lat.tri.shape[0], w / w.mean()
+    beta = 2.0 / K**2
+    lu = splu((sp.diags(w) + beta * (G.T @ G)).tocsc())
+    lam, v = np.zeros(2 * T), u.copy()
+    for _ in range(iters):
+        g = G @ v + lam
+        g *= np.tile(np.minimum(1, K / np.maximum(np.hypot(g[:T], g[T:]), 1e-300)), 2)
+        lam += G @ v - g
+        v = lu.solve(w * u + beta * (G.T @ (g - lam)))
+    return pl.Policy(lat, pl.feasible(lat, v, K), K)
+
+
+def ls_phase(lat, m, weighted):
+    """Fase por mínimos cuadrados sin límite de pendiente: el reconstructor clásico."""
+    return e4.smoothed_policy(lat, m, 1e9, weighted).u
+
+
+def job_d(a):
+    """Rendimiento según cómo se decide la superficie, sin error de estimación."""
+    base, seed, Kl = a
+    K = Kl / CO["ell"]
+    g, _, lr, E = tools()
+    F = e2.rff(np.random.default_rng([base, seed]), CO["ell"])
+    FE, m = F(E.z), F(lr.z)
+    P = float(E.w @ np.abs(FE))
+    val = lambda u: float(np.abs(E.w @ (FE * np.exp(-1j * u)))) / P          # módulo: la constante no cuenta
+    onp = lambda p: val(p(E.x, E.y))
+    M = Mirror(K, CO["acoplamiento"])
+    A, ME, W = M.basis(lr.z), M.basis(E.z), lr.weight
+    ls, lsw = ls_phase(lr, m, False), ls_phase(lr, m, True)
+    cut = pl.cut_policy(lr, m, K, e2.paths_of(lr, g, m, K))
+    best = deploy(lr, g, m, K, True)
+    aw = W * np.abs(m) + 1e-6
+    fitm = lambda u, w: val(ME @ np.linalg.lstsq(np.sqrt(w)[:, None] * A, np.sqrt(w) * u, rcond=1e-6)[0])
+    asc = lambda st: val(ME @ M.fit(lr, m, st))
+    return dict(seed=seed, Kl=Kl,
+                lamina=dict(plana=val(0 * E.x), mc_encogido=onp(e4.smoothed_policy(lr, m, K, True)), mc=onp(project(lr, ls, K, W + 1e-6)),
+                            mc_ponderado=onp(project(lr, lsw, K, aw)), cortes=onp(project(lr, cut, K, aw)), acoplado=onp(best)),
+                espejo=dict(mc=fitm(ls, W + 1e-9), mc_ponderado=fitm(lsw, aw), cortes=fitm(cut, aw), mc_mas_ascenso=asc([lsw]), acoplado=asc([best.u, lsw])))
+
+
 # ------------------------------------------------------------------ T
 def job_t(a):
     base, seed, tau, K = a
@@ -324,16 +373,25 @@ def summary_t(rows):
 
 if __name__ == "__main__":
     part, base, n, name = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+    conf = sys.argv[5:] == ["conf"]
     t0 = time.time()
-    if part == "O":
+    if part == "D":
+        rows = pmap(job_d, [(base, s, k) for s in range(n) for k in CO["Kl"]])
+        save(name, meta(base=base, n=n, **CO), rows, t0)
+        for k in CO["Kl"]:
+            for h in ("lamina", "espejo"):
+                r = [x[h] for x in rows if x["Kl"] == k]
+                print(f"K ell={k} {h}", {n: round(100 * float(np.mean([x[n] for x in r])), 1) for n in r[0]})
+    elif part == "O":
         rows = pmap(job_o, [(base, s, k) for s in range(n) for k in CO["Kl"]])
         save(name, meta(base=base, n=n, **CO), rows, t0)
         summary_o(rows)
     elif part == "C":
-        rows = pmap(job_c, [(base, s, k, d) for s in range(n) for k in CC["Kl"] for d in CC["grados"]])
+        rows = pmap(job_c, [(base, s, k, d) for s in range(n) for k in CC["Kl"] for d in ([10] if conf else CC["grados"])])
         save(name, meta(base=base, n=n, **CC), rows, t0)
-        summary_c(rows)
+        if not conf:
+            summary_c(rows)
     else:
-        rows = pmap(job_t, [(base, s, t, K) for K in (4, 8) for s in range(n) for t in (0.0, 0.1, 0.2, 0.4, 0.8)])
+        rows = pmap(job_t, [(base, s, t, K) for K in (4, 8) for s in range(n) for t in ((0.2,) if conf else (0.0, 0.1, 0.2, 0.4, 0.8))])
         save(name, meta(base=base, n=n, **{**e4.CR, "K": [4, 8]}), rows, t0)
         summary_t(rows)

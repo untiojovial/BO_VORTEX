@@ -88,3 +88,14 @@ def test_calibrated_posterior_matches_dense_gaussian_conditioning():
         c = Sp @ h
         want = F0(pts) * (c[:pts.size] + 1j * c[n:n + pts.size]) / np.sqrt(h @ Sp @ h + 0.09)
         assert B[:, q] == pytest.approx(want, abs=1e-10)
+
+
+def test_projection_is_feasible_and_beats_shrinking():
+    rng = np.random.default_rng(5)
+    u = rng.normal(size=LR.n) * 0.3 + 6 * LR.x
+    w, K = LR.weight + 1e-6, 5.0
+    p, s = e5.project(LR, u, K, w), pl.feasible(LR, u, K)
+    assert p.max_gradient <= K * (1 + 1e-9)
+    assert w @ (p.u - u) ** 2 < 0.3 * (w @ (s - u) ** 2)
+    v = 2 * LR.x
+    assert e5.project(LR, v, K, w).u == pytest.approx(v, abs=1e-8)
