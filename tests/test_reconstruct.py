@@ -78,3 +78,12 @@ def test_without_vortices_every_method_gives_the_same_mirror():
     one = np.ones(CAM.n)
     e = [rc.efficiency(F, A @ rc.fit(A, p + s, one)) for s in (0, 40) for p in (rc.least_squares(CAM, F), rc.lspv(CAM, F), rc.min_cost_flow_phase(CAM, F, one))]
     assert np.ptp(e) < 1e-6 and e[0] > 0.99
+
+
+def test_wide_domain_conserves_mean_intensity_in_strong_turbulence():
+    """Con un dominio de 2,4 radios la energía que sale vuelve a entrar y la media sube a 1,1."""
+    v = []
+    for s in range(30):
+        x, U = tb.pupil_field(np.random.default_rng([8, s]), 0.6, 8)
+        v.append(np.mean(np.abs(U[np.hypot(*np.meshgrid(x, x)) < 1]) ** 2))
+    assert abs(np.mean(v) - 1) < 3 * np.std(v, ddof=1) / 30**0.5 and np.std(v) / 30**0.5 < 0.05

@@ -147,9 +147,9 @@ def fit(A, phi, w):
 
     Se resta la media: el pistón no cambia el rendimiento y las influencias gaussianas no lo reproducen.
     """
-    phi = phi - np.average(phi, weights=w)
+    phi = phi - np.average(phi, axis=0, weights=w)
     G = A.T @ (w[:, None] * A)
-    return np.linalg.solve(G + 1e-6 * np.trace(G) / len(G) * np.eye(len(G)), A.T @ (w * phi))
+    return np.linalg.solve(G + 1e-6 * np.trace(G) / len(G) * np.eye(len(G)), A.T @ (w * phi if phi.ndim == 1 else w[:, None] * phi))
 
 
 def efficiency(F, u):

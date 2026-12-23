@@ -47,7 +47,7 @@ def kolmogorov_screen(rng, N, dx, r0, sub=4):
     return (s - s.mean())
 
 
-def pupil_field(rng, rytov, D_r0, N=256, L=2.4, screens=8):
+def pupil_field(rng, rytov, D_r0, N=512, L=4.8, screens=8):
     """Campo en la pupila de diámetro 2 (radio 1), muestreado en un cuadrado de lado L.
 
     Onda plana y turbulencia uniforme: sigma2_chi = 0,307 Cn2 k^{7/6} z^{11/6}; r0 = (0,423 k^2 Cn2 z)^{-3/5}.

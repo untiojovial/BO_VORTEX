@@ -2,7 +2,7 @@
 
 El campo se propaga por óptica ondulatoria; la cámara mide el campo complejo promediado por píxel, con ruido.
 Rendimiento: |∫F e^{-iu}|^2 / (∫|F|)^2 sobre el campo fino verdadero (1 = conjugación de fase perfecta).
-Uso: e6.py <semilla_base> <n> <nombre>
+Uso: e6.py <semilla_base> <n> <nombre> [N L píxeles [D/r0]]
 """
 import sys
 import time
@@ -13,7 +13,7 @@ import numpy as np
 
 from bovortex import reconstruct as rc, turbulence as tb
 
-C6 = dict(D_r0=8, N=256, L=2.4, rytov=[0.1, 0.3, 0.6], bin=[6, 3], snr=[None, 4], px_por_paso=4, acoplamiento=0.15, iter=20)
+C6 = dict(D_r0=8, N=512, L=4.8, rytov=[0.3, 0.6, 1.0], bin=[6, 3], snr=[None, 4], px_por_paso=4, acoplamiento=0.15, iter=20)
 _t = {}
 
 
@@ -26,6 +26,19 @@ def optics(k):
         ok = np.hypot(X, Y) < 1
         _t[k] = cam, M, M.basis(cam.z), ok, M.basis((X + 1j * Y)[ok])
     return _t[k]
+
+
+def envelope(cam, A, F, nh):
+    """Mejor desplazamiento de LSPV+h según el rendimiento medido en el espejo.
+
+    Ninguna regla de selección entre esos desplazamientos puede dar más rendimiento medido.
+    """
+    a, ls = np.abs(F), rc.least_squares(cam, F)
+    h = rc.TAU * np.arange(nh) / nh
+    P = ls[:, None] + rc.wrap((np.angle(F) - ls)[:, None] - h) + h
+    c = rc.fit(A, P, a)
+    e = np.abs(F @ np.exp(-1j * (A @ c)))
+    return c[:, np.argmax(e)]
 
 
 def surfaces(cam, A, F, pitch, it):
@@ -41,13 +54,14 @@ def surfaces(cam, A, F, pitch, it):
     for n in (1, 7):
         run(f"lspv{n}", lambda: rc.fit(A, rc.lspv(cam, F, n), one))
     run("lspv7_ajuste_ponderado", lambda: rc.fit(A, rc.lspv(cam, F, 7), a))
+    run("lspv32_envolvente", lambda: envelope(cam, A, F, 32))
     run("flujo_irradiancia", lambda: rc.fit(A, rc.min_cost_flow_phase(cam, F, a**2), a))
     run("flujo_amplitud", lambda: rc.fit(A, rc.min_cost_flow_phase(cam, F, a), a))
     K = 2 * np.pi / pitch
     run("flujo_K", lambda: rc.fit(A, rc.min_cost_flow_phase(cam, F, a / (K + rc.phase_speed(cam, F))), a))
-    for s in ("mc_ponderado", "lspv7_ajuste_ponderado", "flujo_amplitud"):
+    for s in ("mc_ponderado", "lspv32_envolvente", "flujo_amplitud"):
         run(f"{s}+ascenso", lambda: rc.ascend(A, F, out[s], it))
-    run("optimo_local", lambda: rc.optimise(A, F, [out[s] for s in ("mc_ponderado+ascenso", "lspv7_ajuste_ponderado+ascenso", "flujo_amplitud+ascenso")]))
+    run("optimo_local", lambda: rc.optimise(A, F, [out[s] for s in ("mc_ponderado+ascenso", "lspv32_envolvente+ascenso", "flujo_amplitud+ascenso")]))
     return out, sec
 
 
@@ -86,6 +100,10 @@ def summary(rows):
 
 if __name__ == "__main__":
     base, n, name = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+    if len(sys.argv) > 4:                                       # sensibilidad: N, L y píxel de cámara en puntos de malla
+        C6.update(N=int(sys.argv[4]), L=float(sys.argv[5]), bin=[int(k) for k in sys.argv[6].split(",")], rytov=[0.3, 0.6])
+    if len(sys.argv) > 7:
+        C6["D_r0"] = float(sys.argv[7])
     t0 = time.time()
     rows = [r for b in pmap(job, [(base, s, ry) for s in range(n) for ry in C6["rytov"]]) for r in b]
     save(name, meta(base=base, n=n, **C6), rows, t0)
