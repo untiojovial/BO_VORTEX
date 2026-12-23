@@ -13,7 +13,7 @@ Búsqueda dirigida, 22 de diciembre de 2026. No es exhaustiva: «no encontrado»
 | Límite `K C_K → 2πT` con cota dura de pendiente y coste `1−cos` | No encontrado. La cota inferior sale de la línea anterior; la superior tiene una prueba corta con técnicas estándar. |
 | Cota `C_K ≥ 2πT_{w_K}` para todo K | No encontrada, pero es una versión con peso de una desigualdad conocida. Es el resultado más útil en la práctica. |
 | Valor de información positivo con óptimo puntual conocido en todo el dominio, por obstrucción topológica | No encontrado en esta forma. Es la idea más defendible del artículo. |
-| Cortes por flujo de coste mínimo para un espejo deformable (E6) | Algoritmo **conocido**. Lo añadido es el peso `w_K`, que vale 0,24 puntos, y la ley de pérdida lineal en `T`, no encontrada. |
+| Cortes por flujo de coste mínimo para un espejo deformable (E6) | Algoritmo **conocido**. Lo añadido es el peso `w_K`, que vale 0,24 puntos, y una ley empírica de pérdida ([E7](12_ley_e7.md)), no encontrada en una búsqueda corta. |
 | Ventaja de cálculo del proxy de transporte | No es cuestión de prioridad; los experimentos no la apoyan. |
 
 **Recomendación.** Presentar un resultado estadístico breve con dos teoremas auxiliares, no una teoría nueva de conexiones mínimas. El título no debe sugerir la primera unión de topología y optimización bayesiana.

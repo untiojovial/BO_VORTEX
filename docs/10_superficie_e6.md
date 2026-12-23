@@ -4,7 +4,7 @@ Protocolo: [09_protocolo_superficie.md](09_protocolo_superficie.md), congelado a
 
 ## Respuesta corta
 
-Con centelleo fuerte, colocar los cortes por transporte rinde **3,3 puntos más** que el mejor corte de la familia LSPV. Pero **no hace falta la topología para conseguirlo**: 20 iteraciones de ascenso desde mínimos cuadrados ponderados, sin detectar ningún vórtice, igualan a los cortes. Lo que sí aporta la teoría es una **ley de pérdida**: el rendimiento perdido crece en línea recta con el coste de transporte.
+Con centelleo fuerte, colocar los cortes por transporte rinde **3,3 puntos más** que el mejor corte de la familia LSPV. Pero **no hace falta la topología para conseguirlo**: 20 iteraciones de ascenso desde mínimos cuadrados ponderados, sin detectar ningún vórtice, igualan a los cortes. El rendimiento perdido crece en línea recta con el coste de transporte, aunque **contar vórtices ya predice casi igual de bien** dentro de esta configuración (R² de 0,88 y 0,91). La ley se pone a prueba en configuraciones nuevas en [E7](12_ley_e7.md).
 
 ## Confirmación
 
@@ -13,7 +13,7 @@ Semilla base 9101, n = 60, commit `b9ab9c6`, árbol limpio. Intervalos al 98,75 
 | Hipótesis | Estimación | Intervalo | Resultado |
 |---|---|---|---|
 | H9. Cortes de transporte con `w_K` − envolvente LSPV | +3,30 | [+2,87, +3,74] | Confirmada; relevante (≥ 1 punto) |
-| H10. Con ascenso, partir de los cortes − partir de mínimos cuadrados ponderados | +0,85 | [+0,64, +1,05] | Confirmada |
+| H10. Con ascenso, partir de los cortes − partir de mínimos cuadrados ponderados | +0,84 | [+0,64, +1,05] | Confirmada |
 | H11. Peso `w_K` − peso de irradiancia | +0,24 | [+0,16, +0,31] | Confirmada; **irrelevante** (< 0,5 puntos) |
 | H12. La recta del piloto predice campos nuevos | R² = 0,944 y 0,947 | mínimo [0,923, 0,957] | Confirmada (> 0,8) |
 
@@ -44,8 +44,8 @@ Por nivel de Rytov (estimación e intervalo):
 ## Cómo leerlo
 
 - **La mejora de H9 no es de este trabajo.** De los 3,30 puntos, 3,06 los da el flujo de coste mínimo (Costantini, 1998) con el peso de irradiancia que ya se usaba. El peso del Teorema A añade 0,24.
-- **El rival fácil empata.** Mínimos cuadrados ponderados + ascenso − cortes con `w_K` = −0,06 [−0,26, +0,12]. No detecta vórtices ni resuelve un flujo.
-- **La topología ayuda como punto de partida.** Con el mismo ascenso, empezar en los cortes suma 0,85 puntos, o 1,46 con Rytov 1,0. Desde ahí queda 0,12 hasta el mejor óptimo local encontrado, que no es un óptimo global certificado.
+- **El rival fácil empata.** Mínimos cuadrados ponderados + ascenso − cortes con `w_K` = −0,06 [−0,25, +0,12]. No detecta vórtices ni resuelve un flujo.
+- **La topología ayuda como punto de partida.** Con el mismo ascenso, empezar en los cortes suma 0,84 puntos, o 1,46 con Rytov 1,0. Desde ahí queda 0,12 hasta el mejor óptimo local encontrado, que no es un óptimo global certificado.
 - **Con Rytov 0,3 casi todo da igual**, salvo no usar mínimos cuadrados.
 - **La ley tiene pendiente cercana a la teórica.** El Teorema B con `K = 2π/paso` predice 0,225 y 0,1125; el ajuste del piloto da 0,233 y 0,135. Es una analogía, no un corolario: el espejo de actuadores no tiene un límite de Lipschitz exacto y `T` se mide sobre aristas horizontales y verticales, que alargan los cortes oblicuos.
 
@@ -57,7 +57,7 @@ Por nivel de Rytov (estimación e intervalo):
 | D/r0 = 12, n = 24, Rytov 0,3 y 0,6 | +3,46 [+2,57, +4,47] | +0,81 [+0,45, +1,22] | **0,71 y 0,83** |
 
 - En la confirmación, la media de Rytov 0,3 y 0,6 es +2,22. La malla fina es compatible con ese valor.
-- **La recta no se traslada a otro D/r0.** Con D/r0 = 12 subestima la pérdida en 0,020 y 0,011. Falla sobre todo la ordenada, que recoge el error de ajuste sin vórtices y depende de paso/r0. Hay que recalibrarla en cada configuración.
+- **La recta no se traslada a otro D/r0.** Con D/r0 = 12 subestima la pérdida en 0,020 y 0,011. Falla sobre todo la ordenada, que recoge el error de ajuste sin vórtices y depende de paso/r0. La ley con dos constantes de [E7](12_ley_e7.md) corrige este fallo.
 - En la confirmación el sesgo de la recta salió 0,0000 en ambos pasos, demasiado redondo. Se comprobó que no hay campos compartidos con el piloto y se hizo una réplica posterior (semilla 9401, n = 24): −0,0044 ± 0,0019 y −0,0004 ± 0,0009. Era casualidad.
 
 ## Errores corregidos

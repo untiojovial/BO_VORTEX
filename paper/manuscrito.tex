@@ -28,12 +28,12 @@
 \maketitle
 
 \begin{abstract}
-Una política de orientación debe ser una función Lipschitz de la posición. Si la orientación ideal da una vuelta alrededor de un punto, ninguna política continua la sigue en todas partes. Mostramos que una consulta puede tener valor aunque se conozca con certeza el óptimo de cada posición: informa de dónde cuesta menos apartarse de él. Una adquisición que integra la ganancia de cada posición por separado asigna valor cero a esa consulta. Damos una cota inferior del coste de continuidad, válida para toda pendiente máxima $K$ y expresada como un transporte óptimo entre defectos, y probamos que es exacta en primer orden cuando $K$ crece. Tres experimentos con protocolo fijado de antemano delimitan el alcance. Con fase conocida, buscar información sobre el campo deja un 3,4\,\% más de riesgo que tener en cuenta la política. En un espejo deformable continuo con fase incierta el efecto no tiene relevancia práctica al elegir lecturas. Al decidir la superficie de ese espejo con turbulencia simulada, el coste de transporte predice la pérdida de rendimiento en campos nuevos ($R^2=0{,}94$), pero un ascenso local que ignora los defectos iguala a los cortes de transporte.
+Una política de orientación debe ser una función Lipschitz de la posición. Si la orientación ideal da una vuelta alrededor de un punto, ninguna política continua la sigue en todas partes. Mostramos que una consulta puede tener valor aunque se conozca con certeza el óptimo de cada posición: informa de dónde cuesta menos apartarse de él. Una adquisición que integra la ganancia de cada posición por separado asigna valor cero a esa consulta. Damos una cota inferior del coste de continuidad, válida para toda pendiente máxima $K$ y expresada como un transporte óptimo entre defectos, y probamos que es exacta en primer orden cuando $K$ crece. Cuatro familias de experimentos con protocolo fijado de antemano delimitan el alcance. Con fase conocida, buscar información sobre el campo deja un 3,4\,\% más de riesgo que tener en cuenta la política. En un espejo deformable continuo con fase incierta el efecto no tiene relevancia práctica al elegir lecturas. Al decidir la superficie de ese espejo con turbulencia simulada, un ascenso local que ignora los defectos iguala a los cortes de transporte. La longitud de los cortes, y no el número de defectos, predice el rendimiento perdido en configuraciones que no se usaron para ajustar la ley.
 \end{abstract}
 
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
-\emph{When the Pointwise Optimum Is Known: Bayesian Experimental Design for Lipschitz Policies with Topological Defects.} An orientation policy must be a Lipschitz function of position. If the ideal orientation winds around a point, no continuous policy can follow it everywhere. We show that a query can be valuable even when the optimum at every position is known with certainty, because it reveals where departing from it is cheapest. An acquisition that integrates position-wise gains assigns that query zero value. We give a lower bound on the cost of continuity that holds for every maximal slope $K$, expressed as an optimal transport between defects, and prove that it is sharp to first order as $K$ grows. Three pre-specified experiments delimit the scope. With known phase, seeking information about the field leaves 3.4\,\% more risk than accounting for the policy. On a continuous deformable mirror with uncertain phase the effect is of no practical relevance for choosing measurements. When deciding the surface of that mirror under simulated turbulence, the transport cost predicts the loss of efficiency on new fields ($R^2=0.94$), but a local ascent that ignores the defects matches the transport cuts.
+\emph{When the Pointwise Optimum Is Known: Bayesian Experimental Design for Lipschitz Policies with Topological Defects.} An orientation policy must be a Lipschitz function of position. If the ideal orientation winds around a point, no continuous policy can follow it everywhere. We show that a query can be valuable even when the optimum at every position is known with certainty, because it reveals where departing from it is cheapest. An acquisition that integrates position-wise gains assigns that query zero value. We give a lower bound on the cost of continuity that holds for every maximal slope $K$, expressed as an optimal transport between defects, and prove that it is sharp to first order as $K$ grows. Four pre-specified families of experiments delimit the scope. With known phase, seeking information about the field leaves 3.4\,\% more risk than accounting for the policy. On a continuous deformable mirror with uncertain phase the effect is of no practical relevance for choosing measurements. When deciding the surface of that mirror under simulated turbulence, a local ascent that ignores the defects matches the transport cuts. The length of the cuts, not the number of defects, predicts the lost efficiency in configurations that were not used to fit the law.
 \end{abstract}
 
 \section{Introducción}
@@ -46,7 +46,7 @@ Eso deja de ser cierto cuando las decisiones de situaciones vecinas están ligad
 \begin{enumerate}\setlength{\itemsep}{1pt}
 \item Un ejemplo con cotas cerradas en el que toda consulta tiene ganancia puntual nula y, sin embargo, una sola lectura elimina al menos el 96,9\,\% de la pérdida (sección~\ref{sec:ejemplo}).
 \item Dos teoremas que expresan el coste de continuidad como un transporte entre defectos (sección~\ref{sec:teoremas}).
-\item Tres experimentos con hipótesis fijadas antes de generar los datos, que incluyen dos resultados negativos (sección~\ref{sec:exp}).
+\item Cuatro familias de experimentos con hipótesis fijadas antes de generar los datos. De quince contrastes, tres no se confirman (sección~\ref{sec:exp}).
 \end{enumerate}
 
 \paragraph{Relación con trabajos previos.}
@@ -161,10 +161,10 @@ Al tratar $u$ como una función real, el problema discreto tiene interacciones c
 
 \section{Experimentos}\label{sec:exp}
 
-Hay tres familias de cuatro hipótesis. En cada una fijamos hipótesis, tamaños y reglas de decisión en el historial del repositorio antes de generar los datos. Los pilotos usaron otras semillas. Los intervalos son bootstrap por campo al 98,75\,\%, con corrección de Bonferroni dentro de cada familia. La tabla~\ref{tab:hip} reúne los doce contrastes.
+Hay cuatro familias, con quince hipótesis en total. En cada una fijamos hipótesis, tamaños y reglas de decisión en el historial del repositorio antes de generar los datos. Los pilotos usaron otras semillas. Los intervalos son bootstrap por semilla, con corrección de Bonferroni dentro de cada familia: al 98,75\,\% en H1 a H12 y al 98,33\,\% en H13 a H15. La tabla~\ref{tab:hip} reúne los contrastes.
 
 \begin{table}[t]\centering\small
-\caption{Los doce contrastes fijados de antemano. \emph{Acoplada} es la biblioteca de políticas. Un punto es un 1\,\% de la señal máxima posible.}\label{tab:hip}
+\caption{Los quince contrastes fijados de antemano. \emph{Acoplada} es la biblioteca de políticas. Un punto es un 1\,\% de la señal máxima posible.}\label{tab:hip}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.6cm}rlll@{}}
 \toprule
  & Contraste & $n$ & Estimación & Intervalo & Confirmada\\\midrule
@@ -180,9 +180,13 @@ H7 & Óptica calibrada, hasta 16 lecturas: la acoplada supera a la puntual & 140
 H8 & En el mismo caso, la acoplada supera a un barrido uniforme & 140 & $+0{,}49$ puntos & $[+0{,}20,\,+0{,}80]$ & sí\\\midrule
 \multicolumn{6}{@{}l}{\emph{Espejo deformable: decidir la superficie con turbulencia}}\\
 H9 & Cortes de transporte con $w_K$ superan a la familia LSPV & 60 & $+3{,}30$ puntos & $[+2{,}87,\,+3{,}74]$ & sí\\
-H10 & Con ascenso final, partir de los cortes supera a partir de mínimos cuadrados ponderados & 60 & $+0{,}85$ puntos & $[+0{,}64,\,+1{,}05]$ & sí\\
+H10 & Con ascenso final, partir de los cortes supera a partir de mínimos cuadrados ponderados & 60 & $+0{,}84$ puntos & $[+0{,}64,\,+1{,}05]$ & sí\\
 H11 & El peso $w_K$ supera al de irradiancia & 60 & $+0{,}24$ puntos & $[+0{,}16,\,+0{,}31]$ & sí\\
-H12 & La recta del piloto predice la pérdida: $R^2>0{,}8$ & 60 & 0,944 y 0,947 & mín.\ $[0{,}923,\,0{,}957]$ & sí\\
+H12 & La recta del piloto predice la pérdida: $R^2>0{,}8$ & 60 & 0,944 y 0,947 & mín.\ $[0{,}923,\,0{,}957]$ & sí\\\midrule
+\multicolumn{6}{@{}l}{\emph{Ley de pérdida en configuraciones nuevas}}\\
+H13 & Error (RMSE) de la ley con $T$ menor que 0,02 & 40 & 0,0168 & $[0{,}0150,\,0{,}0188]$ & sí\\
+H14 & Contar defectos da más error que $T$ & 40 & $+0{,}0144$ & $[+0{,}0110,\,+0{,}0181]$ & sí\\
+H15 & La longitud de corte sin peso da más error que $T$ & 40 & $+0{,}0013$ & $[-0{,}0002,\,+0{,}0028]$ & \textbf{no}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -215,15 +219,31 @@ Aun así, el efecto no tiene relevancia práctica. Con una sola lectura se confi
 \paragraph{Rivales.} LSPV suma a la solución de mínimos cuadrados el valor principal del resto, prueba varios desplazamientos y elige el corte más corto \cite{venema,steinbock}. No pudimos acceder al texto completo de \cite{steinbock}, de modo que comparamos con una \emph{envolvente}: de 32 desplazamientos, el de mejor rendimiento medido. Esta envolvente rinde, sobre el campo medido, al menos tanto como cualquier regla que elija entre ellos. Los cortes de transporte se calculan con flujo de coste mínimo \cite{costantini}. El \emph{ascenso} son 20 iteraciones que aumentan el rendimiento medido desde un punto de partida.
 
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{fig4_turbulencia.pdf}
-\caption{Sesenta campos por nivel de turbulencia. \textbf{a.} Diferencia con la envolvente LSPV e intervalo al 98,75\,\%. \textbf{b.} Pérdida de amplitud, $1-\sqrt{\text{rendimiento}}$, de la mejor superficie encontrada. Las rectas se fijaron con el piloto.}\label{fig:turbulencia}
+\includegraphics[width=.56\linewidth]{fig4_turbulencia.pdf}
+\caption{Diferencia con la envolvente LSPV e intervalo al 98,75\,\%. Sesenta campos por nivel de turbulencia.}\label{fig:turbulencia}
 \end{figure}
 
-\paragraph{Qué se gana y por qué.} Los cortes de transporte superan a la envolvente en 3,30 puntos (H9). La ventaja es de 0,21 puntos con Rytov 0,3 y de 5,45 con Rytov 1,0 (figura~\ref{fig:turbulencia}a). \textbf{La mayor parte no es mérito de este trabajo}: 3,06 puntos los da el flujo de coste mínimo con el peso de irradiancia ya conocido, y solo 0,24 el peso del Teorema~\ref{th:A} (H11), por debajo del medio punto que habíamos fijado como relevante.
+\paragraph{Qué se gana y por qué.} Los cortes de transporte superan a la envolvente en 3,30 puntos (H9). La ventaja es de 0,21 puntos con Rytov 0,3 y de 5,45 con Rytov 1,0 (figura~\ref{fig:turbulencia}). \textbf{La mayor parte no es mérito de este trabajo}: 3,06 puntos los da el flujo de coste mínimo con el peso de irradiancia ya conocido, y solo 0,24 el peso del Teorema~\ref{th:A} (H11), por debajo del medio punto que habíamos fijado como relevante.
 
-\paragraph{Un rival sin topología.} El ascenso desde mínimos cuadrados ponderados no detecta ningún defecto e iguala a los cortes de transporte: la diferencia es $-0{,}06$ puntos $[-0{,}26,\,+0{,}12]$ (secundaria). Ya se había propuesto controlar el espejo sin detectar los defectos \cite{roggemann}. La topología sigue sirviendo como punto de partida del mismo ascenso, con 0,85 puntos más (H10).
+\paragraph{Un rival sin topología.} El ascenso desde mínimos cuadrados ponderados no detecta ningún defecto e iguala a los cortes de transporte: la diferencia es $-0{,}06$ puntos $[-0{,}25,\,+0{,}12]$ (secundaria). Ya se había propuesto controlar el espejo sin detectar los defectos \cite{roggemann}. Los cortes siguen sirviendo como punto de partida del mismo ascenso, con 0,84 puntos más (H10).
 
-\paragraph{Una ley de pérdida.} La pérdida de amplitud crece en línea recta con el coste de transporte $T$, calculado con peso $|F|$ y dividido por $\int|F|$. La recta ajustada en el piloto predice campos nuevos con $R^2$ de 0,944 y 0,947 (H12, figura~\ref{fig:turbulencia}b). Si se toma $K=2\pi/\text{paso}$, el Teorema~\ref{th:B} sugiere una pendiente igual al paso, 0,225 y 0,113; el piloto dio 0,233 y 0,135. Es una analogía, porque este espejo no tiene un límite de Lipschitz exacto. La recta no es universal: con $D/r_0=12$ su $R^2$ baja a 0,71 y 0,83 y subestima la pérdida, sobre todo porque la ordenada depende del cociente entre el paso y $r_0$.
+\subsection{Cuánto se pierde: una ley y sus rivales}
+
+\paragraph{Una primera recta.} Llamamos $T$ al coste de los cortes con peso $|F|$, dividido por $\int|F|$, y $P=1-\sqrt{\text{rendimiento}}$ a la pérdida de amplitud. La recta en $T$ ajustada en el piloto predice campos nuevos con $R^2$ de 0,944 y 0,947 según el paso (H12). Al revisar ese resultado encontramos dos debilidades. Contar defectos, con el mismo ajuste, ya da 0,88 y 0,91. Y la recta no se traslada: con $D/r_0=12$ su $R^2$ baja a 0,71 y 0,83.
+
+\paragraph{Una ley para todas las configuraciones.} Con esos datos ajustamos, ya de forma exploratoria, una ley de dos constantes para un espejo de paso $d$:
+\begin{equation}\label{eq:ley}
+-\log(1-P)=1{,}215\,d\,T+0{,}0779\,d/r_0 .
+\end{equation}
+El primer término está motivado por el Teorema~\ref{th:B} con $K=2\pi/d$. El segundo es empírico y recoge lo que el espejo no puede seguir aunque no haya defectos. A dos rivales, el número de defectos $N$ y la longitud de corte sin peso, les dimos el mismo número de constantes y la mejor de sus variantes. Después congelamos las tres leyes y las probamos con $D/r_0$ de 5, 10 y 16, y con turbulencias y pasos no usados antes (figura~\ref{fig:ley}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=.94\linewidth]{fig5_ley.pdf}
+\caption{Pérdida predicha y medida en configuraciones nuevas, con las leyes ya congeladas. 40 semillas, 400 superficies, $d/r_0\le1{,}5$. Las leyes con longitud de corte aciertan; la que cuenta defectos se desvía en sentido distinto según la configuración.}\label{fig:ley}
+\end{figure}
+
+\paragraph{Resultado.} La ley \eqref{eq:ley} predice la pérdida con un error de 0,0168 (H13), algo más de la mitad que contando defectos (H14). \textbf{No confirmamos que ponderar la longitud por la amplitud mejore la predicción} (H15): basta con medir cuánto miden los cortes. Con turbulencia, paso y $D/r_0$ fijos, la ley explica el 55\,\% de la variación entre campos, muy por debajo de lo que sugiere el $R^2$ global. 
+\paragraph{Una comprobación posterior.} La figura~\ref{fig:ley}c muestra una curva, no una nube: parte del error de contar defectos se debe a la forma de su ley. Con cinco constantes libres, ajustadas en los datos antiguos, su error en los nuevos baja de 0,0312 a 0,0217 y explica el 24\,\% de la variación con todo lo demás fijo. Sigue por detrás de la ley~\eqref{eq:ley}, que usa dos constantes.
 
 \section{Qué no se afirma}
 
@@ -231,18 +251,19 @@ Aun así, el efecto no tiene relevancia práctica. Con una sola lectura se confi
 \item Ninguna mejora práctica al elegir lecturas en óptica, ni con fase desconocida en general.
 \item Ninguna adquisición ni algoritmo de cortes nuevos.
 \item Ninguna ventaja general de cálculo. El transporte tardó el doble que la biblioteca con fase conocida y un tercio con fase desconocida.
+\item Ninguna prueba experimental del peso $\rho|m|$ del Teorema~\ref{th:B} como predictor.
 \item Ninguna mejora en robots ni validación en equipos físicos. Todos los datos son simulados.
 \end{itemize}
 
 \section{Limitaciones}
 
-Los campos de H1 y H2 tienen fase exacta, que es el caso favorable. La referencia de esos experimentos es una biblioteca grande, no un óptimo certificado. En los espejos, el modelo estadístico coincide con el que genera los datos (H5 a H8), y la corrección es de un solo fotograma, con un sensor ideal de campo, sin bucle cerrado ni retardo (H9 a H12). Un sensor Shack--Hartmann ve mal los defectos y podría cambiar el orden de los métodos. De varios antecedentes de óptica \cite{friedvaughn,steinbock,venema,roggemann} solo hemos leído el resumen.
+Los campos de H1 y H2 tienen fase exacta, que es el caso favorable. La referencia de esos experimentos es una biblioteca grande, no un óptimo certificado. En los espejos, el modelo estadístico coincide con el que genera los datos (H5 a H8), y la corrección es de un solo fotograma, con un sensor ideal de campo, sin bucle cerrado ni retardo (H9 a H15). Las constantes de la ley \eqref{eq:ley} son de este simulador, y $T$ se mide sobre aristas horizontales y verticales, que alargan los cortes oblicuos. Por eso su primer coeficiente no comprueba la constante del Teorema~\ref{th:B}. Un sensor Shack--Hartmann ve mal los defectos y podría cambiar el orden de los métodos. De varios antecedentes de óptica \cite{friedvaughn,steinbock,venema,roggemann} solo hemos leído el resumen.
 
 \section{Conclusión}
 
-Conocer el óptimo de cada punto no basta para saber qué política entregar. Cuando las decisiones vecinas están ligadas y hay defectos, queda por aprender dónde cortar, y las adquisiciones que suman ganancias por posición no lo ven. El coste de ese corte es un transporte óptimo, con cota válida para toda pendiente. El efecto exige fase casi conocida y una política sin memoria. En la aplicación más favorable que encontramos, la teoría sirve para predecir cuánto se pierde, no para elegir mejor las medidas.
+Conocer el óptimo de cada punto no basta para saber qué política entregar. Cuando las decisiones vecinas están ligadas y hay defectos, queda por aprender dónde cortar, y las adquisiciones que suman ganancias por posición no lo ven. El coste de ese corte es un transporte óptimo, con cota válida para toda pendiente. El efecto exige fase casi conocida y una política sin memoria. En la aplicación más favorable que encontramos, la longitud de los cortes sirve para predecir cuánto se pierde, no para elegir mejor las medidas.
 
-\paragraph{Datos y código.} \url{https://github.com/untiojovial/BO_VORTEX}, con los tres protocolos, los pilotos descartados y las semillas.
+\paragraph{Datos y código.} \url{https://github.com/untiojovial/BO_VORTEX}, con los cuatro protocolos, los pilotos descartados, las semillas y un programa que recalcula las cifras de este texto.
 
 \paragraph{Uso de inteligencia artificial.} El código, las pruebas de los teoremas, los experimentos y este texto se elaboraron con asistencia de un modelo de lenguaje (Claude Code). La responsabilidad del contenido es del autor.
 

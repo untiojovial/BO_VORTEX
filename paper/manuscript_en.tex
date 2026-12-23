@@ -1,0 +1,283 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx,geometry,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\geometry{margin=2.5cm}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\gth}{\nabla\theta}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{When the Pointwise Optimum Is Known:\\ Bayesian Experimental Design for Lipschitz Policies\\ with Topological Defects}
+\author{Eduardo Pérez González}
+\date{Draft of 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An orientation policy must be a Lipschitz function of position. If the ideal orientation winds around a point, no continuous policy can follow it everywhere. We show that a query can be valuable even when the optimum at every position is known with certainty, because it reveals where departing from it is cheapest. An acquisition that integrates position-wise gains assigns that query zero value. We give a lower bound on the cost of continuity that holds for every maximal slope $K$, expressed as an optimal transport between defects, and prove that it is sharp to first order as $K$ grows. Four pre-specified families of experiments delimit the scope. With known phase, seeking information about the field leaves 3.4\,\% more risk than accounting for the policy. On a continuous deformable mirror with uncertain phase the effect is of no practical relevance for choosing measurements. When deciding the surface of that mirror under simulated turbulence, a local ascent that ignores the defects matches the transport cuts. The length of the cuts, not the number of defects, predicts the lost efficiency in configurations that were not used to fit the law.
+\end{abstract}
+
+\section{Introduction}
+
+Contextual Bayesian optimization seeks the best action for each situation. A common way to choose the next measurement is to add up, over situations, the gain expected in each one \cite{pearce}. If the optimum of every situation is already known, that sum is zero and there seems to be nothing left to learn.
+
+This is no longer true when the decisions for neighbouring situations are tied together. We consider a policy that assigns an angle to each point of a disk and cannot turn faster than a given limit. If the ideal angle makes a full turn around a point, the policy must depart from it somewhere. It should do so where the reward is small, and that place may be unknown even when the ideal angle is fully known.
+
+\paragraph{Contributions.}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item An example with closed-form bounds in which every query has zero pointwise gain and yet a single reading removes at least 96.9\,\% of the loss (section~\ref{sec:example}).
+\item Two theorems that express the cost of continuity as a transport between defects (section~\ref{sec:theorems}).
+\item Four families of experiments with hypotheses fixed before the data were generated. Of fifteen tests, three are not confirmed (section~\ref{sec:exp}).
+\end{enumerate}
+
+\paragraph{Related work.}
+The value of information of a whole policy is, formally, the acquisition for integrated objectives of Toscano-Palmerin and Frazier \cite{toscano} in a function space. Designing experiments to choose a constrained policy also has precedents \cite{higbee,kato}. We do not propose a new acquisition.
+
+The minimal connection between defects, the constant $2\pi$ and the duality with a collapsed boundary are due to Brezis, Mironescu and Ponce \cite{bmp}. Theorem~\ref{th:A} is a weighted version of one of their inequalities, and the phase branch in Theorem~\ref{th:B} appears in their notes \cite{bmpc}. There are related results for other energies \cite{canevari,goldman,bellettini}. We have not found the case with a prescribed maximal slope, which is the one that matters here.
+
+In optics, routing phase cuts through dark regions is due to Fried and Vaughn \cite{friedvaughn}. Computing them by minimum-cost matching or flow is due to Buckland et al.\ \cite{buckland} and Costantini \cite{costantini}. Our literature search was targeted, not exhaustive.
+
+\section{Setting}
+
+Let $D$ be the unit disk, $\rho$ a density on $D$ and $F:D\to\mathbb C$ an unknown field. The reward of taking the angular action $a$ at $z$ is $\Real(F(z)e^{-ika})$. Readings of that reward carry normal noise with standard deviation $\sigma$. A single function $a(z)$ with Lipschitz constant $L$ is delivered.
+
+With $u=ka$ and $K=kL$, a policy is a real function $u$ with $\Lip(u)\le K$, because $D$ is simply connected. If $m$ is the posterior mean of $F$, the expected value of the best policy is
+\begin{equation}
+V_K(m)=\int_D\rho|m|-C_K(m),\qquad C_K(m)=\inf_{\Lip(u)\le K}\int_D\rho|m|\bigl(1-\cos(u-\arg m)\bigr).
+\end{equation}
+We call \emph{coupled} the acquisition $\mathbb E\,V_K(m')-V_K(m)$, where $m'$ is the mean after the query, and \emph{pointwise} the one obtained by replacing $V_K(m)$ with $\int\rho|m|$. The former is never negative, because $V_K$ is a supremum of linear functionals and the posterior mean is a martingale.
+
+The essential assumption is that \textbf{the policy has no memory}. A controller that remembers how it arrived can choose the branch of the angle and avoid almost all the cost (section~\ref{sec:e1}).
+
+\section{A valuable query with zero pointwise gain}\label{sec:example}
+
+Let $\rho=1/\pi$ and $F_s(z)=z\,[1+s\,\eta\tanh(bx)]$, with $s=\pm1$ equally likely and $0<\eta<1$. The optimal orientation is $\arg z$ in both worlds (figure~\ref{fig:example}). No reading changes the optimum at any point, so the pointwise gain is zero everywhere.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.72\linewidth]{fig1_ejemplo_en.pdf}
+\caption{The arrows, the ideal orientation, are the same in both worlds. The amplitude changes, and with it the side on which to cut (orange line). $\eta=0.99$, $b=20$.}\label{fig:example}
+\end{figure}
+
+\begin{proposition}\label{prop}
+Without information on $s$, every policy loses on average at least
+\[B_K=\frac1K\Bigl(1-\frac2K+\frac{2\log(1+K)}{K^2}\Bigr).\]
+With one reading at $z=1$, $a=0$ there is an explicit policy that loses on average at most $A_K=\bigl((1-p)U+pW\bigr)/K$, with $p=\Phi(-\eta\tanh b/\sigma)$, $c=\pi-4/\pi$ and
+\[U=1-\eta+\tfrac{\eta\pi^2}{12b^2}+\tfrac cK\bigl(1-\eta+\tfrac{\eta\log2}{b}\bigr)+\tfrac{(1+\eta)\pi^3}{24K^2},\qquad W=(1+\eta)\bigl(1+\tfrac cK+\tfrac{\pi^3}{24K^2}\bigr).\]
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.} Without information the average loss is that of the mean field $m=z$. On the circle of radius $r$, $\delta=u-\arg z$ changes by $-2\pi$ in one turn and $|\delta'|\le Kr+1$. Since $(1-\cos\delta)\delta'=(\delta-\sin\delta)'$, we get $2\pi\le(Kr+1)\int_0^{2\pi}(1-\cos\delta)\,d\theta$. Integrate $r^2/\pi$ times this bound.
+
+\emph{Upper bound.} The reading equals $1+s\eta\tanh b$ plus noise, and its sign relative to 1 identifies $s$ with probability $1-p$. If the estimate is $s=+1$, use $u_+(x,y)=\sg(y)\min\{|\arg z|,K|y|\}$, which is continuous, $K$-Lipschitz and has its transition along the left half-axis. If the estimate is $s=-1$, use its reflection. For $x=-v\le0$ the trigonometric loss is at most $1+\cos(Ky)$ if $|y|\le\pi/K$ and zero beyond. With $|z|\le v+|y|$, that half contributes, multiplied by $K$, at most $2\int_0^1vA(-v)\,dv+\frac cK\int_0^1A(-v)\,dv$, where $A$ is the amplitude multiplying $z$. In the right half there is an error only if $|z|\le\pi/(2K)$, and it contributes at most $(1+\eta)\pi^3/(24K^2)$. Use $\int_0^\infty(1-\tanh t)\,dt=\log2$ and $\int_0^\infty t(1-\tanh t)\,dt=\pi^2/24$ if the sign is correct, and $A\le1+\eta$ otherwise.
+\end{proof}
+
+With $K=16$, $b=20$, $\eta=0.99$ and $\sigma=0.25$ we get $B_K=0.05607$ and $A_K=0.00171$: the guaranteed reduction is 96.9\,\%.
+
+One could object that the pointwise acquisition ties at zero and might succeed with a good tie-break. Let us add a second, independent task of weight $\varepsilon$ that does have pointwise gain. The pointwise acquisition always queries that task. With $\varepsilon=0.001$, querying the disk reduces the total loss by at least 95.1\,\%. The example is built to separate: with $\varepsilon=0.01$ the guarantee drops to 78.9\,\%.
+
+\section{The cost of continuity is a transport}\label{sec:theorems}
+
+\paragraph{Assumptions.} $\rho$ is continuous and positive on $\overline D$. The field $m\in C^1(\overline D;\mathbb C)$ does not vanish on $\partial D$ and has finitely many zeros $z_i$, all simple, of degree $q_i=\pm1$. We write $\theta=\arg m$ and $\gth=\operatorname{Im}(\bar m\nabla m)/|m|^2$, which is well defined away from the zeros and satisfies $|\gth|\le C/\dist(\cdot,\{z_i\})$.
+
+For a continuous weight $w\ge0$, let $T_w(m)$ be the minimal cost of joining each zero to one of opposite sign or to the boundary, paying $\int_\gamma w$ for each path. By duality \cite{bmp},
+\begin{equation}\label{eq:dual}
+T_w(m)=\sup\Bigl\{\sum_iq_i\varphi(z_i):\ \varphi\in\Lip(\overline D),\ \varphi|_{\partial D}=0,\ |\nabla\varphi|\le w\Bigr\}.
+\end{equation}
+Indeed, the dual of the flow problem is $\max\sum q_ia_i$ with $|a_i-a_j|\le d_w(z_i,z_j)$ and $|a_i|\le d_w(z_i,\partial D)$, where $d_w$ is the weighted distance. The matrix is totally unimodular, so the optimal flow is a matching. An optimal potential extends to $D$ by $\varphi(x)=\min\{\min_i(a_i+d_w(x,z_i)),\,d_w(x,\partial D)\}$.
+
+\begin{theorem}\label{th:A}
+For every $K>0$, $\;C_K(m)\ge2\pi\,T_{w_K}(m)\;$ with $\;w_K=\dfrac{\rho|m|}{K+|\gth|}$.
+\end{theorem}
+
+\begin{proof}
+Let $\Lip(u)\le K$ and $\delta=u-\theta$. The function $\sin\delta$ is well defined and locally Lipschitz away from the zeros, with $\nabla\sin\delta=\cos\delta\,(\nabla u-\gth)$. Hence
+\[J:=(1-\cos\delta)(\nabla u-\gth)=\nabla(u-\sin\delta)-\gth\in L^1(D).\]
+Let $\varphi$ be admissible in \eqref{eq:dual} with weight $w_K$ and $D_\epsilon=D\setminus\bigcup B(z_i,\epsilon)$. Integrating $J\cdot\nabla^\perp\varphi$ by parts over $D_\epsilon$ leaves only the small circles, because $\varphi=0$ on $\partial D$. On them $\varphi=\varphi(z_i)+O(\epsilon)$. The function $u-\sin\delta$ is single-valued with gradient $O(1/\epsilon)$, and its contribution is $O(\epsilon)$. The phase $\theta$ accumulates $2\pi q_i$. As $\epsilon\to0$,
+\[2\pi\Bigl|\sum_iq_i\varphi(z_i)\Bigr|=\Bigl|\int_DJ\cdot\nabla^\perp\varphi\Bigr|\le\int_D(1-\cos\delta)(K+|\gth|)\,w_K=\int_D\rho|m|(1-\cos\delta).\]
+Take the supremum over $\varphi$ and the infimum over $u$.
+\end{proof}
+
+With $m=z$ and $\rho=1/\pi$, the radial function $\varphi(r)=\int_r^1w_K$ gives $2\pi T_{w_K}=B_K$: the bound in proposition~\ref{prop} is a special case.
+
+\begin{theorem}\label{th:B}
+With $w=\rho|m|$, $\;\displaystyle\lim_{K\to\infty}K\,C_K(m)=2\pi\,T_w(m)$.
+\end{theorem}
+
+\begin{proof}[Proof, lower bound]
+By Theorem~\ref{th:A}, $KC_K\ge2\pi T_{Kw_K}$. Fix $\eta\in(0,1)$. We have $Kw_K\ge(1-\eta)w$ wherever $|\gth|\le\eta K$, that is, outside the disks of radius $r_0=C/(\eta K)$ around the zeros. In an almost optimal path for $Kw_K$, replace the stretch between the first entry to and the last exit from each disk by radii or chords, whose cost with weight $w$ is $O(r_0^2)$ because $w=O(r)$ there. Thus $T_w\le(1-\eta)^{-1}T_{Kw_K}+O(r_0^2)$. Let $K\to\infty$ and then $\eta\to0$.
+\end{proof}
+
+\begin{proof}[Proof, upper bound]
+\emph{1. Arcs.} Given $\eta>0$ there are disjoint embedded $C^2$ arcs joining each zero to one of opposite sign or to the boundary, which they meet transversally, with total cost at most $T_w+\eta$. Start from almost optimal polygonal paths in general position, resolve each crossing by the oriented reconnection, which changes the cost as little as desired, discard cycles and boundary-to-boundary arcs, and round the corners.
+
+\emph{2. Phase branch \cite{bmpc}.} Let $\Gamma$ be the union of the arcs. Every loop in $D\setminus\Gamma$ encloses total degree zero. Hence $\theta$ has a $C^1$ branch on $D\setminus\Gamma$, with jump $\pm2\pi$ across each arc and finite oscillation $M$. Extend $m$, $\rho$ and the arcs to a slightly larger disk to avoid treating the boundary separately.
+
+\emph{3. Good set.} Fix $\epsilon\in(0,1)$, $h=(1+\epsilon)\pi/K$, $r_K=K^{-2/3}$ and
+\[S_K=\{x:\dist(x,\Gamma)\ge h,\ \dist(x,\{z_i\})\ge r_K\}.\]
+For large $K$, $\theta$ is $K$-Lipschitz on $S_K$ for the Euclidean distance. Let $x,y\in S_K$. If $|x-y|\ge M/K$ this is immediate. Otherwise the segment stays at distance at least $r_K/2$ from the zeros, where $|\gth|\le C'K^{2/3}$, and it can only touch one arc, which splits the neighbourhood into two sides.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If $x$ and $y$ are on the same side, the net jump is zero and $|\theta(x)-\theta(y)|\le C'K^{2/3}|x-y|\le K|x-y|$.
+\item If they are on opposite sides, the segment crosses $\Gamma$ and $|x-y|\ge2h=2\pi(1+\epsilon)/K$. Moreover $|\theta(x)-\theta(y)|\le2\pi+O(K^{-1/3})\le2\pi(1+\epsilon)\le K|x-y|$.
+\end{itemize}
+
+\emph{4. Extension.} McShane's formula \cite{mcshane}, $u(x)=\min_{y\in S_K}\{\theta(y)+K|x-y|\}$, gives a $K$-Lipschitz function on the whole disk that agrees with $\theta$ on $S_K$.
+
+\emph{5. Loss.} On $S_K$ it is zero. In the disks of radius $r_K$ it is $O(r_K^3)=O(K^{-2})$. In the rest of the tube write $x=\gamma(s)+t\,n(s)$ with $|t|\le h$. The points $t=\pm h$ lie in $S_K$, where the values of $u$ differ by $2\pi+o(1)$. Let $e(t)=u-\theta^-(\gamma(s))$, with $\theta^-$ the value on the side $t<0$. The Lipschitz bound from both ends forces $|e(t)-(\pi+Kt)|\le\epsilon\pi+o(1)$. Therefore
+\[\int_{-h}^h(1-\cos e)\,dt\le\frac1K\bigl[2\pi(1+\epsilon)+2\pi^2\epsilon(1+\epsilon)+o(1)\bigr].\]
+The Jacobian and the variation of $w$ across the tube contribute a factor $1+O(h)$ and a term $O(h^2)$. Hence $\limsup KC_K\le[2\pi(1+\epsilon)+2\pi^2\epsilon(1+\epsilon)](T_w+\eta)$, and we let $\epsilon$ and $\eta$ tend to zero.
+\end{proof}
+
+These are limits of minimal values; we do not claim gamma-convergence. We do not treat multiple zeros or domains with holes. On an annulus, a field without zeros can wind at no cost.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.5\linewidth]{fig2_teoremas_en.pdf}
+\caption{Eight fields with one to five defects for each $K$. Line: median. Band: minimum and maximum.}\label{fig:theorems}
+\end{figure}
+
+Figure~\ref{fig:theorems} compares both theorems with the best policy found. The median relative gap between the lower bound and that policy falls from 23\,\% at $K=8$ to 1.6\,\% at $K=64$. At moderate slope, $2\pi T_w/K$ overestimates the cost and $w_K$ is preferable.
+
+\section{Computation}\label{sec:comp}
+
+Once $u$ is treated as a real function, the discrete problem has convex interactions and is solved globally by a minimum cut \cite{ishikawa}. For the coupled acquisition we use a \emph{library} of admissible policies $u_1,\dots,u_N$. On it, $\max_l\int\rho\Real(me^{-iu_l})$ is a maximum of linear functions of the mean. The value of information is then computed as in the knowledge gradient with correlated beliefs \cite{frazier}. The result is a lower bound on the exact coupled value. The transport cuts generate good policies for the library.
+
+\section{Experiments}\label{sec:exp}
+
+There are four families, with fifteen hypotheses in total. In each one we fixed hypotheses, sample sizes and decision rules in the history of the repository before generating the data. The pilots used other seeds. Intervals are bootstrapped over seeds, with a Bonferroni correction within each family: 98.75\,\% for H1 to H12 and 98.33\,\% for H13 to H15. Table~\ref{tab:hyp} collects the tests.
+
+\begin{table}[t]\centering\small
+\caption{The fifteen tests fixed in advance. \emph{Coupled} is the policy library. One point is 1\,\% of the maximal possible signal.}\label{tab:hyp}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.4cm}rlll@{}}
+\toprule
+ & Test & $n$ & Estimate & Interval & Confirmed\\\midrule
+\multicolumn{6}{@{}l}{\emph{Synthetic fields}}\\
+H1 & Transport with $w_K$ adds at most 2\,\% risk to the coupled acquisition & 42 & $+0.44$\,\% & $[+0.08,\,+0.98]$ & yes\\
+H2 & Learning about the field leaves more risk than the coupled acquisition & 42 & $+3.4$\,\% & $[+1.5,\,+5.7]$ & yes\\
+H3 & With unknown phase, pointwise attains more than 95\,\% of the best one-reading value & 32 & 99.2\,\% & $[97.4,\,100.0]$ & yes\\
+H4 & Coupled beats pointwise after five readings & 64 & $+0.005$ & $[-0.007,\,+0.018]$ & \textbf{no}\\\midrule
+\multicolumn{6}{@{}l}{\emph{Deformable mirror: choosing readings}}\\
+H5 & Unknown phase: coupled and pointwise differ by less than 2\,\% & 60 & $+0.4$\,\% & $[-1.0,\,+1.7]$ & yes\\
+H6 & Phase known to $10^\circ$, one reading: coupled beats pointwise & 42 & $+0.21$ points & $[+0.06,\,+0.40]$ & yes\\
+H7 & Calibrated optics, up to 16 readings: coupled beats pointwise & 140 & $+0.03$ points & $[-0.18,\,+0.23]$ & \textbf{no}\\
+H8 & In the same case, coupled beats a uniform sweep & 140 & $+0.49$ points & $[+0.20,\,+0.80]$ & yes\\\midrule
+\multicolumn{6}{@{}l}{\emph{Deformable mirror: deciding the surface under turbulence}}\\
+H9 & Transport cuts with $w_K$ beat the LSPV family & 60 & $+3.30$ points & $[+2.87,\,+3.74]$ & yes\\
+H10 & With a final ascent, starting from the cuts beats starting from weighted least squares & 60 & $+0.84$ points & $[+0.64,\,+1.05]$ & yes\\
+H11 & The weight $w_K$ beats the irradiance weight & 60 & $+0.24$ points & $[+0.16,\,+0.31]$ & yes\\
+H12 & The line fitted in the pilot predicts the loss: $R^2>0.8$ & 60 & 0.944 and 0.947 & min.\ $[0.923,\,0.957]$ & yes\\\midrule
+\multicolumn{6}{@{}l}{\emph{Loss law in new configurations}}\\
+H13 & Error (RMSE) of the law with $T$ below 0.02 & 40 & 0.0168 & $[0.0150,\,0.0188]$ & yes\\
+H14 & Counting defects gives a larger error than $T$ & 40 & $+0.0144$ & $[+0.0110,\,+0.0181]$ & yes\\
+H15 & Unweighted cut length gives a larger error than $T$ & 40 & $+0.0013$ & $[-0.0002,\,+0.0028]$ & \textbf{no}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Synthetic fields}\label{sec:e1}
+
+\paragraph{Known phase (H1 and H2).} We generate fields with several defects whose phase is known and whose amplitude is one of eight hypotheses. With one reading, the coupled acquisition attains 99.8\,\% of the attainable value, transport with $w_K$ 95.5\,\%, field information 79.4\,\% and maximal variance 70.7\,\%. The pointwise gain is zero everywhere and, with random tie-breaking, attains 45.9\,\%.
+
+\paragraph{Unknown phase (H3 and H4).} With a generic Gaussian process, the pointwise acquisition is already almost optimal. Learning where the optimum of each point lies dominates learning where to cut. We do not confirm any advantage with five readings.
+
+\paragraph{How much uncertainty switches the effect off (exploratory).} With $K=16$, the value attained by the pointwise acquisition goes from 47\,\% with exact phase to 92\,\% with $5^\circ$ of uncertainty and 98\,\% with $10^\circ$ (figure~\ref{fig:regime}). The threshold depends on $K$: with $K=4$ it only reaches 82\,\% at $10^\circ$.
+
+\paragraph{Memory.} With the same limit on turning per unit of path, the relative loss is 0.0273 without memory and 0.0004 when the controller remembers the branch. In a simple model of contact with a workpiece, the first harmonic explains between 33 and 67\,\% of the reward variance, below the 90\,\% we required. For these two reasons we withdraw the robotic interpretation with which this work began.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.5\linewidth]{fig3_regimen_en.pdf}
+\caption{Value of one reading as a function of phase uncertainty. $K=16$, mean over 14 fields. Exploratory analysis.}\label{fig:regime}
+\end{figure}
+
+\subsection{A deformable mirror: choosing readings}
+
+A continuous facesheet mirror corrects the phase of a coherent beam. It is the most favourable application we have found. The phase is the height of a surface, so no memory is possible. Interference gives exactly the first harmonic. Defects appear on their own under scintillation.
+
+Even so, the effect has no practical relevance. With a single reading it is confirmed (H6), but it is worth two thousandths of the signal. With successive readings it cannot be told apart from zero (H7), and the upper end of the interval, 0.23 points, is far from the one point we had required. With unknown phase the two acquisitions are equivalent (H5), even when the topological cost reaches 12\,\% of the signal. The advantage over the sweep (H8) does not come from the coupling: the pointwise acquisition also beats it, by 0.46 points.
+
+\subsection{A deformable mirror: deciding the surface}
+
+\paragraph{Simulation.} We propagate a plane wave through Kolmogorov turbulence with $D/r_0=8$ and Rytov log-amplitude variance 0.3, 0.6 and 1.0. A camera measures the complex field, without noise or with signal-to-noise ratio 4. The mirror has actuators with Gaussian influence and pitch $0.90\,r_0$ or $0.45\,r_0$. Efficiency is $|\int Fe^{-iu}|^2/(\int|F|)^2$.
+
+\paragraph{Competitors.} LSPV adds to the least-squares solution the principal value of the remainder, tries several offsets and chooses the shortest cut \cite{venema,steinbock}. We could not access the full text of \cite{steinbock}, so we compare against an \emph{envelope}: among 32 offsets, the one with the best measured efficiency. On the measured field, this envelope performs at least as well as any rule that chooses among them. The transport cuts are computed by minimum-cost flow \cite{costantini}. The \emph{ascent} is 20 iterations that increase the measured efficiency from a starting point.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.56\linewidth]{fig4_turbulencia_en.pdf}
+\caption{Difference from the LSPV envelope, with 98.75\,\% interval. Sixty fields per turbulence level.}\label{fig:turbulence}
+\end{figure}
+
+\paragraph{What is gained and why.} The transport cuts beat the envelope by 3.30 points (H9). The advantage is 0.21 points at Rytov 0.3 and 5.45 at Rytov 1.0 (figure~\ref{fig:turbulence}). \textbf{Most of it is not due to this work}: 3.06 points come from minimum-cost flow with the already known irradiance weight, and only 0.24 from the weight of Theorem~\ref{th:A} (H11), below the half point we had set as relevant.
+
+\paragraph{A competitor without topology.} The ascent from weighted least squares detects no defect and matches the transport cuts: the difference is $-0.06$ points $[-0.25,\,+0.12]$ (secondary). Controlling the mirror without detecting the defects had already been proposed \cite{roggemann}. The cuts remain useful as a starting point for the same ascent, with 0.84 additional points (H10).
+
+\subsection{How much is lost: a law and its competitors}
+
+\paragraph{A first line.} Let $T$ be the cost of the cuts with weight $|F|$, divided by $\int|F|$, and $P=1-\sqrt{\text{efficiency}}$ the amplitude loss. The line in $T$ fitted in the pilot predicts new fields with $R^2$ of 0.944 and 0.947 depending on the pitch (H12). On reviewing that result we found two weaknesses. Counting defects, with the same fit, already gives 0.88 and 0.91. And the line does not transfer: with $D/r_0=12$ its $R^2$ drops to 0.71 and 0.83.
+
+\paragraph{One law for all configurations.} With those data we fitted, now in exploratory mode, a two-constant law for a mirror of pitch $d$:
+\begin{equation}\label{eq:law}
+-\log(1-P)=1.215\,d\,T+0.0779\,d/r_0 .
+\end{equation}
+The first term is motivated by Theorem~\ref{th:B} with $K=2\pi/d$. The second is empirical and accounts for what the mirror cannot follow even without defects. We gave two competitors, the number of defects $N$ and the unweighted cut length, the same number of constants and the best of their variants. We then froze the three laws and tested them with $D/r_0$ equal to 5, 10 and 16, and with turbulence levels and pitches not used before (figure~\ref{fig:law}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=.94\linewidth]{fig5_ley_en.pdf}
+\caption{Predicted and measured loss in new configurations, with the laws already frozen. 40 seeds, 400 surfaces, $d/r_0\le1.5$. The laws based on cut length are accurate; the one that counts defects deviates in a different direction depending on the configuration.}\label{fig:law}
+\end{figure}
+
+\paragraph{Result.} The law \eqref{eq:law} predicts the loss with an error of 0.0168 (H13), a little over half that of counting defects (H14). \textbf{We do not confirm that weighting the length by the amplitude improves the prediction} (H15): it is enough to measure how long the cuts are. With turbulence, pitch and $D/r_0$ fixed, the law explains 55\,\% of the variation between fields, far below what the global $R^2$ suggests.
+
+\paragraph{A later check.} Figure~\ref{fig:law}c shows a curve, not a cloud: part of the error of counting defects is due to the form of its law. With five free constants, fitted on the old data, its error on the new data falls from 0.0312 to 0.0217 and it explains 24\,\% of the variation with everything else fixed. It remains behind law~\eqref{eq:law}, which uses two constants.
+
+\section{What is not claimed}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item No practical improvement in choosing readings in optics, nor with unknown phase in general.
+\item No new acquisition or cut algorithm.
+\item No general computational advantage. Transport took twice as long as the library with known phase and a third with unknown phase.
+\item No experimental evidence for the weight $\rho|m|$ of Theorem~\ref{th:B} as a predictor.
+\item No improvement in robots and no validation on physical equipment. All data are simulated.
+\end{itemize}
+
+\section{Limitations}
+
+The fields in H1 and H2 have exact phase, which is the favourable case. The reference in those experiments is a large library, not a certified optimum. For the mirrors, the statistical model matches the one that generates the data (H5 to H8), and the correction uses a single frame, with an ideal field sensor and neither closed loop nor delay (H9 to H15). The constants in law \eqref{eq:law} belong to this simulator, and $T$ is measured along horizontal and vertical edges, which lengthen oblique cuts. Its first coefficient is therefore not a check of the constant in Theorem~\ref{th:B}. A Shack--Hartmann sensor sees defects poorly and could change the ranking of the methods. Of several earlier optics papers \cite{friedvaughn,steinbock,venema,roggemann} we have only read the abstract.
+
+\section{Conclusion}
+
+Knowing the optimum at every point is not enough to know which policy to deliver. When neighbouring decisions are tied together and there are defects, it remains to learn where to cut, and acquisitions that add up position-wise gains do not see it. The cost of that cut is an optimal transport, with a bound valid for every slope. The effect requires an almost known phase and a policy without memory. In the most favourable application we found, the length of the cuts serves to predict how much is lost, not to choose measurements better.
+
+\paragraph{Data and code.} \url{https://github.com/untiojovial/BO_VORTEX}, with the four protocols, the discarded pilots, the seeds and a program that recomputes the figures quoted in this text.
+
+\paragraph{Use of artificial intelligence.} The code, the proofs of the theorems, the experiments and this text were produced with the assistance of a language model (Claude Code). The author is responsible for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{bellettini} G. Bellettini, R. Marziani and R. Scala. On jump minimizing liftings for $\mathbb S^1$-valued maps and connections with Ambrosio--Tortorelli-type $\Gamma$-limits. \arx{2505.08731}, 2025.
+\bibitem{bmp} H. Brezis, P. Mironescu and A. C. Ponce. $W^{1,1}$-maps with values into $S^1$. \emph{Contemporary Mathematics} 368, 2005.
+\bibitem{bmpc} H. Brezis, P. Mironescu and A. C. Ponce. Complements to the paper ``$W^{1,1}$-maps with values into $S^1$''. Notes, 2004. \href{https://hal.science/hal-00747667}{hal-00747667}.
+\bibitem{buckland} J. R. Buckland, J. M. Huntley and S. R. E. Turner. Unwrapping noisy phase maps by use of a minimum-cost-matching algorithm. \emph{Applied Optics} 34, 5100--5108, 1995. \doi{10.1364/ao.34.005100}.
+\bibitem{canevari} G. Canevari, A. Majumdar, B. Stroffolini and Y. Wang. Two-dimensional ferronematics, canonical harmonic maps and minimal connections. \arx{2208.01586}, 2022.
+\bibitem{costantini} M. Costantini. A novel phase unwrapping method based on network programming. \emph{IEEE Trans. Geoscience and Remote Sensing} 36, 813--821, 1998. \doi{10.1109/36.673674}.
+\bibitem{frazier} P. I. Frazier, W. B. Powell and S. Dayanik. The knowledge-gradient policy for correlated normal beliefs. \emph{INFORMS Journal on Computing} 21, 599--613, 2009. \doi{10.1287/ijoc.1080.0314}.
+\bibitem{friedvaughn} D. L. Fried and J. L. Vaughn. Branch cuts in the phase function. \emph{Applied Optics} 31, 2865--2882, 1992. \doi{10.1364/ao.31.002865}.
+\bibitem{goldman} M. Goldman, B. Merlet and V. Millot. A Ginzburg--Landau model with topologically induced free discontinuities. \arx{1711.08668}, 2017.
+\bibitem{higbee} S. D. Higbee. Experimental design for policy choice. \arx{2609.10971}, 2026.
+\bibitem{ishikawa} H. Ishikawa. Exact optimization for Markov random fields with convex priors. \emph{IEEE Trans. Pattern Analysis and Machine Intelligence} 25, 1333--1336, 2003. \doi{10.1109/tpami.2003.1233908}.
+\bibitem{kato} M. Kato, K. Okumura, T. Ishihara and T. Kitagawa. Adaptive experimental design for policy learning. \arx{2401.03756}, 2024.
+\bibitem{mcshane} E. J. McShane. Extension of range of functions. \emph{Bulletin of the American Mathematical Society} 40, 837--842, 1934. \doi{10.1090/s0002-9904-1934-05978-0}.
+\bibitem{pearce} M. Pearce, J. Klaise and M. Groves. Practical Bayesian optimization of objectives with conditioning variables. \arx{2002.09996}, 2020.
+\bibitem{roggemann} M. C. Roggemann and A. C. Koivunen. Wave-front sensing and deformable-mirror control in strong scintillation. \emph{J. Optical Society of America A} 17, 911--919, 2000. \doi{10.1364/josaa.17.000911}.
+\bibitem{steinbock} M. J. Steinbock, M. W. Hyde IV and J. D. Schmidt. LSPV+7, a branch-point-tolerant reconstructor for strong turbulence adaptive optics. \emph{Applied Optics} 53, 3821--3831, 2014. \doi{10.1364/ao.53.003821}.
+\bibitem{toscano} S. Toscano-Palmerin and P. I. Frazier. Bayesian optimization with expensive integrands. \emph{SIAM Journal on Optimization} 32, 417--444, 2022. \doi{10.1137/19m1303125}.
+\bibitem{venema} T. M. Venema and J. D. Schmidt. Optical phase unwrapping in the presence of branch points. \emph{Optics Express} 16, 6985--6998, 2008. \doi{10.1364/oe.16.006985}.
+\end{thebibliography}
+\end{document}

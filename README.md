@@ -8,12 +8,14 @@ Diseño bayesiano de experimentos para políticas de orientación Lipschitz cuan
 2. [Pruebas y auditoría de fórmulas](docs/02_pruebas.md)
 3. [Pilotos y resultados negativos](docs/03_piloto.md)
 4. [Protocolo de confirmación](docs/04_protocolo_confirmacion.md), congelado antes de ejecutar las semillas nuevas
-5. **[Manuscrito completo en PDF](paper/manuscrito.pdf)** ([fuente](paper/manuscrito.tex)), solo con lo que sobrevive; [resumen de una página](docs/05_manuscrito.md)
+5. **[Manuscrito completo en PDF](paper/manuscrito.pdf)** ([fuente](paper/manuscrito.tex)) y [versión en inglés](paper/manuscript_en.pdf) ([fuente](paper/manuscript_en.tex)), solo con lo que sobrevive; [resumen de una página](docs/05_manuscrito.md)
 6. [Análisis exploratorios E4](docs/06_exploratorio_e4.md), posteriores a la confirmación
 7. [Segundo protocolo](docs/07_protocolo_optica.md), congelado antes de sus semillas
 8. [Espejo deformable continuo, E5](docs/08_optica_e5.md): la aplicación más favorable y su resultado
 9. [Tercer protocolo](docs/09_protocolo_superficie.md), congelado antes de sus semillas
 10. [Decisión de la superficie con turbulencia, E6](docs/10_superficie_e6.md)
+11. [Cuarto protocolo](docs/11_protocolo_ley.md), congelado antes de sus semillas
+12. [Ley de pérdida en configuraciones nuevas, E7](docs/12_ley_e7.md)
 
 ## Instalar y probar
 
@@ -50,8 +52,12 @@ Desde `experiments/`, con `OMP_NUM_THREADS=1` y cuatro núcleos:
 | `python e6.py 9201 24 e6_sens_Dr0_12 512 4.8 6,3 12` | Sensibilidad a D/r0 | 40 s |
 | `python e6.py 9301 12 e6_sens_malla1024 1024 4.8 12,6` | Sensibilidad a la malla | 1 min |
 | `python confirmacion_superficie.py` | Contrastes del tercer protocolo | 5 s |
+| `python e7.py 9501 40 e7_confirmacion 5,10,16 0.4,0.8 4,8 ancho` | Ley de pérdida, configuraciones nuevas | 3 min |
+| `python ajuste_ley.py` y `python confirmacion_ley.py` | Ajuste exploratorio y contrastes del cuarto protocolo | 10 s |
+| `python rival_recuento.py` | Comprobación posterior: recuento con exponentes libres | 5 s |
+| `python verifica_manuscrito.py manuscrito.tex manuscript_en.tex` | Recalcula las cifras de los manuscritos | 20 s |
 | `python figuras.py` | Figuras del manuscrito | 5 s |
-| `latexmk -pdf manuscrito.tex`, desde `paper/` | Manuscrito (necesita TeX Live con español) | 10 s |
+| `latexmk -pdf manuscrito.tex manuscript_en.tex`, desde `paper/` | Manuscrito (necesita TeX Live con español) | 10 s |
 
 Cada JSON de `results/` guarda configuración, semilla base, commit, versiones y tiempos.
 
