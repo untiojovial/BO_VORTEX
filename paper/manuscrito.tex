@@ -1,0 +1,269 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting,es-tabla,es-noindentfirst]{babel}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx,geometry,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+
+\geometry{margin=2.5cm}
+\newtheorem{theorem}{Teorema}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposición}
+\newtheorem{lemma}{Lema}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\gth}{\nabla\theta}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Cuando el óptimo de cada punto ya se conoce:\\ diseño bayesiano de experimentos para políticas Lipschitz\\ con defectos topológicos}
+\author{Eduardo Pérez González}
+\date{Borrador del 23 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Una política de orientación debe ser una función Lipschitz de la posición. Si la orientación ideal da una vuelta alrededor de un punto, ninguna política continua la sigue en todas partes. Mostramos que una consulta puede tener valor aunque se conozca con certeza el óptimo de cada posición: informa de dónde cuesta menos apartarse de él. Una adquisición que integra la ganancia de cada posición por separado asigna valor cero a esa consulta. Damos una cota inferior del coste de continuidad, válida para toda pendiente máxima $K$ y expresada como un transporte óptimo entre defectos, y probamos que es exacta en primer orden cuando $K$ crece. Tres experimentos con protocolo fijado de antemano delimitan el alcance. Con fase conocida, buscar información sobre el campo deja un 3,4\,\% más de riesgo que tener en cuenta la política. En un espejo deformable continuo con fase incierta el efecto no tiene relevancia práctica al elegir lecturas. Al decidir la superficie de ese espejo con turbulencia simulada, el coste de transporte predice la pérdida de rendimiento en campos nuevos ($R^2=0{,}94$), pero un ascenso local que ignora los defectos iguala a los cortes de transporte.
+\end{abstract}
+
+\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+\emph{When the Pointwise Optimum Is Known: Bayesian Experimental Design for Lipschitz Policies with Topological Defects.} An orientation policy must be a Lipschitz function of position. If the ideal orientation winds around a point, no continuous policy can follow it everywhere. We show that a query can be valuable even when the optimum at every position is known with certainty, because it reveals where departing from it is cheapest. An acquisition that integrates position-wise gains assigns that query zero value. We give a lower bound on the cost of continuity that holds for every maximal slope $K$, expressed as an optimal transport between defects, and prove that it is sharp to first order as $K$ grows. Three pre-specified experiments delimit the scope. With known phase, seeking information about the field leaves 3.4\,\% more risk than accounting for the policy. On a continuous deformable mirror with uncertain phase the effect is of no practical relevance for choosing measurements. When deciding the surface of that mirror under simulated turbulence, the transport cost predicts the loss of efficiency on new fields ($R^2=0.94$), but a local ascent that ignores the defects matches the transport cuts.
+\end{abstract}
+
+\section{Introducción}
+
+En la optimización bayesiana con contexto se busca la mejor acción para cada situación. Una forma habitual de elegir la siguiente medida es sumar, sobre las situaciones, lo que se espera ganar en cada una \cite{pearce}. Si el óptimo de cada situación ya se conoce, esa suma es cero y parece que no queda nada que aprender.
+
+Eso deja de ser cierto cuando las decisiones de situaciones vecinas están ligadas. Consideramos una política que asigna un ángulo a cada punto de un disco y no puede girar más deprisa que un límite. Si el ángulo ideal da una vuelta completa alrededor de un punto, la política tiene que apartarse de él en algún sitio. Conviene hacerlo donde la recompensa es pequeña, y eso puede desconocerse aunque el ángulo ideal se conozca por completo.
+
+\paragraph{Aportaciones.}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Un ejemplo con cotas cerradas en el que toda consulta tiene ganancia puntual nula y, sin embargo, una sola lectura elimina al menos el 96,9\,\% de la pérdida (sección~\ref{sec:ejemplo}).
+\item Dos teoremas que expresan el coste de continuidad como un transporte entre defectos (sección~\ref{sec:teoremas}).
+\item Tres experimentos con hipótesis fijadas antes de generar los datos, que incluyen dos resultados negativos (sección~\ref{sec:exp}).
+\end{enumerate}
+
+\paragraph{Relación con trabajos previos.}
+El valor de información de una política completa es, formalmente, la adquisición de optimización de integrales de Toscano-Palmerin y Frazier \cite{toscano} en un espacio de funciones. Diseñar experimentos para elegir una política con restricciones también tiene precedentes \cite{higbee,kato}. No proponemos una adquisición nueva.
+
+La conexión mínima entre defectos, la constante $2\pi$ y la dualidad con borde colapsado son de Brezis, Mironescu y Ponce \cite{bmp}. El Teorema~\ref{th:A} es una versión con peso de una de sus desigualdades, y la rama de la fase del Teorema~\ref{th:B} está en sus notas \cite{bmpc}. Hay resultados próximos para otras energías \cite{canevari,goldman,bellettini}. No hemos encontrado el caso con pendiente máxima prescrita, que es el que aquí importa.
+
+En óptica, llevar los cortes de fase por zonas oscuras es de Fried y Vaughn \cite{friedvaughn}. Calcularlos con emparejamiento o flujo de coste mínimo es de Buckland y otros \cite{buckland} y de Costantini \cite{costantini}. La búsqueda bibliográfica fue dirigida, no exhaustiva.
+
+\section{Planteamiento}
+
+Sea $D$ el disco unidad, $\rho$ una densidad en $D$ y $F:D\to\mathbb C$ un campo desconocido. La recompensa de usar la acción angular $a$ en $z$ es $\Real(F(z)e^{-ika})$. Las lecturas de esa recompensa tienen ruido normal de desviación $\sigma$. Se entrega una sola función $a(z)$ con constante de Lipschitz $L$.
+
+Con $u=ka$ y $K=kL$, la política es una función real $u$ con $\Lip(u)\le K$, porque $D$ es simplemente conexo. Si $m$ es la media posterior de $F$, el valor esperado de la mejor política es
+\begin{equation}
+V_K(m)=\int_D\rho|m|-C_K(m),\qquad C_K(m)=\inf_{\Lip(u)\le K}\int_D\rho|m|\bigl(1-\cos(u-\arg m)\bigr).
+\end{equation}
+Llamamos \emph{acoplada} a la adquisición $\mathbb E\,V_K(m')-V_K(m)$, donde $m'$ es la media tras la consulta, y \emph{puntual} a la que resulta de sustituir $V_K(m)$ por $\int\rho|m|$. La primera nunca es negativa, porque $V_K$ es un supremo de funcionales lineales y la media posterior es una martingala.
+
+La hipótesis esencial es que \textbf{la política no tiene memoria}. Un controlador que recuerda por dónde ha llegado puede elegir la rama del ángulo y evitar casi todo el coste (sección~\ref{sec:e1}).
+
+\section{Una consulta con valor y ganancia puntual nula}\label{sec:ejemplo}
+
+Sea $\rho=1/\pi$ y $F_s(z)=z\,[1+s\,\eta\tanh(bx)]$, con $s=\pm1$ equiprobable y $0<\eta<1$. La orientación óptima es $\arg z$ en los dos mundos (figura~\ref{fig:ejemplo}). Ninguna lectura cambia el óptimo de ningún punto, así que la ganancia puntual es cero en todas partes.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.72\linewidth]{fig1_ejemplo.pdf}
+\caption{Las flechas, la orientación ideal, son iguales en los dos mundos. Cambia la amplitud, y con ella el lado por el que conviene cortar (línea naranja). $\eta=0{,}99$, $b=20$.}\label{fig:ejemplo}
+\end{figure}
+
+\begin{proposition}\label{prop}
+Sin información sobre $s$, toda política pierde de media al menos
+\[B_K=\frac1K\Bigl(1-\frac2K+\frac{2\log(1+K)}{K^2}\Bigr).\]
+Con una lectura en $z=1$, $a=0$ hay una política explícita que pierde de media a lo sumo $A_K=\bigl((1-p)U+pW\bigr)/K$, con $p=\Phi(-\eta\tanh b/\sigma)$, $c=\pi-4/\pi$ y
+\[U=1-\eta+\tfrac{\eta\pi^2}{12b^2}+\tfrac cK\bigl(1-\eta+\tfrac{\eta\log2}{b}\bigr)+\tfrac{(1+\eta)\pi^3}{24K^2},\qquad W=(1+\eta)\bigl(1+\tfrac cK+\tfrac{\pi^3}{24K^2}\bigr).\]
+\end{proposition}
+
+\begin{proof}
+\emph{Cota inferior.} La pérdida media sin información es la del campo medio $m=z$. En la circunferencia de radio $r$, $\delta=u-\arg z$ varía $-2\pi$ en una vuelta y $|\delta'|\le Kr+1$. Como $(1-\cos\delta)\delta'=(\delta-\sen\delta)'$, resulta $2\pi\le(Kr+1)\int_0^{2\pi}(1-\cos\delta)\,d\theta$. Se integra $r^2/\pi$ veces esta cota.
+
+\emph{Cota superior.} La lectura vale $1+s\eta\tanh b$ más ruido, y su signo respecto a 1 acierta $s$ con probabilidad $1-p$. Si se estima $s=+1$, se usa $u_+(x,y)=\sg(y)\min\{|\arg z|,K|y|\}$, que es continua, $K$-Lipschitz y transita por el semieje izquierdo. Si se estima $s=-1$, se usa la reflejada. Para $x=-v\le0$ la pérdida trigonométrica es a lo sumo $1+\cos(Ky)$ si $|y|\le\pi/K$ y cero después. Con $|z|\le v+|y|$, esa mitad aporta, multiplicada por $K$, a lo sumo $2\int_0^1vA(-v)\,dv+\frac cK\int_0^1A(-v)\,dv$, donde $A$ es la amplitud que multiplica a $z$. En la mitad derecha solo hay error si $|z|\le\pi/(2K)$, y aporta a lo sumo $(1+\eta)\pi^3/(24K^2)$. Se usan $\int_0^\infty(1-\tanh t)\,dt=\log2$ y $\int_0^\infty t(1-\tanh t)\,dt=\pi^2/24$ si el signo es correcto, y $A\le1+\eta$ si no lo es.
+\end{proof}
+
+Con $K=16$, $b=20$, $\eta=0{,}99$ y $\sigma=0{,}25$ se obtiene $B_K=0{,}05607$ y $A_K=0{,}00171$: la reducción garantizada es del 96,9\,\%.
+
+Podría objetarse que la adquisición puntual empata en cero y acertaría con un buen desempate. Añadamos una segunda tarea independiente, de peso $\varepsilon$, en la que sí hay ganancia puntual. La adquisición puntual consulta siempre esa tarea. Con $\varepsilon=0{,}001$, consultar el disco reduce la pérdida total al menos un 95,1\,\%. El ejemplo está construido para separar: con $\varepsilon=0{,}01$ la garantía baja al 78,9\,\%.
+
+\section{El coste de continuidad es un transporte}\label{sec:teoremas}
+
+\paragraph{Hipótesis.} $\rho$ es continua y positiva en $\overline D$. El campo $m\in C^1(\overline D;\mathbb C)$ no se anula en $\partial D$ y tiene un número finito de ceros $z_i$, todos simples, de grado $q_i=\pm1$. Escribimos $\theta=\arg m$ y $\gth=\operatorname{Im}(\bar m\nabla m)/|m|^2$, que está bien definido fuera de los ceros y cumple $|\gth|\le C/\dist(\cdot,\{z_i\})$.
+
+Para un peso continuo $w\ge0$, sea $T_w(m)$ el coste mínimo de unir cada cero con otro de signo opuesto o con el borde, pagando $\int_\gamma w$ por cada camino. Por dualidad \cite{bmp},
+\begin{equation}\label{eq:dual}
+T_w(m)=\sup\Bigl\{\sum_iq_i\varphi(z_i):\ \varphi\in\Lip(\overline D),\ \varphi|_{\partial D}=0,\ |\nabla\varphi|\le w\Bigr\}.
+\end{equation}
+En efecto, el dual del flujo es $\max\sum q_ia_i$ con $|a_i-a_j|\le d_w(z_i,z_j)$ y $|a_i|\le d_w(z_i,\partial D)$, donde $d_w$ es la distancia con peso $w$. La matriz es totalmente unimodular, luego el óptimo del flujo es un emparejamiento. Un potencial óptimo se extiende a $D$ con $\varphi(x)=\min\{\min_i(a_i+d_w(x,z_i)),\,d_w(x,\partial D)\}$.
+
+\begin{theorem}\label{th:A}
+Para todo $K>0$, $\;C_K(m)\ge2\pi\,T_{w_K}(m)\;$ con $\;w_K=\dfrac{\rho|m|}{K+|\gth|}$.
+\end{theorem}
+
+\begin{proof}
+Sea $u$ con $\Lip(u)\le K$ y $\delta=u-\theta$. La función $\sen\delta$ está bien definida y es localmente Lipschitz fuera de los ceros, con $\nabla\sen\delta=\cos\delta\,(\nabla u-\gth)$. Por tanto
+\[J:=(1-\cos\delta)(\nabla u-\gth)=\nabla(u-\sen\delta)-\gth\in L^1(D).\]
+Sea $\varphi$ admisible en \eqref{eq:dual} con peso $w_K$ y $D_\epsilon=D\setminus\bigcup B(z_i,\epsilon)$. Al integrar $J\cdot\nabla^\perp\varphi$ por partes en $D_\epsilon$ solo quedan las circunferencias pequeñas, porque $\varphi=0$ en $\partial D$. En ellas $\varphi=\varphi(z_i)+O(\epsilon)$. La función $u-\sen\delta$ es univaluada con gradiente $O(1/\epsilon)$, y su contribución es $O(\epsilon)$. La fase $\theta$ acumula $2\pi q_i$. Cuando $\epsilon\to0$,
+\[2\pi\Bigl|\sum_iq_i\varphi(z_i)\Bigr|=\Bigl|\int_DJ\cdot\nabla^\perp\varphi\Bigr|\le\int_D(1-\cos\delta)(K+|\gth|)\,w_K=\int_D\rho|m|(1-\cos\delta).\]
+Se toma el supremo en $\varphi$ y el ínfimo en $u$.
+\end{proof}
+
+Con $m=z$ y $\rho=1/\pi$, la función radial $\varphi(r)=\int_r^1w_K$ da $2\pi T_{w_K}=B_K$: la cota de la proposición~\ref{prop} es un caso particular.
+
+\begin{theorem}\label{th:B}
+Con $w=\rho|m|$, $\;\displaystyle\lim_{K\to\infty}K\,C_K(m)=2\pi\,T_w(m)$.
+\end{theorem}
+
+\begin{proof}[Prueba, cota inferior]
+Por el Teorema~\ref{th:A}, $KC_K\ge2\pi T_{Kw_K}$. Fijemos $\eta\in(0,1)$. Se cumple $Kw_K\ge(1-\eta)w$ donde $|\gth|\le\eta K$, es decir, fuera de los discos de radio $r_0=C/(\eta K)$ alrededor de los ceros. En un camino casi óptimo para $Kw_K$, sustituimos el tramo entre la primera entrada y la última salida de cada disco por radios o cuerdas, cuyo coste con peso $w$ es $O(r_0^2)$ porque $w=O(r)$ allí. Así $T_w\le(1-\eta)^{-1}T_{Kw_K}+O(r_0^2)$. Se hace $K\to\infty$ y después $\eta\to0$.
+\end{proof}
+
+\begin{proof}[Prueba, cota superior]
+\emph{1. Arcos.} Dado $\eta>0$ hay arcos $C^2$, disjuntos y encajados, que unen cada cero con otro de signo opuesto o con el borde, al que cortan transversalmente, con coste total a lo sumo $T_w+\eta$. Se parte de poligonales casi óptimas en posición general, se deshace cada cruce con la reconexión orientada, que altera el coste tan poco como se quiera, se descartan los ciclos y los arcos de borde a borde, y se redondean las esquinas.
+
+\emph{2. Rama de la fase \cite{bmpc}.} Sea $\Gamma$ la unión de los arcos. Todo lazo en $D\setminus\Gamma$ rodea grado total cero. Luego $\theta$ tiene una rama $C^1$ en $D\setminus\Gamma$, con salto $\pm2\pi$ a través de cada arco y oscilación finita $M$. Extendemos $m$, $\rho$ y los arcos a un disco algo mayor para no tratar el borde aparte.
+
+\emph{3. Conjunto bueno.} Fijemos $\epsilon\in(0,1)$, $h=(1+\epsilon)\pi/K$, $r_K=K^{-2/3}$ y
+\[S_K=\{x:\dist(x,\Gamma)\ge h,\ \dist(x,\{z_i\})\ge r_K\}.\]
+Para $K$ grande, $\theta$ es $K$-Lipschitz en $S_K$ para la distancia euclídea. Sean $x,y\in S_K$. Si $|x-y|\ge M/K$ es inmediato. Si no, el segmento queda a distancia al menos $r_K/2$ de los ceros, donde $|\gth|\le C'K^{2/3}$, y solo puede tocar un arco, que separa el entorno en dos lados.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Si $x$ e $y$ están en el mismo lado, el salto neto es cero y $|\theta(x)-\theta(y)|\le C'K^{2/3}|x-y|\le K|x-y|$.
+\item Si están en lados opuestos, el segmento corta a $\Gamma$ y $|x-y|\ge2h=2\pi(1+\epsilon)/K$. Además $|\theta(x)-\theta(y)|\le2\pi+O(K^{-1/3})\le2\pi(1+\epsilon)\le K|x-y|$.
+\end{itemize}
+
+\emph{4. Extensión.} La fórmula de McShane \cite{mcshane}, $u(x)=\min_{y\in S_K}\{\theta(y)+K|x-y|\}$, da una función $K$-Lipschitz en todo el disco que coincide con $\theta$ en $S_K$.
+
+\emph{5. Pérdida.} En $S_K$ es cero. En los discos de radio $r_K$ es $O(r_K^3)=O(K^{-2})$. En el resto del tubo escribimos $x=\gamma(s)+t\,n(s)$ con $|t|\le h$. Los puntos $t=\pm h$ están en $S_K$ y allí $u$ difiere en $2\pi+o(1)$. Sea $e(t)=u-\theta^-(\gamma(s))$, con $\theta^-$ el valor en el lado $t<0$. La cota de Lipschitz desde ambos extremos obliga a $|e(t)-(\pi+Kt)|\le\epsilon\pi+o(1)$. Por tanto
+\[\int_{-h}^h(1-\cos e)\,dt\le\frac1K\bigl[2\pi(1+\epsilon)+2\pi^2\epsilon(1+\epsilon)+o(1)\bigr].\]
+El jacobiano y la variación de $w$ en el tubo aportan un factor $1+O(h)$ y un término $O(h^2)$. Luego $\limsup KC_K\le[2\pi(1+\epsilon)+2\pi^2\epsilon(1+\epsilon)](T_w+\eta)$, y se hacen tender $\epsilon$ y $\eta$ a cero.
+\end{proof}
+
+Son límites de valores mínimos; no afirmamos convergencia gamma. No tratamos ceros múltiples ni dominios con agujeros. En un anillo, un campo sin ceros puede dar la vuelta sin coste alguno.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.5\linewidth]{fig2_teoremas.pdf}
+\caption{Ocho campos con uno a cinco defectos por cada $K$. Línea: mediana. Banda: mínimo y máximo.}\label{fig:teoremas}
+\end{figure}
+
+La figura~\ref{fig:teoremas} compara los dos teoremas con la mejor política encontrada. El hueco relativo mediano entre la cota inferior y esa política baja del 23\,\% con $K=8$ al 1,6\,\% con $K=64$. A pendiente moderada, $2\pi T_w/K$ sobrestima el coste y conviene usar $w_K$.
+
+\section{Cálculo}\label{sec:calculo}
+
+Al tratar $u$ como una función real, el problema discreto tiene interacciones convexas y se resuelve globalmente con un corte mínimo \cite{ishikawa}. Para la adquisición acoplada usamos una \emph{biblioteca} de políticas admisibles $u_1,\dots,u_N$. Sobre ella, $\max_l\int\rho\Real(me^{-iu_l})$ es un máximo de funciones lineales de la media. El valor de información se calcula entonces como en el gradiente de conocimiento con creencias correladas \cite{frazier}. El resultado es una cota inferior del valor acoplado exacto. Los cortes del transporte generan buenas políticas para la biblioteca.
+
+\section{Experimentos}\label{sec:exp}
+
+Hay tres familias de cuatro hipótesis. En cada una fijamos hipótesis, tamaños y reglas de decisión en el historial del repositorio antes de generar los datos. Los pilotos usaron otras semillas. Los intervalos son bootstrap por campo al 98,75\,\%, con corrección de Bonferroni dentro de cada familia. La tabla~\ref{tab:hip} reúne los doce contrastes.
+
+\begin{table}[t]\centering\small
+\caption{Los doce contrastes fijados de antemano. \emph{Acoplada} es la biblioteca de políticas. Un punto es un 1\,\% de la señal máxima posible.}\label{tab:hip}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.6cm}rlll@{}}
+\toprule
+ & Contraste & $n$ & Estimación & Intervalo & Confirmada\\\midrule
+\multicolumn{6}{@{}l}{\emph{Campos sintéticos}}\\
+H1 & Transporte con $w_K$ no añade más del 2\,\% de riesgo a la acoplada & 42 & $+0{,}44$\,\% & $[+0{,}08,\,+0{,}98]$ & sí\\
+H2 & Informarse sobre el campo da más riesgo que la acoplada & 42 & $+3{,}4$\,\% & $[+1{,}5,\,+5{,}7]$ & sí\\
+H3 & Con fase desconocida, la puntual logra más del 95\,\% del mejor valor de una lectura & 32 & 99,2\,\% & $[97{,}4,\,100{,}0]$ & sí\\
+H4 & La acoplada supera a la puntual tras cinco lecturas & 64 & $+0{,}005$ & $[-0{,}007,\,+0{,}018]$ & \textbf{no}\\\midrule
+\multicolumn{6}{@{}l}{\emph{Espejo deformable: elegir lecturas}}\\
+H5 & Fase desconocida: acoplada y puntual difieren menos del 2\,\% & 60 & $+0{,}4$\,\% & $[-1{,}0,\,+1{,}7]$ & sí\\
+H6 & Fase a $10^\circ$, una lectura: la acoplada supera a la puntual & 42 & $+0{,}21$ puntos & $[+0{,}06,\,+0{,}40]$ & sí\\
+H7 & Óptica calibrada, hasta 16 lecturas: la acoplada supera a la puntual & 140 & $+0{,}03$ puntos & $[-0{,}18,\,+0{,}23]$ & \textbf{no}\\
+H8 & En el mismo caso, la acoplada supera a un barrido uniforme & 140 & $+0{,}49$ puntos & $[+0{,}20,\,+0{,}80]$ & sí\\\midrule
+\multicolumn{6}{@{}l}{\emph{Espejo deformable: decidir la superficie con turbulencia}}\\
+H9 & Cortes de transporte con $w_K$ superan a la familia LSPV & 60 & $+3{,}30$ puntos & $[+2{,}87,\,+3{,}74]$ & sí\\
+H10 & Con ascenso final, partir de los cortes supera a partir de mínimos cuadrados ponderados & 60 & $+0{,}85$ puntos & $[+0{,}64,\,+1{,}05]$ & sí\\
+H11 & El peso $w_K$ supera al de irradiancia & 60 & $+0{,}24$ puntos & $[+0{,}16,\,+0{,}31]$ & sí\\
+H12 & La recta del piloto predice la pérdida: $R^2>0{,}8$ & 60 & 0,944 y 0,947 & mín.\ $[0{,}923,\,0{,}957]$ & sí\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Campos sintéticos}\label{sec:e1}
+
+\paragraph{Fase conocida (H1 y H2).} Generamos campos con varios defectos cuya fase se conoce y cuya amplitud es una de ocho hipótesis. Con una lectura, la acoplada logra el 99,8\,\% del valor alcanzable, el transporte con $w_K$ el 95,5\,\%, la información sobre el campo el 79,4\,\% y la máxima varianza el 70,7\,\%. La puntual es nula en todas partes y, con desempate al azar, logra el 45,9\,\%.
+
+\paragraph{Fase desconocida (H3 y H4).} Con un proceso gaussiano genérico, la adquisición puntual ya es casi óptima. Aprender dónde está el óptimo de cada punto domina sobre aprender dónde cortar. No confirmamos ninguna ventaja con cinco lecturas.
+
+\paragraph{Cuánta incertidumbre apaga el efecto (exploratorio).} Con $K=16$, el valor que logra la puntual pasa del 47\,\% con fase exacta al 92\,\% con $5^\circ$ de incertidumbre y al 98\,\% con $10^\circ$ (figura~\ref{fig:regimen}). El umbral depende de $K$: con $K=4$ solo llega al 82\,\% a $10^\circ$.
+
+\paragraph{Memoria.} Con el mismo límite de giro por unidad de recorrido, la pérdida relativa es 0,0273 sin memoria y 0,0004 con memoria de la rama. En un modelo sencillo de contacto con una pieza, el primer armónico explica entre el 33 y el 67\,\% de la varianza de la recompensa, por debajo del 90\,\% exigido. Por estas dos razones retiramos la interpretación robótica con la que empezó el trabajo.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.5\linewidth]{fig3_regimen.pdf}
+\caption{Valor de una lectura según la incertidumbre de la fase. $K=16$, media de 14 campos. Análisis exploratorio.}\label{fig:regimen}
+\end{figure}
+
+\subsection{Un espejo deformable: elegir lecturas}
+
+Un espejo de lámina continua corrige la fase de un haz coherente. Es la aplicación más favorable que hemos encontrado. La fase es la altura de una superficie, así que no hay memoria posible. La interferencia da exactamente el primer armónico. Los defectos aparecen solos con centelleo.
+
+Aun así, el efecto no tiene relevancia práctica. Con una sola lectura se confirma (H6), pero vale dos milésimas de la señal. Con lecturas sucesivas no se distingue de cero (H7), y el extremo superior del intervalo, 0,23 puntos, queda lejos del punto que habíamos exigido. Con fase desconocida las dos adquisiciones son equivalentes (H5), aunque el coste topológico llegue al 12\,\% de la señal. La ventaja sobre el barrido (H8) no viene del acoplamiento: la adquisición puntual también lo supera, en 0,46 puntos.
+
+\subsection{Un espejo deformable: decidir la superficie}
+
+\paragraph{Simulación.} Propagamos una onda plana por turbulencia de Kolmogorov con $D/r_0=8$ y varianza de log-amplitud de Rytov 0,3, 0,6 y 1,0. Una cámara mide el campo complejo, sin ruido o con relación señal-ruido 4. El espejo tiene actuadores de influencia gaussiana con paso $0{,}90\,r_0$ o $0{,}45\,r_0$. El rendimiento es $|\int Fe^{-iu}|^2/(\int|F|)^2$.
+
+\paragraph{Rivales.} LSPV suma a la solución de mínimos cuadrados el valor principal del resto, prueba varios desplazamientos y elige el corte más corto \cite{venema,steinbock}. No pudimos acceder al texto completo de \cite{steinbock}, de modo que comparamos con una \emph{envolvente}: de 32 desplazamientos, el de mejor rendimiento medido. Esta envolvente rinde, sobre el campo medido, al menos tanto como cualquier regla que elija entre ellos. Los cortes de transporte se calculan con flujo de coste mínimo \cite{costantini}. El \emph{ascenso} son 20 iteraciones que aumentan el rendimiento medido desde un punto de partida.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig4_turbulencia.pdf}
+\caption{Sesenta campos por nivel de turbulencia. \textbf{a.} Diferencia con la envolvente LSPV e intervalo al 98,75\,\%. \textbf{b.} Pérdida de amplitud, $1-\sqrt{\text{rendimiento}}$, de la mejor superficie encontrada. Las rectas se fijaron con el piloto.}\label{fig:turbulencia}
+\end{figure}
+
+\paragraph{Qué se gana y por qué.} Los cortes de transporte superan a la envolvente en 3,30 puntos (H9). La ventaja es de 0,21 puntos con Rytov 0,3 y de 5,45 con Rytov 1,0 (figura~\ref{fig:turbulencia}a). \textbf{La mayor parte no es mérito de este trabajo}: 3,06 puntos los da el flujo de coste mínimo con el peso de irradiancia ya conocido, y solo 0,24 el peso del Teorema~\ref{th:A} (H11), por debajo del medio punto que habíamos fijado como relevante.
+
+\paragraph{Un rival sin topología.} El ascenso desde mínimos cuadrados ponderados no detecta ningún defecto e iguala a los cortes de transporte: la diferencia es $-0{,}06$ puntos $[-0{,}26,\,+0{,}12]$ (secundaria). Ya se había propuesto controlar el espejo sin detectar los defectos \cite{roggemann}. La topología sigue sirviendo como punto de partida del mismo ascenso, con 0,85 puntos más (H10).
+
+\paragraph{Una ley de pérdida.} La pérdida de amplitud crece en línea recta con el coste de transporte $T$, calculado con peso $|F|$ y dividido por $\int|F|$. La recta ajustada en el piloto predice campos nuevos con $R^2$ de 0,944 y 0,947 (H12, figura~\ref{fig:turbulencia}b). Si se toma $K=2\pi/\text{paso}$, el Teorema~\ref{th:B} sugiere una pendiente igual al paso, 0,225 y 0,113; el piloto dio 0,233 y 0,135. Es una analogía, porque este espejo no tiene un límite de Lipschitz exacto. La recta no es universal: con $D/r_0=12$ su $R^2$ baja a 0,71 y 0,83 y subestima la pérdida, sobre todo porque la ordenada depende del cociente entre el paso y $r_0$.
+
+\section{Qué no se afirma}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Ninguna mejora práctica al elegir lecturas en óptica, ni con fase desconocida en general.
+\item Ninguna adquisición ni algoritmo de cortes nuevos.
+\item Ninguna ventaja general de cálculo. El transporte tardó el doble que la biblioteca con fase conocida y un tercio con fase desconocida.
+\item Ninguna mejora en robots ni validación en equipos físicos. Todos los datos son simulados.
+\end{itemize}
+
+\section{Limitaciones}
+
+Los campos de H1 y H2 tienen fase exacta, que es el caso favorable. La referencia de esos experimentos es una biblioteca grande, no un óptimo certificado. En los espejos, el modelo estadístico coincide con el que genera los datos (H5 a H8), y la corrección es de un solo fotograma, con un sensor ideal de campo, sin bucle cerrado ni retardo (H9 a H12). Un sensor Shack--Hartmann ve mal los defectos y podría cambiar el orden de los métodos. De varios antecedentes de óptica \cite{friedvaughn,steinbock,venema,roggemann} solo hemos leído el resumen.
+
+\section{Conclusión}
+
+Conocer el óptimo de cada punto no basta para saber qué política entregar. Cuando las decisiones vecinas están ligadas y hay defectos, queda por aprender dónde cortar, y las adquisiciones que suman ganancias por posición no lo ven. El coste de ese corte es un transporte óptimo, con cota válida para toda pendiente. El efecto exige fase casi conocida y una política sin memoria. En la aplicación más favorable que encontramos, la teoría sirve para predecir cuánto se pierde, no para elegir mejor las medidas.
+
+\paragraph{Datos y código.} \url{https://github.com/untiojovial/BO_VORTEX}, con los tres protocolos, los pilotos descartados y las semillas.
+
+\paragraph{Uso de inteligencia artificial.} El código, las pruebas de los teoremas, los experimentos y este texto se elaboraron con asistencia de un modelo de lenguaje (Claude Code). La responsabilidad del contenido es del autor.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{bellettini} G. Bellettini, R. Marziani y R. Scala. On jump minimizing liftings for $\mathbb S^1$-valued maps and connections with Ambrosio--Tortorelli-type $\Gamma$-limits. \arx{2505.08731}, 2025.
+\bibitem{bmp} H. Brezis, P. Mironescu y A. C. Ponce. $W^{1,1}$-maps with values into $S^1$. \emph{Contemporary Mathematics} 368, 2005.
+\bibitem{bmpc} H. Brezis, P. Mironescu y A. C. Ponce. Complements to the paper ``$W^{1,1}$-maps with values into $S^1$''. Notas, 2004. \href{https://hal.science/hal-00747667}{hal-00747667}.
+\bibitem{buckland} J. R. Buckland, J. M. Huntley y S. R. E. Turner. Unwrapping noisy phase maps by use of a minimum-cost-matching algorithm. \emph{Applied Optics} 34, 5100--5108, 1995. \doi{10.1364/ao.34.005100}.
+\bibitem{canevari} G. Canevari, A. Majumdar, B. Stroffolini y Y. Wang. Two-dimensional ferronematics, canonical harmonic maps and minimal connections. \arx{2208.01586}, 2022.
+\bibitem{costantini} M. Costantini. A novel phase unwrapping method based on network programming. \emph{IEEE Trans. Geoscience and Remote Sensing} 36, 813--821, 1998. \doi{10.1109/36.673674}.
+\bibitem{frazier} P. I. Frazier, W. B. Powell y S. Dayanik. The knowledge-gradient policy for correlated normal beliefs. \emph{INFORMS Journal on Computing} 21, 599--613, 2009. \doi{10.1287/ijoc.1080.0314}.
+\bibitem{friedvaughn} D. L. Fried y J. L. Vaughn. Branch cuts in the phase function. \emph{Applied Optics} 31, 2865--2882, 1992. \doi{10.1364/ao.31.002865}.
+\bibitem{goldman} M. Goldman, B. Merlet y V. Millot. A Ginzburg--Landau model with topologically induced free discontinuities. \arx{1711.08668}, 2017.
+\bibitem{higbee} S. D. Higbee. Experimental design for policy choice. \arx{2609.10971}, 2026.
+\bibitem{ishikawa} H. Ishikawa. Exact optimization for Markov random fields with convex priors. \emph{IEEE Trans. Pattern Analysis and Machine Intelligence} 25, 1333--1336, 2003. \doi{10.1109/tpami.2003.1233908}.
+\bibitem{kato} M. Kato, K. Okumura, T. Ishihara y T. Kitagawa. Adaptive experimental design for policy learning. \arx{2401.03756}, 2024.
+\bibitem{mcshane} E. J. McShane. Extension of range of functions. \emph{Bulletin of the American Mathematical Society} 40, 837--842, 1934. \doi{10.1090/s0002-9904-1934-05978-0}.
+\bibitem{pearce} M. Pearce, J. Klaise y M. Groves. Practical Bayesian optimization of objectives with conditioning variables. \arx{2002.09996}, 2020.
+\bibitem{roggemann} M. C. Roggemann y A. C. Koivunen. Wave-front sensing and deformable-mirror control in strong scintillation. \emph{J. Optical Society of America A} 17, 911--919, 2000. \doi{10.1364/josaa.17.000911}.
+\bibitem{steinbock} M. J. Steinbock, M. W. Hyde IV y J. D. Schmidt. LSPV+7, a branch-point-tolerant reconstructor for strong turbulence adaptive optics. \emph{Applied Optics} 53, 3821--3831, 2014. \doi{10.1364/ao.53.003821}.
+\bibitem{toscano} S. Toscano-Palmerin y P. I. Frazier. Bayesian optimization with expensive integrands. \emph{SIAM Journal on Optimization} 32, 417--444, 2022. \doi{10.1137/19m1303125}.
+\bibitem{venema} T. M. Venema y J. D. Schmidt. Optical phase unwrapping in the presence of branch points. \emph{Optics Express} 16, 6985--6998, 2008. \doi{10.1364/oe.16.006985}.
+\end{thebibliography}
+\end{document}

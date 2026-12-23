@@ -8,17 +8,19 @@ Diseño bayesiano de experimentos para políticas de orientación Lipschitz cuan
 2. [Pruebas y auditoría de fórmulas](docs/02_pruebas.md)
 3. [Pilotos y resultados negativos](docs/03_piloto.md)
 4. [Protocolo de confirmación](docs/04_protocolo_confirmacion.md), congelado antes de ejecutar las semillas nuevas
-5. [Manuscrito breve](docs/05_manuscrito.md), solo con lo que sobrevive
+5. **[Manuscrito completo en PDF](paper/manuscrito.pdf)** ([fuente](paper/manuscrito.tex)), solo con lo que sobrevive; [resumen de una página](docs/05_manuscrito.md)
 6. [Análisis exploratorios E4](docs/06_exploratorio_e4.md), posteriores a la confirmación
 7. [Segundo protocolo](docs/07_protocolo_optica.md), congelado antes de sus semillas
 8. [Espejo deformable continuo, E5](docs/08_optica_e5.md): la aplicación más favorable y su resultado
+9. [Tercer protocolo](docs/09_protocolo_superficie.md), congelado antes de sus semillas
+10. [Decisión de la superficie con turbulencia, E6](docs/10_superficie_e6.md)
 
 ## Instalar y probar
 
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.lock
-OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q -n 4      # unos 10 s
+OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q -n 4      # unos 20 s
 ```
 
 ## Reproducir
@@ -44,6 +46,12 @@ Desde `experiments/`, con `OMP_NUM_THREADS=1` y cuatro núcleos:
 | `python e5.py C 7101 140 e5c_confirmacion conf` | Óptica calibrada con deriva | 20 min |
 | `python e5.py D 81 24 e5d_despliegue` | Cómo decidir la superficie | 20 s |
 | `python confirmacion_optica.py` | Contrastes del segundo protocolo | 5 s |
+| `python e6.py 9101 60 e6_confirmacion` | Turbulencia, decisión de la superficie | 3 min |
+| `python e6.py 9201 24 e6_sens_Dr0_12 512 4.8 6,3 12` | Sensibilidad a D/r0 | 40 s |
+| `python e6.py 9301 12 e6_sens_malla1024 1024 4.8 12,6` | Sensibilidad a la malla | 1 min |
+| `python confirmacion_superficie.py` | Contrastes del tercer protocolo | 5 s |
+| `python figuras.py` | Figuras del manuscrito | 5 s |
+| `latexmk -pdf manuscrito.tex`, desde `paper/` | Manuscrito (necesita TeX Live con español) | 10 s |
 
 Cada JSON de `results/` guarda configuración, semilla base, commit, versiones y tiempos.
 
@@ -60,4 +68,6 @@ Cada JSON de `results/` guarda configuración, semilla base, commit, versiones y
 | `policy` | Corte mínimo global, cortes con McShane y refinado P1 |
 | `posterior` | Mezcla finita y GP vectorial |
 | `acquisition` | KG puntual, KG con biblioteca de políticas y proxy de transporte |
+| `turbulence` | Pantallas de Kolmogorov y propagación por espectro angular |
+| `reconstruct` | LSPV, cortes por flujo, ajuste al espejo y ascenso |
 | `evaluation` | Evaluador polar propio, ajeno al solver |

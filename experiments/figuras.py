@@ -68,7 +68,7 @@ def fig2():
         ax.plot(Ks, np.median(v, 1), color=col, marker=mk, ms=5.5, mec="white", mew=1, label=t)
     ax.axhline(1, color=INK2, lw=1.1, ls=(0, (6, 4)))
     ax.text(8, 1.012, "límite del Teorema B: 1", color=INK2, fontsize=7.5, va="bottom")
-    ax.set(xscale="log", xticks=Ks, xticklabels=Ks, ylim=(0.4, 1.08), xlabel="pendiente máxima $K$", ylabel=r"$K\,C_K\,/\,2\pi T$")
+    ax.set(xscale="log", xticks=Ks, xticklabels=Ks, ylim=(0.3, 1.08), xlabel="pendiente máxima $K$", ylabel=r"$K\,C_K\,/\,2\pi T$")
     ax.minorticks_off()
     ax.yaxis.set_major_formatter(es)
     ax.legend(loc="lower right")
@@ -106,7 +106,7 @@ def fig4():
             lo, hi = ci(d)
             x = i + (j - 1) * 0.2
             a.plot([x, x], [lo, hi], color=col, lw=1.6, solid_capstyle="round")
-            a.plot(x, np.mean(d), mk, color=col, ms=6, mec="white", mew=1, label=t if i == 0 else None)
+            a.plot(x, np.mean(d), mk, color=col, ms=5, mew=0, label=t if i == 0 else None)
     a.axhline(0, color=INK2, lw=1.1, ls=(0, (6, 4)))
     a.text(2.45, -0.12, "mejor corte LSPV: 0", ha="right", va="top", color=INK2, fontsize=7.5)
     a.set(xticks=range(3), xticklabels=["0,3", "0,6", "1,0"], xlim=(-0.45, 2.5), ylim=(-1, 8.6), xlabel="intensidad de la turbulencia (Rytov)", ylabel="puntos de rendimiento ganados")

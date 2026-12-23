@@ -13,6 +13,7 @@ Búsqueda dirigida, 22 de diciembre de 2026. No es exhaustiva: «no encontrado»
 | Límite `K C_K → 2πT` con cota dura de pendiente y coste `1−cos` | No encontrado. La cota inferior sale de la línea anterior; la superior tiene una prueba corta con técnicas estándar. |
 | Cota `C_K ≥ 2πT_{w_K}` para todo K | No encontrada, pero es una versión con peso de una desigualdad conocida. Es el resultado más útil en la práctica. |
 | Valor de información positivo con óptimo puntual conocido en todo el dominio, por obstrucción topológica | No encontrado en esta forma. Es la idea más defendible del artículo. |
+| Cortes por flujo de coste mínimo para un espejo deformable (E6) | Algoritmo **conocido**. Lo añadido es el peso `w_K`, que vale 0,24 puntos, y la ley de pérdida lineal en `T`, no encontrada. |
 | Ventaja de cálculo del proxy de transporte | No es cuestión de prioridad; los experimentos no la apoyan. |
 
 **Recomendación.** Presentar un resultado estadístico breve con dos teoremas auxiliares, no una teoría nueva de conexiones mínimas. El título no debe sugerir la primera unión de topología y optimización bayesiana.
@@ -40,6 +41,12 @@ La búsqueda se amplió al elegir la aplicación de [E5](08_optica_e5.md). **Fal
 **Fried y Vaughn, *Branch cuts in the phase function* ([Applied Optics 31, 2865, 1992](https://data.zhenzhi.com/details/1/985588386)).** Solo se ha leído el resumen. Los ceros de intensidad obligan a cortes de 2π; los cortes se pueden colocar por líneas de mínima intensidad para reducir el error, inevitable, de un espejo deformable. **Es la idea estática de «cortes por donde la recompensa es pequeña», con 34 años de antelación.** Hay que atribuírsela. Un trabajo posterior, [Pellizzari, tesis AFIT, 2010](https://apps.dtic.mil/sti/pdfs/ADA504578.pdf), elige los cortes minimizando la irradiancia adyacente (leído solo a través del extracto del buscador).
 
 *Qué queda.* No se ha visto en esos resúmenes la constante exacta `2πT/K` con límite de pendiente, la cota a K finito ni la elección de lecturas.
+
+**Venema y Schmidt, *Optical phase unwrapping in the presence of branch points* ([Optics Express 16, 6985, 2008](https://doi.org/10.1364/oe.16.006985)); Steinbock, Hyde y Schmidt, LSPV+7 ([Applied Optics 53, 3821, 2014](https://doi.org/10.1364/ao.53.003821)).** Solo se han leído los resúmenes. Suman a los mínimos cuadrados el valor principal del resto, prueban varios desplazamientos y eligen el de menor longitud de corte. El segundo está pensado para espejos de lámina continua. Son los rivales de [E6](10_superficie_e6.md).
+
+**Roggemann y Koivunen ([JOSA A 17, 911, 2000](https://doi.org/10.1364/josaa.17.000911)).** Solo el resumen. Calculan las órdenes del espejo a partir de las intensidades **sin detectar puntos de ramificación**. Es el precedente de la observación de E6 de que un ascenso directo hace casi innecesaria la topología.
+
+**Costantini, desenvolvimiento por flujo en redes ([IEEE TGRS 36, 813, 1998](https://doi.org/10.1109/36.673674)); Buckland, Huntley y Turner, emparejamiento de coste mínimo ([Applied Optics 34, 5100, 1995](https://doi.org/10.1364/ao.34.005100)).** El algoritmo de cortes de E6 es el de Costantini con otro peso. No se ha encontrado su uso con peso de irradiancia para un espejo deformable, pero la búsqueda fue corta y no se reclama.
 
 **Wu y colaboradores, sub-THz ([2612.11399](https://arxiv.org/abs/2612.11399)).** Optimización bayesiana de 15 coeficientes de un perfil de fase a partir de la potencia recibida. Es corrección de fase con BO, pero modela la potencia como caja negra. No trata singularidades ni límite de pendiente.
 
