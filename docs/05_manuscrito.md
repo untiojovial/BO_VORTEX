@@ -6,7 +6,7 @@
 
 ## Resumen
 
-Una política de orientación debe ser una función Lipschitz de la posición. Si la orientación ideal da una vuelta alrededor de un punto, ninguna política continua la sigue en todas partes. Mostramos que una consulta puede tener valor aunque se conozca con certeza el óptimo de cada posición: informa de dónde cuesta menos apartarse de él. El gradiente de conocimiento integrado por posiciones asigna a esa consulta valor cero. Damos una cota inferior del coste de continuidad válida para toda pendiente máxima K, expresada como un transporte óptimo entre defectos, y probamos que es exacta en primer orden cuando K crece. En problemas sintéticos con fase conocida, maximizar la información sobre el campo deja un 3,4 % más de riesgo que tener en cuenta la política. En un proceso gaussiano genérico el efecto es despreciable. El coste es propio de las políticas sin memoria: un controlador que recuerda su orientación lo elimina casi por completo.
+Una política de orientación debe ser una función Lipschitz de la posición. Si la orientación ideal da una vuelta alrededor de un punto, ninguna política continua la sigue en todas partes. Mostramos que una consulta puede tener valor aunque se conozca con certeza el óptimo de cada posición: informa de dónde cuesta menos apartarse de él. El gradiente de conocimiento integrado por posiciones asigna a esa consulta valor cero. Damos una cota inferior del coste de continuidad válida para toda pendiente máxima K, expresada como un transporte óptimo entre defectos, y probamos que es exacta en primer orden cuando K crece. En problemas sintéticos con fase conocida, maximizar la información sobre el campo deja un 3,4 % más de riesgo que tener en cuenta la política. El efecto exige conocer la fase casi con exactitud: en un análisis exploratorio, con 5° de incertidumbre ya es pequeño y desde 10° no se distingue de cero. En un proceso gaussiano genérico es despreciable. El coste es propio de las políticas sin memoria: un controlador que recuerda su orientación lo elimina casi por completo.
 
 ## 1. Planteamiento
 
@@ -56,18 +56,28 @@ Hipótesis, tamaños y reglas se fijaron antes de usar las semillas ([protocolo]
 - **Primer armónico (E3).** En una recompensa de holgura geométrica, el R² reservado mediano va de 0,33 a 0,67, por debajo del umbral 0,9.
 - **Memoria (E3).** Con el mismo límite de giro por unidad de recorrido, la pérdida relativa es 0,0273 sin memoria, 0,0110 con dos ramas e histéresis y 0,0004 con memoria.
 
+### Análisis exploratorios posteriores
+
+No son contrastes. Detalle en [06_exploratorio_e4.md](06_exploratorio_e4.md).
+
+- **Régimen.** Al añadir incertidumbre a la fase de las hipótesis, el KG puntual pasa de lograr el 47 % del valor alcanzable (0°) al 92 % (5°), al 98 % (10°) y al 99 % (19° o más). La biblioteca queda siempre por encima del 98 %.
+- **Pares próximos.** La precisión del transporte depende casi solo de `Kd`. El Teorema A queda a menos del 6 % desde `Kd ≈ 13`; `2πT/K` dobla el coste real cuando `Kd ≲ 2`.
+- **Suavizado.** Alisar la fase cuesta entre 5 y 32 veces más que cortar. Alisar y luego refinar casi iguala a los cortes (mediana 1,01), así que el transporte no es imprescindible para calcular la política.
+- **Referencia mejor.** Al reforzar la referencia de E1 con otros arranques, H1 y H2 se mantienen (+0,45 % y +3,62 %).
+- **Entropía de los óptimos locales.** Logra el 79 % del mejor valor de un paso en el GP, frente al 99 % del KG puntual.
+
 ## 6. Qué no se afirma
 
 - Ninguna mejora en robots. La interpretación aplicada queda **retirada** según el criterio fijado. Podría recuperarse donde una función fija de la posición sea un requisito real, por ejemplo una tabla precalculada y certificada.
-- Ninguna ventaja general del método con cinco consultas ni con fase desconocida.
+- Ninguna ventaja general del método con cinco consultas ni con fase desconocida, aunque solo lo sea en unos 10°.
 - Ninguna ventaja de cálculo del transporte sobre el optimizador acoplado.
 - Ninguna adquisición nueva. Lo específico es la clase de políticas y su coste topológico.
 - Ninguna convergencia gamma ni resultado para dominios con agujeros o ceros múltiples.
 
 ## 7. Limitaciones
 
-Los campos de E1 son sintéticos y tienen fase conocida, que es el caso favorable. La referencia es una biblioteca grande, no un óptimo certificado; el hueco mediano frente a la cota inferior es del 5,5 % en la media previa. La biblioteca y la referencia comparten arquitectura. Las distancias numéricas tienen un error de un 0,5 %. En E2-B con segundo armónico, el oráculo solo optimiza el primero.
+Los campos de E1 son sintéticos y tienen fase exacta, que es el caso favorable y, según E4, casi el único. La referencia es una biblioteca grande, no un óptimo certificado; el hueco mediano frente a la cota inferior es del 5,5 % en la media previa. La biblioteca y la referencia comparten arquitectura. Las distancias numéricas tienen un error de un 0,5 %. En E2-B con segundo armónico, el oráculo solo optimiza el primero.
 
 ## Conclusión editorial
 
-El resultado sostiene un artículo breve sobre un punto ciego de las adquisiciones por contexto, con dos teoremas auxiliares y un experimento controlado. No sostiene el artículo aplicado ni el computacional. Para una versión más ambiciosa hace falta una aplicación donde el contrato sin memoria sea obligatorio y la fase se conozca mucho mejor que la amplitud.
+El resultado sostiene un artículo breve sobre un punto ciego de las adquisiciones por contexto, con dos teoremas auxiliares, un experimento controlado y una delimitación clara de cuándo deja de importar. No sostiene el artículo aplicado ni el computacional. Para una versión más ambiciosa hace falta una aplicación donde el contrato sin memoria sea obligatorio y la fase se conozca mucho mejor que la amplitud.

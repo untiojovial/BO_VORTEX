@@ -9,6 +9,7 @@ Diseño bayesiano de experimentos para políticas de orientación Lipschitz cuan
 3. [Pilotos y resultados negativos](docs/03_piloto.md)
 4. [Protocolo de confirmación](docs/04_protocolo_confirmacion.md), congelado antes de ejecutar las semillas nuevas
 5. [Manuscrito breve](docs/05_manuscrito.md), solo con lo que sobrevive
+6. [Análisis exploratorios E4](docs/06_exploratorio_e4.md), posteriores a la confirmación
 
 ## Instalar y probar
 
@@ -31,6 +32,10 @@ Desde `experiments/`, con `OMP_NUM_THREADS=1` y cuatro núcleos:
 | `python e2.py B 2001 64 e2b_confirmacion` | GP, cinco pasos, modelo mal especificado | 6 min |
 | `python e3.py 3001 24 e3_confirmacion` | Primer armónico y controladores con memoria | 10 s |
 | `python confirmacion.py` | Contrastes fijados en el protocolo | 5 s |
+| `python e4.py R 5001 14` | Régimen según la incertidumbre de fase | 3 min |
+| `python e4.py D 0 1` y `python e4.py S 4001 28` | Pares próximos; comparador de suavizado | 15 s |
+| `python e4.py I 2001 32` | Entropía de los óptimos locales | 3 min |
+| `python e4.py E 1001 42` | E1 con una referencia mejor | 8 min |
 
 Cada JSON de `results/` guarda configuración, semilla base, commit, versiones y tiempos.
 

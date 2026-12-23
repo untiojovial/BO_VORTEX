@@ -116,6 +116,6 @@ Este hecho debilita la tesis de que el optimizador acoplado sea caro.
 ## 6. Contraejemplos y límites
 
 1. **Sin defectos también hay coste.** Si `sup|∇θ| > K`, puede ocurrir `C_K > 0` con `T = 0`. El proxy de transporte es ciego a ese término.
-2. **Pares próximos.** Si dos cargas opuestas se acercan a distancia `d`, `T = O(d²)` y el proxy varía de forma continua, pero la aproximación asintótica exige `Kd ≫ 1`.
+2. **Pares próximos.** Si dos cargas opuestas se acercan a distancia `d`, `T = O(d²)` y el proxy varía de forma continua, pero la aproximación asintótica exige `Kd ≫ 1`. Medido en E4: `2πT/K` dobla el coste si `Kd ≲ 2` y lo sobrestima un 20 % con `Kd ≈ 26`.
 3. **Memoria.** Un controlador que recuerda la rama sigue `θ` a lo largo de cualquier trayectoria que evite los ceros. El coste topológico es una propiedad del contrato sin memoria, no de la tarea.
 4. **El proxy no es una adquisición válida por sí solo.** `P − 2πT/K` no es convexa en `m`; puede dar valores negativos si cambia la fase.

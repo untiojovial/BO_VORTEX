@@ -78,6 +78,7 @@ La memoria elimina el 99 % del coste. El problema existe solo si se exige una fu
 
 ## Sin hacer
 
-- Comparador de fase estimada y suavizado posterior, y adquisición por entropía de óptimos locales en E2.
-- Familia específica de pares muy próximos. E1 admite separaciones desde 0,2.
+El comparador de suavizado, la entropía de óptimos locales en un paso y los pares próximos se hicieron después: ver [E4](06_exploratorio_e4.md).
+
+- Entropía de óptimos locales en varios pasos.
 - Certificación aritmética de la cota inferior: las distancias del grafo tienen un error de un 0,5 % por exceso.
