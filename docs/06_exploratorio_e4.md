@@ -14,7 +14,7 @@ Es el análisis que más limita el artículo. Las hipótesis de E1 comparten fas
 | 19° | 0,993 [0,984, 0,999] | 0,879 | 0,996 | +0,003 [0,000, 0,011] |
 | 39° | 0,991 [0,978, 1,000] | 0,920 | 0,989 | −0,002 [−0,019, 0,017] |
 
-- Con 5° de incertidumbre la ventaja cae a una séptima parte. Desde 10° no se distingue de cero.
+- Con 5° de incertidumbre la ventaja cae a una séptima parte. Desde 10° no se distingue de cero **con K = 16**. Con K menor el umbral es más alto: ver [E5](08_optica_e5.md).
 - Una discontinuidad en 0° es esperable: con fase exacta el KG puntual está empatado y cualquier incertidumbre de fase rompe el empate.
 - El punto ciego es por tanto un fenómeno de fase **casi** conocida. H3 no fue un accidente del GP elegido.
 
@@ -35,15 +35,16 @@ El cociente depende casi solo de `Kd`. La cota del Teorema A nunca supera el cos
 
 ## S. Comparador de suavizado
 
-La propuesta pedía un comparador que alisara la fase después de optimizar. Se desenvuelve la fase por mínimos cuadrados, se ajusta la constante y se contrae hasta pendiente K. 28 campos, K = 20.
+La propuesta pedía un comparador que alisara la fase después de optimizar. Se desenvuelve la fase por mínimos cuadrados, se proyecta a pendiente K y se ajusta la constante. 28 campos, K = 20.
 
 | Política | coste respecto a la de cortes, mediana [mín., máx.] |
 |---|---|
-| Suavizado sin peso | 13,1 [8,3, 32,3] |
-| Suavizado con peso `\|m\|²` | 9,3 [4,9, 21,4] |
+| Suavizado sin peso | 12,9 [7,5, 30,7] |
+| Suavizado con peso `\|m\|²` | 7,3 [3,0, 17,0] |
 | Suavizado con peso y ascenso local | 1,01 [0,93, 1,32] |
 
-- Alisar sin más es entre 5 y 32 veces peor que cortar.
+- Alisar sin más es entre 3 y 31 veces peor que cortar.
+- **Corrección del 23 de diciembre.** La primera versión de esta tabla daba 13,1 y 9,3, es decir, entre 5 y 32 veces. Imponía el límite de pendiente encogiendo la superficie entera, lo que perjudicaba sin razón al comparador. Ahora se proyecta a la superficie admisible más próxima (`experiments/e4_suavizado_justo.py`). La conclusión no cambia.
 - **Negativo.** Alisar y después refinar casi iguala a los cortes: peor en más de un 1 % en 13 de 28 campos y mejor en 2. La geometría del transporte da un buen arranque, pero no es imprescindible para calcular la política.
 - En esos dos campos la política de cortes no era la mejor. La referencia de E1 podía mejorarse, y la siguiente sección mide cuánto importa.
 

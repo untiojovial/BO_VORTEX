@@ -33,6 +33,16 @@ Búsqueda dirigida, 22 de diciembre de 2026. No es exhaustiva: «no encontrado»
 
 **Optimización bayesiana en espacios de funciones** (por ejemplo [2610.07417](https://arxiv.org/abs/2610.07417)). La variable de decisión es una función. Conviene citarlo.
 
+## Precedentes en óptica adaptativa
+
+La búsqueda se amplió al elegir la aplicación de [E5](08_optica_e5.md). **Faltaban en la lista de la propuesta.**
+
+**Fried y Vaughn, *Branch cuts in the phase function* ([Applied Optics 31, 2865, 1992](https://data.zhenzhi.com/details/1/985588386)).** Solo se ha leído el resumen. Los ceros de intensidad obligan a cortes de 2π; los cortes se pueden colocar por líneas de mínima intensidad para reducir el error, inevitable, de un espejo deformable. **Es la idea estática de «cortes por donde la recompensa es pequeña», con 34 años de antelación.** Hay que atribuírsela. Un trabajo posterior, [Pellizzari, tesis AFIT, 2010](https://apps.dtic.mil/sti/pdfs/ADA504578.pdf), elige los cortes minimizando la irradiancia adyacente (leído solo a través del extracto del buscador).
+
+*Qué queda.* No se ha visto en esos resúmenes la constante exacta `2πT/K` con límite de pendiente, la cota a K finito ni la elección de lecturas.
+
+**Wu y colaboradores, sub-THz ([2612.11399](https://arxiv.org/abs/2612.11399)).** Optimización bayesiana de 15 coeficientes de un perfil de fase a partir de la potencia recibida. Es corrección de fase con BO, pero modela la potencia como caja negra. No trata singularidades ni límite de pendiente.
+
 ## Precedentes de análisis
 
 **Brezis, Mironescu y Ponce, *W^{1,1}-maps with values into S¹* ([Contemp. Math. 368, 2005](https://sites.math.rutgers.edu/~brezis/PUBlications/184book.pdf)).** Leídos la introducción, los enunciados y la sección 5; el resto, por búsqueda de términos. Contiene más de lo que suponía la propuesta:
@@ -84,5 +94,5 @@ El enlace de la propuesta (`perso.uclouvain.be/augusto.ponce/07.pdf`) corta la c
 ## Qué hacer antes de enviar
 
 1. Revisar citas posteriores de Brezis, Mironescu y Ponce que contengan aproximación Lipschitz cuantitativa. Sus dos textos ya están revisados y no la contienen.
-2. Pedir a un especialista en cálculo de variaciones que lea la prueba del Teorema B.
+2. Lectura de la prueba del Teorema B por un especialista: comunicada como hecha el 23 de diciembre de 2026. Conviene archivar el informe.
 3. Presentar `α_K` como instancia de BQO en un espacio de políticas.

@@ -1,7 +1,7 @@
 # Pruebas y auditoría de fórmulas
 
 Estado de cada afirmación: **P** probada aquí, **V** verificada numéricamente, **X** corregida o descartada.
-Las pruebas las ha escrito el mismo agente que implementó el código. Necesitan lectura humana independiente antes de citarse.
+Las pruebas las ha escrito el mismo agente que implementó el código. El 23 de diciembre de 2026 se comunicó que la lectura humana externa ya está hecha. El informe no está en el repositorio, así que aquí no se recoge ni su autoría ni sus observaciones.
 
 ## 1. Auditoría de las secciones 1–3 y 5
 

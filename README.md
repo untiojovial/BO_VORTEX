@@ -10,6 +10,8 @@ Diseño bayesiano de experimentos para políticas de orientación Lipschitz cuan
 4. [Protocolo de confirmación](docs/04_protocolo_confirmacion.md), congelado antes de ejecutar las semillas nuevas
 5. [Manuscrito breve](docs/05_manuscrito.md), solo con lo que sobrevive
 6. [Análisis exploratorios E4](docs/06_exploratorio_e4.md), posteriores a la confirmación
+7. [Segundo protocolo](docs/07_protocolo_optica.md), congelado antes de sus semillas
+8. [Espejo deformable continuo, E5](docs/08_optica_e5.md): la aplicación más favorable y su resultado
 
 ## Instalar y probar
 
@@ -36,6 +38,12 @@ Desde `experiments/`, con `OMP_NUM_THREADS=1` y cuatro núcleos:
 | `python e4.py D 0 1` y `python e4.py S 4001 28` | Pares próximos; comparador de suavizado | 15 s |
 | `python e4.py I 2001 32` | Entropía de los óptimos locales | 3 min |
 | `python e4.py E 1001 42` | E1 con una referencia mejor | 8 min |
+| `python e4_suavizado_justo.py` | Comparador de suavizado corregido | 10 s |
+| `python e5.py O 5101 60 e5o_confirmacion` | Óptica, fase desconocida | 30 min |
+| `python e5.py T 6101 42 e5t_confirmacion conf` | Una lectura, fase a 10° | 2 min |
+| `python e5.py C 7101 140 e5c_confirmacion conf` | Óptica calibrada con deriva | 20 min |
+| `python e5.py D 81 24 e5d_despliegue` | Cómo decidir la superficie | 20 s |
+| `python confirmacion_optica.py` | Contrastes del segundo protocolo | 5 s |
 
 Cada JSON de `results/` guarda configuración, semilla base, commit, versiones y tiempos.
 
