@@ -59,3 +59,32 @@ def test_persistent_library_stays_feasible_bounded_and_nonnegative():
         gp = gp.updated(zq[q], uq[q], rng.normal())
     assert len(cp.lib.U) <= 12 + 1 + 2 * 4
     assert max(la.grad_norm(u).max() for u in cp.lib.U) <= K * (1 + 1e-9)
+
+
+def test_calibrated_posterior_matches_dense_gaussian_conditioning():
+    """Contraste con el condicionamiento denso de (a, b) en una malla de puntos."""
+    F0 = lambda z: (np.asarray(z) - 0.2) * np.exp(1j * np.asarray(z).real)
+    C = e5.Calibrated(F0, 0.5, 0.15, 0.5, 0.3)
+    pts = np.array([0.1 + 0.2j, -0.5, 0.6j, 0.4 - 0.4j])
+    obs = [(0.4 + 0.1j, 0.3, 0.9), (-0.3 - 0.5j, 2.0, -0.2), (0.5j, 4.0, 0.1)]
+    zq, uq = np.array([0.7, -0.2 + 0.3j]), np.array([1.0, 5.0])
+    al = np.r_[pts, [o[0] for o in obs], zq]
+    k = np.exp(-np.abs(al[:, None] - al) ** 2 / 0.5)
+    n, Z = al.size, np.zeros_like(k)
+    S = np.block([[0.25 * k, Z], [Z, 0.15**2 * k]])
+    row = lambda i, u: (lambda h: h.real * np.eye(2 * n)[i] - h.imag * np.eye(2 * n)[n + i])(F0(al[i]) * np.exp(-1j * u))
+    H = np.array([row(pts.size + j, o[1]) for j, o in enumerate(obs)])
+    r = np.array([o[2] - (F0(o[0]) * np.exp(-1j * o[1])).real for o in obs])
+    G = S @ H.T @ np.linalg.inv(H @ S @ H.T + 0.09 * np.eye(3))
+    mu, Sp = G @ r, S - G @ H @ S
+    for o in obs:
+        C = C.updated(*o)
+    ab = mu[:pts.size] + 1j * mu[n:n + pts.size]
+    assert C.mean(pts) == pytest.approx(F0(pts) * (1 + ab), abs=1e-10)
+    B, v = C.beta(pts, zq, uq)
+    for q in range(2):
+        h = row(pts.size + 3 + q, uq[q])
+        assert v[q] == pytest.approx(h @ Sp @ h, abs=1e-10)
+        c = Sp @ h
+        want = F0(pts) * (c[:pts.size] + 1j * c[n:n + pts.size]) / np.sqrt(h @ Sp @ h + 0.09)
+        assert B[:, q] == pytest.approx(want, abs=1e-10)

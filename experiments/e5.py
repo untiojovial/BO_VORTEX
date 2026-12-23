@@ -6,6 +6,8 @@ La interferencia da y = Re(F e^{-iu}) + ruido, sin armónicos superiores.
 El número que manda es K*ell: pendiente máxima por escala de correlación.
 
 O  secuencial con fase y amplitud desconocidas.   e5.py O <semilla_base> <n> <nombre>
+C  óptica ya calibrada: F = F0 (1 + a + i b), F0 conocido, deriva de iluminación a (grande) y de fase b (pequeña).
+                                                   e5.py C <semilla_base> <n> <nombre>
 T  mapa (K, incertidumbre de fase) de un paso.    e5.py T <semilla_base> <n> <nombre>
 """
 import sys
@@ -173,6 +175,131 @@ def summary_o(rows):
     print("s/paso", {k: round(float(np.median([r["segundos"][k] for r in rows])), 2) for k in NAMES})
 
 
+# ------------------------------------------------------------------ C
+CC = dict(ell=0.3, ell_d=0.5, sigma=0.3, s_a=0.5, grados=[5, 10, 20], Kl=[1.5, 3.0], menu=36, cortes=[4, 8, 16], cap=40, fantasias=5)
+NAMES_C = ["rejilla_amplitud", "rejilla_doble", "max_varianza", "kg_puntual", "kg_biblioteca"]
+
+
+class Calibrated:
+    """Posterior gaussiano exacto de F = F0 (1 + a + i b); misma interfaz que VectorGP."""
+
+    def __init__(self, F0, sa, sb, ell, sigma, data=()):
+        self.F0, self.sa, self.sb, self.ell, self.sigma, self.data = F0, sa, sb, ell, sigma, list(data)
+        if self.data:
+            z, u, y = (np.array(v) for v in zip(*self.data))
+            self.z, self.H = z, self._h(z, u)
+            A = self._cov(z, self.H, z, self.H) + sigma**2 * np.eye(z.size)
+            self._cho = po.cho_factor(A, lower=True)
+            self.alpha = po.cho_solve(self._cho, y - (F0(z) * np.exp(-1j * u)).real)
+
+    def _k(self, p, q):
+        return np.exp(-np.abs(np.asarray(p)[:, None] - q) ** 2 / (2 * self.ell**2))
+
+    def _h(self, z, u):
+        """Lectura - prior = Re(h) a - Im(h) b, con h = F0 e^{-iu}."""
+        return self.F0(z) * np.exp(-1j * np.asarray(u))
+
+    def _cov(self, p, hp, q, hq):
+        return self._k(p, q) * (self.sa**2 * np.outer(hp.real, hq.real) + self.sb**2 * np.outer(hp.imag, hq.imag))
+
+    def _cross(self, z, q, hq):
+        """Cov(a(z) + i b(z), lectura en q)."""
+        return self._k(z, q) * (self.sa**2 * hq.real - 1j * self.sb**2 * hq.imag)
+
+    def updated(self, z, u, y):
+        return Calibrated(self.F0, self.sa, self.sb, self.ell, self.sigma, [*self.data, (z, u, y)])
+
+    def mean(self, z):
+        d = self._cross(z, self.z, self.H) @ self.alpha if self.data else 0
+        return self.F0(z) * (1 + d)
+
+    def beta(self, z, zq, uq):
+        hq = self._h(zq, uq)
+        C = self._cross(z, zq, hq)
+        v = self.sa**2 * hq.real**2 + self.sb**2 * hq.imag**2
+        if self.data:
+            Kq = self._cov(self.z, self.H, zq, hq)
+            S = po.cho_solve(self._cho, Kq)
+            C = C - self._cross(z, self.z, self.H) @ S
+            v = v - np.sum(Kq * S, 0)
+        return self.F0(z)[:, None] * C / np.sqrt(v + self.sigma**2), v
+
+
+def job_c(a):
+    base, seed, Kl, deg = a
+    c, K, sb = CC, Kl / CC["ell"], np.radians(deg)
+    g, la, lr, E = tools()
+    rng = np.random.default_rng([base, seed])                      # mismo campo y ruido en todas las celdas
+    F0, D = fields_memo(e2.rff(rng, c["ell"])), e2.rff(rng, c["ell_d"])
+    F = lambda z: F0(z) * (1 + c["s_a"] * D(z).real + 1j * sb * D(z).imag)
+    noise = c["sigma"] * rng.normal(size=max(c["cortes"]))
+    M = Mirror(K, CO["acoplamiento"])
+    FE, FL, ME = F(E.z), F(lr.z), M.basis(E.z)
+    P = float(E.w @ np.abs(FE))
+    val = lambda u: float(E.w @ (FE * np.exp(-1j * u)).real) / P
+    m0 = F0(lr.z)
+    p0 = deploy(lr, g, m0, K)
+
+    def both(m):
+        p = pl.solve_policy(lr, m, K, paths=e2.paths_of(lr, g, m, K), extra=[p0.u, e4.smoothed_policy(lr, m, K, True).u])[0]
+        cm = M.fit(lr, m, [p.u, e4.smoothed_policy(lr, m, K, True).u])
+        return val(p(E.x, E.y)), val(ME @ cm)
+    z, n = e2.sun(c["menu"]), max(c["cortes"])
+    zq, uq = np.r_[z, z], np.angle(F0(np.r_[z, z])) + np.repeat([0, np.pi / 2], z.size)
+    new = lambda: Calibrated(F0, c["s_a"], sb, c["ell_d"], c["sigma"])
+    read = lambda zz, uu, i: float((F(np.array([zz]))[0] * np.exp(-1j * uu)).real) + noise[i]
+    W = la.weight / np.pi
+    out = dict(seed=seed, Kl=Kl, grados=deg, previa=both(m0), oraculo=both(FL), valor={}, segundos={})
+    for name in NAMES_C:
+        gp, res, dt, cp = new(), [], 0.0, Coupled(la, g, K, c["cap"], c["fantasias"])
+        if name.startswith("rejilla"):
+            for k in c["cortes"]:
+                gp, dbl = new(), name.endswith("doble")
+                zz = e2.sun(k // 2 if dbl else k)
+                zz, off = (np.r_[zz, zz], np.repeat([0, np.pi / 2], k // 2)) if dbl else (zz, np.zeros(k))
+                uu = np.angle(F0(zz)) + off
+                for i in range(k):
+                    gp = gp.updated(zz[i], uu[i], read(zz[i], uu[i], i))
+                res.append(both(gp.mean(lr.z)))
+        else:
+            for i in range(n):
+                t = time.time()
+                if name == "kg_biblioteca":
+                    s = cp.scores(gp, zq, uq)
+                else:
+                    B, v = gp.beta(la.z, zq, uq)
+                    s = v if name == "max_varianza" else aq.pointwise_kg(W, gp.mean(la.z), B)
+                q = int(np.argmax(np.round(s, 12)))
+                dt += time.time() - t
+                gp = gp.updated(zq[q], uq[q], read(zq[q], uq[q], i))
+                if i + 1 in c["cortes"]:
+                    res.append(both(gp.mean(lr.z)))
+        out["valor"][name], out["segundos"][name] = res, dt / n
+    return out
+
+
+def fields_memo(f):
+    from bovortex import fields
+    return fields.memoized(fields.Field(f))
+
+
+def summary_c(rows):
+    print("ganancia = (valor - previa); 'recup' = ganancia media / (oráculo - previa) media; medias sobre los cortes", CC["cortes"])
+    for Kl in CC["Kl"]:
+        for d in CC["grados"]:
+            r = [x for x in rows if x["Kl"] == Kl and x["grados"] == d]
+            pr, O = np.array([x["previa"] for x in r]), np.array([x["oraculo"] for x in r])
+            V = {k: np.array([x["valor"][k] for x in r]) for k in NAMES_C}
+            for h, nh in enumerate(("lámina", "espejo")):
+                R = (O - pr)[:, h].mean()
+                print(f"Kl={Kl} fase={d:2}° {nh} previa {pr[:, h].mean():.4f} oráculo {O[:, h].mean():.4f} recup por corte: "
+                      + "  ".join(f"{k} {((V[k][:, :, h].mean(0) - pr[:, h].mean()) / R).round(2)}" for k in NAMES_C))
+                for k in NAMES_C[:-1]:
+                    e = (V["kg_biblioteca"] - V[k])[:, :, h].mean(1)
+                    print(f"      biblioteca - {k:17s} {100 * e.mean():+.3f} puntos {(100 * boot(e)).round(3)}  = {e.mean() / R:+.3f} del recuperable")
+    print("s/paso", {k: round(float(np.median([r["segundos"][k] for r in rows])), 2) for k in NAMES_C})
+
+
 # ------------------------------------------------------------------ T
 def job_t(a):
     base, seed, tau, K = a
@@ -202,6 +329,10 @@ if __name__ == "__main__":
         rows = pmap(job_o, [(base, s, k) for s in range(n) for k in CO["Kl"]])
         save(name, meta(base=base, n=n, **CO), rows, t0)
         summary_o(rows)
+    elif part == "C":
+        rows = pmap(job_c, [(base, s, k, d) for s in range(n) for k in CC["Kl"] for d in CC["grados"]])
+        save(name, meta(base=base, n=n, **CC), rows, t0)
+        summary_c(rows)
     else:
         rows = pmap(job_t, [(base, s, t, K) for K in (4, 8) for s in range(n) for t in (0.0, 0.1, 0.2, 0.4, 0.8)])
         save(name, meta(base=base, n=n, **{**e4.CR, "K": [4, 8]}), rows, t0)
