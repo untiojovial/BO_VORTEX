@@ -43,7 +43,17 @@ Búsqueda dirigida, 22 de diciembre de 2026. No es exhaustiva: «no encontrado»
 
 *Consecuencia para el Teorema A.* La identidad `(1−cos δ)(∇u−∇θ) = ∇(u−sen δ) − ∇θ` convierte el integrando en «gradiente menos `g∧∇g`». La cota inferior es entonces la desigualdad fácil del Teorema 2 con peso, aplicada a `ψ = u − sen δ`. Debe presentarse como corolario de esa línea. Lo añadido es la identidad y la elección del peso `w_K`, que da una cota sin error para todo K.
 
-*Consecuencia para el Teorema B.* En el texto, «Lipschitz» solo aparece en la clase de funciones test y en los conjuntos de salto. No hay constante de Lipschitz prescrita, coste `1−cos` ni velocidad en K. Sus aproximaciones regulares convergen en casi todo punto y no controlan la pendiente. **No se ha encontrado una reducción directa que dé la cota superior.** La publicación detallada que citan como [BMP] no se ha localizado y habría que revisarla.
+*Consecuencia para el Teorema B.* En el texto, «Lipschitz» solo aparece en la clase de funciones test y en los conjuntos de salto. No hay constante de Lipschitz prescrita, coste `1−cos` ni velocidad en K. Sus aproximaciones regulares convergen en casi todo punto y no controlan la pendiente. **No se ha encontrado una reducción directa que dé la cota superior.** 
+
+**Los mismos autores, *Complements to the paper…* ([HAL hal-00747667](https://hal.science/hal-00747667), notas de 2004).** Es el texto que el artículo cita como [BMP]. Leídos los apéndices A y B; el resto, por búsqueda de términos y lectura de los pasajes de aproximación.
+
+- La prueba del Teorema 1' (apéndice B) toma una conexión mínima `C`, observa que el grado es nulo en todo lazo de `Ω\C` y obtiene una rama regular de la fase con salto 2π a través de cada segmento. **Es el paso 2 de nuestro Teorema B** en el caso sin peso. Hay que atribuírselo.
+- La desigualdad (B4) de esa prueba, por integración contra `∇^⊥ζ`, es el argumento del Teorema A sin peso y sin el término `sen δ`.
+- El apéndice A define distancias entre singularidades a partir de seminormas generales equivalentes a la de W^{1,1}. Eso incluye pesos acotados entre constantes positivas, no el peso `ρ|m|`, que se anula en los ceros. Prueba una desigualdad y deja la otra como problema abierto 8.
+- No aparece ninguna cota de Lipschitz prescrita, ningún coste `1−cos` ni velocidad alguna. Las funciones Lipschitz que construye tienen constante sin controlar.
+
+Con esto, lo que queda como propio del Teorema B es el conjunto bueno `S_K`, la extensión con constante exactamente K y el cálculo de la pérdida en el tubo.
+
 
 El enlace de la propuesta (`perso.uclouvain.be/augusto.ponce/07.pdf`) corta la conexión. Por autores y tema parece el mismo artículo, pero no se ha podido comprobar.
 
@@ -73,6 +83,6 @@ El enlace de la propuesta (`perso.uclouvain.be/augusto.ponce/07.pdf`) corta la c
 
 ## Qué hacer antes de enviar
 
-1. Localizar el artículo [BMP] con las pruebas en dominios planos, y revisar citas posteriores con aproximación Lipschitz cuantitativa.
+1. Revisar citas posteriores de Brezis, Mironescu y Ponce que contengan aproximación Lipschitz cuantitativa. Sus dos textos ya están revisados y no la contienen.
 2. Pedir a un especialista en cálculo de variaciones que lea la prueba del Teorema B.
 3. Presentar `α_K` como instancia de BQO en un espacio de políticas.

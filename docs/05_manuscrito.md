@@ -32,7 +32,7 @@ Sean `z_i` los ceros simples de `m`, con grados `q_i`. `T_w` es el coste mínimo
 
 **Teorema B.** Si `m ∈ C¹` no se anula en el borde y tiene un número finito de ceros simples, `K C_K(m) → 2πT_{ρ|m|}(m)`.
 
-Las pruebas están en [02_pruebas.md](02_pruebas.md). La estructura de conexión mínima, la constante 2π y la dualidad con borde colapsado son de Brezis, Mironescu y Ponce; el Teorema A es una versión con peso de una de sus desigualdades. La cota superior restringe la fase fuera de un tubo de semianchura `(1+ε)π/K` alrededor de los cortes y aplica una vez la extensión de McShane.
+Las pruebas están en [02_pruebas.md](02_pruebas.md). La estructura de conexión mínima, la constante 2π y la dualidad con borde colapsado son de Brezis, Mironescu y Ponce; el Teorema A es una versión con peso de una de sus desigualdades. De ellos es también la rama de la fase fuera de una conexión mínima. Lo que añade la cota superior es la constante de Lipschitz: restringe la fase fuera de un tubo de semianchura `(1+ε)π/K` alrededor de los cortes y aplica una vez la extensión de McShane.
 
 En 8 campos con 1 a 5 defectos, la distancia relativa mediana entre la cota inferior y la mejor política encontrada baja del 23 % en `K = 8` al 1,6 % en `K = 64`.
 

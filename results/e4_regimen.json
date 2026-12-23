@@ -14,13 +14,13 @@
    "h_adq": 0.06666666666666667,
    "extra": 16
   },
-  "commit": "c9132ee",
-  "arbol_modificado": true,
+  "commit": "d2c4593",
+  "arbol_modificado": false,
   "python": "3.12.3",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
   "ortools": "9.15.6755",
-  "segundos": 155.7
+  "segundos": 167.0
  },
  "filas": [
   {

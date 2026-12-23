@@ -58,7 +58,7 @@ Basta `C¹`; la propuesta pedía `C²` y `ρ ∈ C¹`. Falta la cota superior. L
 
 **Paso 1. Arcos.** Dado `η > 0` existen arcos `C²` disjuntos, encajados, que unen cada cero con otro de signo opuesto o con el borde (que cortan transversalmente), con coste total `≤ T_w + η`. Se parte de poligonales casi óptimas en posición general que evitan los demás ceros, orientadas de + a −. En cada cruce se hace la reconexión orientada, que sustituye el cruce por dos arcos sin cruce y cambia el coste tan poco como se quiera. Queda una 1-variedad orientada encajada con los mismos extremos. Se descartan los ciclos y los arcos de borde a borde, lo que no aumenta el coste. Se redondean las esquinas.
 
-**Paso 2. Rama de la fase.** Sea `Γ` la unión de arcos. Un lazo en `D\Γ` rodea a la vez los dos extremos de cada arco interior, con grado total 0, y no rodea ceros unidos al borde. La fase tiene una rama `θ` de clase `C¹` en `D\Γ`, con salto `±2π` en cada arco y oscilación finita `M`. Se extienden `m`, `ρ` y los arcos a un disco algo mayor para no tratar el borde aparte.
+**Paso 2. Rama de la fase.** (Sin peso, este paso está en la prueba del Teorema 1' de Brezis, Mironescu y Ponce, [Complements](https://hal.science/hal-00747667), apéndice B.) Sea `Γ` la unión de arcos. Un lazo en `D\Γ` rodea a la vez los dos extremos de cada arco interior, con grado total 0, y no rodea ceros unidos al borde. La fase tiene una rama `θ` de clase `C¹` en `D\Γ`, con salto `±2π` en cada arco y oscilación finita `M`. Se extienden `m`, `ρ` y los arcos a un disco algo mayor para no tratar el borde aparte.
 
 **Paso 3. Restricción a un conjunto bueno.** Fijar `ε ∈ (0,1)`, `h = (1+ε)π/K`, `r_K = K^{-2/3}` y
 

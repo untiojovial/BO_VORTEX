@@ -6,13 +6,13 @@
    "parte": "D",
    "exploratorio": true
   },
-  "commit": "c9132ee",
-  "arbol_modificado": true,
+  "commit": "d2c4593",
+  "arbol_modificado": false,
   "python": "3.12.3",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
   "ortools": "9.15.6755",
-  "segundos": 8.7
+  "segundos": 8.0
  },
  "filas": [
   {
